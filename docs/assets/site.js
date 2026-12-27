@@ -5,6 +5,7 @@ const page=q(".window"),dock=q(".dock"),veil=q(".veil"),chat=q(".chatbox"),mode=
 const moves={
   home:{
     label:"home",
+    detail:"room by room.",
     steps:[
       ["Walk room to room","List the large pieces, flag the fragile ones and check the stairs, lifts and parking at both homes."],
       ["Pack by room","We wrap breakables individually and mark each carton with its contents and destination room."],
@@ -17,7 +18,6 @@ const moves={
       ["Wrap","Soft paper goes around the glaze first. A cushioned outer layer protects the rim and the widest part of the vase."],
       ["Box","Padding separates the vase from all six sides of the carton. The room label tells the crew where to unpack it."]
     ],
-    route:"Moving home from Gurgaon to Hyderabad? Share the size of your home and your preferred moving date.",
     faqs:[
       ["What should I share about my home?","Start with the number of rooms, floor levels and lift access. Mention furniture that may need to come apart before it fits through the door."],
       ["What should I keep with me?","Keep keys, documents, valuables, medicines and anything you need on the first night in a separate bag that travels with you."]
@@ -27,6 +27,7 @@ const moves={
   },
   office:{
     label:"office",
+    detail:"desk by desk.",
     steps:[
       ["Map the workspace","We match each department to its new floor plan and agree on building access, lift reservations and a moving window."],
       ["Tag each desk","Your IT team disconnects equipment. We give the monitor, cable pouch and other desk items the same workstation ID."],
@@ -39,7 +40,6 @@ const moves={
       ["Shield","A soft screen cover and four corner protectors keep the display surface away from hard edges. The desk label stays visible."],
       ["Box","The monitor sits upright between padded supports. Its cables travel in a separate labelled pouch so plugs stay clear of the screen."]
     ],
-    route:"Planning a Gurgaon to Hyderabad office move? Tell us the number of desks and when each team needs to be up and running.",
     faqs:[
       ["How do we plan around working hours?","Share building access times, loading bay rules and the order in which teams need their equipment. These set the schedule for each batch."],
       ["Who reconnects our computers?","Plan for your IT team to disconnect, reconnect and test devices. Grouping cables and displays by workstation helps them match each set."]
@@ -49,6 +49,7 @@ const moves={
   },
   vehicle:{
     label:"vehicle",
+    detail:"from A to B.",
     steps:[
       ["Plan collection","Share the make and model of your car or bike. We’ll agree on pickup and handover points with room for the carrier."],
       ["Record its condition","At pickup, we walk around the vehicle together, photograph existing marks and record the items handed over."],
@@ -61,7 +62,6 @@ const moves={
       ["Secure","The car sits on the carrier deck. The transport crew checks the wheel restraints and clearance around the bodywork."],
       ["Compare","At delivery, check the same areas against the original photos. Record any changes before completing the handover."]
     ],
-    route:"Taking your car or bike from Gurgaon to Hyderabad? Share the model and the dates you’re considering.",
     faqs:[
       ["What details do you need for a car or bike?","Tell us the make, model, pickup area and destination. Mention low ground clearance or any issues that affect loading."],
       ["How should I prepare for pickup?","Remove personal belongings and loose accessories. Have the keys ready and confirm the required documents with the team before pickup."]
@@ -71,7 +71,7 @@ const moves={
   }
 };
 const services=q(".services"),menu=q(".list"),track=q(".track"),mini=q(".mini"),process=q("#sg-process");
-const routeView=q("#sg-route"),routeTruck=q(".route-truck");
+const skyline=q("svg.skyline"),van=q(".street-truck");
 const steps=[...process.querySelectorAll(".step")];
 const choices=[...services.querySelectorAll("[data-service]")];
 const frames=[...root.querySelectorAll("[data-stage]")];
@@ -116,7 +116,10 @@ function selectMove(next,explicit=true,frame=0){
     b.setAttribute("aria-pressed",String(selected));
     b.nextElementSibling.hidden=!selected;
   });
-  if(q(".lead"))q(".lead").textContent="Your "+m.label+",";
+  if(q(".lead")){
+    q(".lead").textContent="Your "+m.label+",";
+    q(".detail").textContent=m.detail;
+  }
   q("#sg-which").textContent="your "+m.label+".";
   steps.forEach((row,i)=>{
     row.querySelector("h3").textContent=m.steps[i][0];
@@ -127,14 +130,13 @@ function selectMove(next,explicit=true,frame=0){
   }
   q("#sg-object").textContent=m.object;
   setFrame(frame);
-  q("#sg-routecopy").textContent=m.route;
   root.querySelectorAll(".faq .variable").forEach((f,i)=>{
     if(changed)f.open=false;
     f.querySelector("summary").textContent=m.faqs[i][0];
     f.querySelector("p").textContent=m.faqs[i][1];
   });
   if(changed)q("#sg-status").textContent="Showing "+m.label+" moving steps, care guide and FAQs.";
-  updateLinks(false);
+  updateLinks();
   queueTruck();
 }
 function setMode(dark){
@@ -157,8 +159,12 @@ function moveTruck(){
   syncDock();
   const middle=window.scrollY+window.innerHeight*.52;
   const y=middle-process.offsetTop;
-  const t=reduce.matches ? .5 : Math.min(1,Math.max(0,(middle-routeView.offsetTop+55)/(routeView.offsetHeight+110)));
-  routeTruck.setAttribute("transform","translate("+(96+709*t)+",0)");
+  const street=skyline.getBoundingClientRect();
+  const travel=Math.max(1,Math.min(window.innerHeight,document.documentElement.scrollHeight-window.scrollY-street.top));
+  const progress=reduce.matches ? .5 : Math.min(1,Math.max(0,(window.innerHeight-street.top)/travel));
+  const visibleWidth=1200*skyline.parentElement.clientWidth/street.width;
+  const x=562+(progress-.5)*(visibleWidth-212);
+  van.setAttribute("transform","translate("+x+" 0)");
   const h=track.offsetHeight;
   if(!h)return;
   const pos=Math.min(.89,Math.max(.11,y/h));
@@ -170,7 +176,7 @@ function moveTruck(){
   mini.style.top=(reduce.matches?50:100*pos)+"%";
 }
 const observe=new ResizeObserver(queueTruck);
-[track,page,services,q(".cover")].forEach(el=>observe.observe(el));
+[track,page,services,q(".cover"),skyline].forEach(el=>observe.observe(el));
 reduce.addEventListener("change",queueTruck);
 
 function syncDock(){
@@ -180,10 +186,10 @@ window.addEventListener("scroll",queueTruck,{passive:true});
 window.addEventListener("resize",queueTruck);
 window.addEventListener("pageshow",queueTruck);
 
-function updateLinks(route){
+function updateLinks(){
   const m=moves[kind];
-  const place=route?" from Gurgaon to Hyderabad":root.dataset.city?" in "+root.dataset.city:"";
-  const text=(intent||route?m.message:"Hi Gati, I’m planning a move")+place+". "+(intent||route?m.ask:"Can we discuss the route and dates?");
+  const place=root.dataset.city?" in "+root.dataset.city:"";
+  const text=(intent?m.message:"Hi Gati, I’m planning a move")+place+". "+(intent?m.ask:"Can we discuss the route and dates?");
   for(const link of root.querySelectorAll("[data-channel]")){
     const channel=link.dataset.channel,number=root.dataset[channel];
     if(number)link.href=channel==="phone"?"tel:+"+number:"https://wa.me/"+number+"?text="+encodeURIComponent(text);
@@ -194,7 +200,6 @@ function open(view,button){
   veil.dataset.view=view;
   menu.hidden=view!=="menu";
   chat.hidden=view==="menu";
-  if(!chat.hidden)updateLinks(view==="route");
   veil.hidden=false;
   document.body.classList.add("paused");
   page.inert=true;dock.inert=true;
@@ -203,7 +208,7 @@ function open(view,button){
 function close(){
   document.body.classList.remove("paused");
   veil.hidden=true;chat.hidden=true;menu.hidden=true;page.inert=false;
-  syncDock();updateLinks(false);
+  syncDock();
   if(opener)opener.focus({preventScroll:true});
 }
 function jump(target){
@@ -214,13 +219,6 @@ function jump(target){
 }
 
 
-const locations=q(".locations");
-document.addEventListener("click",e=>{
-  if(!locations.contains(e.target))locations.open=false;
-});
-locations.addEventListener("focusout",e=>{
-  if(e.relatedTarget&&!locations.contains(e.relatedTarget))locations.open=false;
-});
 root.addEventListener("click",event=>{
   const link=event.target.closest("[data-channel]");
   if(link){
@@ -242,12 +240,11 @@ root.addEventListener("click",event=>{
   if(b.hasAttribute("data-stage")){setFrame(Number(b.dataset.stage));remember()}
   if(b.dataset.popup)open(b.dataset.popup,b);
   if(b.dataset.jump){
-    if(b.classList.contains("see")){intent=true;remember()}
+    if(b.classList.contains("see")){intent=true;updateLinks()}
     jump(b.dataset.jump);
   }
 });
 root.addEventListener("keydown",event=>{
-  if(event.key==="Escape"&&locations.open){locations.open=false;locations.querySelector("summary").focus();return}
   if(veil.hidden)return;
   if(event.key==="Escape"){event.preventDefault();close()}
   if(event.key==="Tab"){

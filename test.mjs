@@ -20,6 +20,12 @@ for (const path of pages) {
     assert.equal((html.match(new RegExp('data-channel="'+channel+'"','g'))||[]).length,3,path);
     assert.equal(html.includes(scheme),Boolean(config[channel]),path);
   }
+  assert.doesNotMatch(html,/Featured route|Preferred route|sg-route|Gurgaon (?:to|→) Hyderabad/i,path);
+  const footer=html.match(/<footer>([\s\S]+?)<\/footer>/)[1];
+  assert.equal((footer.match(/locations\/[a-z]+\/index.html/g)||[]).length,locations.length,path);
+  for (const nav of html.matchAll(/<(?:nav class="toplinks"|div class="links")[^>]*>([\s\S]*?)<\/(?:nav|div)>/g)) {
+    assert.doesNotMatch(nav[1],/locations|route/i,path);
+  }
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,path);
   for (const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {

@@ -1,0 +1,50 @@
+<svg class="skyline" aria-hidden="true" viewBox="0 0 1200 212" preserveAspectRatio="xMidYMax slice">
+<defs>
+  <linearGradient id="dusk" x2="0" y2="1">
+    <stop stop-color="#122032"/><stop offset=".39" stop-color="#384365"/>
+    <stop offset=".69" stop-color="#b1686c"/><stop offset=".92" stop-color="#fc9f5e"/>
+    <stop offset="1" stop-color="#ffd495"/>
+  </linearGradient>
+  <pattern id="windows" width="46" height="34" patternUnits="userSpaceOnUse">
+    <path fill="#42526a" d="M1 2h7v8H1zM16 19h7v8h-7zM31 2h7v8h-7z"/>
+    <path fill="#ffc279" d="M1 19h7v8H1zM31 19h7v8h-7zM16 2h7v8h-7z"/>
+  </pattern>
+  <g id="flats">
+    <path d="M0 16h84v124H0zM6 7h28v10H6zM44 10h28v6H44z" fill="#25334d"/>
+    <rect x="6" y="24" width="72" height="109" fill="url(#windows)"/>
+    <path d="M84 16h17v124H84zM61 12V0m-4 2h8" stroke="#17263b" stroke-width="2" fill="#18263d"/>
+    <path d="M0 51h84M0 85h84M0 119h84" stroke="#111d2d" stroke-width="3"/>
+  </g>
+  <g id="lamp">
+    <path d="M0 164V98q0-10 12-10h13" stroke="#101d30" stroke-width="3" fill="none"/>
+    <path d="M15 90h12" stroke="#ffe6ac" stroke-width="3" stroke-linecap="round"/>
+    <path d="M14 92l-15 70h65L28 92Z" fill="#ffda8b" opacity=".09"/>
+  </g>
+  <g id="tank" fill="#111c30"><rect x="0" y="2" width="19" height="19" rx="4"/><path d="M4 0h11v5H4z"/></g>
+</defs>
+<path d="M0 0h1200v171H0z" fill="url(#dusk)"/>
+<g fill="#ffedc9">
+  <circle cx="766" cy="73" r="24"/>
+  <path d="M110 52h2v2h-2zM365 20h2v2h-2zM520 49h3v3h-3zM840 35h2v2h-2zM1020 67h2v2h-2zM658 64h2v2h-2zM230 38h3v3h-3zM950 19h2v2h-2zM573 17h2v2h-2z"/>
+</g>
+<path d="M0 134L210 96l110 42 154-23 73 14 95-17 80 12 149-30 80 26 99-16 150 43v25H0Z" fill="#925166"/>
+<path d="M0 116h117v14h47V91h35v35h55V97h25V65h21v50h22v20h36v-18h66v22h26v-36h12v-6h26v31h32v7h43v-18h36v22h30v-24h40v17h31v-32h19v-9h23v29h30V88h32v31h19v-9h42v27h43v-17h73V86h57v42h198v46H0Z" fill="#5c455f"/>
+<use href="#flats" x="-25" y="39"/><use href="#flats" x="92" y="92"/>
+<use href="#flats" x="320" y="79"/><use href="#flats" x="647" y="112"/>
+<use href="#flats" x="879" y="55"/><use href="#flats" x="976" y="105"/><use href="#flats" x="1130" y="40"/>
+<g fill="#111c30">
+  <path d="M0 127h45v17h32v-26h53v27h76v-33h61v18h45v19h80v-24h59v15h60v13h45v-20h64v9h69v-12h37v11h89v-20h51v18h79v13h97v-43h77V88h56v55h95v35H0Z"/>
+  <use href="#tank" x="230" y="92"/><use href="#tank" x="569" y="113"/><use href="#tank" x="1084" y="68"/>
+  <path d="M0 68Q124 139 254 86Q362 149 478 99M852 99Q1012 165 1200 54M254 84v83M478 96v69M852 96v69" fill="none" stroke="#182037" stroke-width="2"/>
+</g>
+<path d="M14 144h23m49-15h17m114-2h12m7 0h12m163 16h25m133 1h14m14 0h8m220-9h12m220-14h32m29-16h24" stroke="#ffc683" stroke-width="7"/>
+<use href="#lamp" x="164"/><use href="#lamp" x="499"/><use href="#lamp" x="791"/><use href="#lamp" x="1126"/>
+<path d="M0 162h1200v50H0z" fill="#0e1929"/>
+<path d="M0 164h1200" stroke="#79717a" stroke-width="2"/>
+<path d="M0 189h1200" stroke="#a9a4a0" stroke-dasharray="42 30" stroke-width="2"/>
+<path d="M0 201h1200" stroke="#d88956" stroke-width="1.5"/>
+<g class="street-truck" transform="translate(530 0)">
+  <path d="M85 162l100 15-100 1z" fill="#ffe4a6" opacity=".22"/>
+  <use href="#sg-truck" transform="translate(-165 47) scale(.275)"/>
+</g>
+</svg>
