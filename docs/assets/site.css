@@ -23,8 +23,8 @@
 #sg-studio nav button:nth-child(2){--lag:55ms}
 #sg-studio nav button:nth-child(3){--lag:110ms}
 #sg-studio nav button:nth-child(4){--lag:165ms}
-#sg-studio .mode{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
-#sg-studio .mode svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#sg-studio .mode{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;background:transparent}
+#sg-studio .mode svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 #sg-studio .mode .sun,#sg-studio[data-mode="dark"] .mode .moon{display:none}
 #sg-studio[data-mode="dark"] .mode .sun{display:block}
 #sg-studio .pill{display:inline-flex;justify-content:center;align-items:center;gap:14px;font-size:15px;font-weight:500;line-height:1.15;border-radius:40px;background:var(--ink);color:var(--paper);padding:0 21px;min-height:46px;transition:transform .2s,background .2s}
@@ -325,3 +325,54 @@ body.paused{overflow:hidden}
   #sg-studio .faq h2{margin-bottom:20px}
   #sg-studio .directory>div{grid-template-columns:1fr}
 }
+
+/* Gati livery and photo gallery */
+#sg-studio .logo svg{width:56px;height:36px;mix-blend-mode:multiply}
+#sg-studio[data-mode=dark] header .logo svg,#sg-studio .signature .logo svg{background:white;mix-blend-mode:normal;padding:2px 5px;border-radius:8px}
+#sg-studio .peek{position:absolute;bottom:3%;right:4.6%;display:flex;align-items:center;gap:12px;color:white;font:400 17px var(--display);text-shadow:0 1px 3px #000}
+#sg-studio .peek span{display:flex;align-items:center}
+#sg-studio .peek img{width:57px;height:41px;object-fit:cover;object-position:29% center;border-radius:6px;border:2px solid white;transform:rotate(-8deg);transition:transform .3s}
+#sg-studio .peek img+img{margin-left:-28px;transform:rotate(5deg);object-position:center}
+#sg-studio .peek b{font:400 19px Arial}
+@media (hover:hover){
+#sg-studio .peek:hover img:first-child{transform:translate(-9px,-4px) rotate(-14deg)}
+#sg-studio .peek:hover img+img{transform:translateY(-4px) rotate(8deg)}
+}
+#sg-studio .album{margin:0 4.6%;padding:clamp(32px,3.4cqw,56px) 0 clamp(36px,5cqw,72px);border-top:1px solid var(--line);outline:none}
+#sg-studio .album-head,#sg-studio .paging{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#sg-studio .album-head{margin-bottom:clamp(17px,2.2cqw,32px);align-items:end}
+#sg-studio .paging span{font-variant-numeric:tabular-nums;color:var(--mut);margin-right:12px;word-spacing:4px}
+#sg-studio .paging strong{color:var(--ink);font-weight:600}
+#sg-studio .paging button{border-radius:50%;width:clamp(44px,4.1cqw,60px);aspect-ratio:1;border:1px solid var(--line);font:400 23px Arial;transition:color .15s,background .15s}
+@media (hover:hover){#sg-studio .paging button:hover{background:var(--ink);color:var(--paper)}}
+#sg-studio .plate{margin:0}
+#sg-studio .film{display:flex;gap:8px;aspect-ratio:2.38;overflow:hidden;border-radius:calc(var(--round)*.8);background:#10243d;touch-action:pan-y pinch-zoom}
+#sg-studio .film img{min-width:0;width:100%;height:100%;object-fit:cover;display:block}
+#sg-studio .crew .film img{height:auto;align-self:start;transform:translateY(-28.25%)}
+#sg-studio .pair img:first-child{flex:0 0 42%;object-position:50% 41%}
+#sg-studio .night img{object-position:center 48%}
+#sg-studio .plate figcaption{display:flex;align-items:baseline;gap:2.5cqw;padding-top:18px}
+#sg-studio .plate h3{font-size:clamp(23px,2.2cqw,34px);line-height:1.12}
+#sg-studio .plate p{font-size:clamp(15px,1.33cqw,20px);color:var(--mut)}
+@container(max-width:900px){
+#sg-studio .toplinks{gap:2.1cqw}
+#sg-studio .toplinks button{font-size:clamp(14px,2cqw,17px)}
+#sg-studio .plate figcaption{display:block;padding-top:14px}
+#sg-studio .plate p{margin-top:6px}
+}
+@container(max-width:650px){
+#sg-studio .toplinks{gap:0}
+#sg-studio .toplinks button{font-size:clamp(12px,3.6cqw,17px)}
+#sg-studio .scene{bottom:clamp(-63px,calc(170px - 66cqw),0px)}
+#sg-studio .cover:before{content:"";position:absolute;inset:auto 0 0;height:62px;background:linear-gradient(transparent,#08152aab);pointer-events:none}
+#sg-studio .down,#sg-studio .peek{bottom:4px;font-size:14px}
+#sg-studio .peek{gap:7px}
+#sg-studio .peek img{width:42px;height:29px}
+#sg-studio .peek img+img{margin-left:-25px}
+#sg-studio .album-head h2{font-size:clamp(25px,6.7cqw,36px);max-width:10ch;text-wrap:balance}
+#sg-studio .paging{gap:5px;flex-wrap:wrap;width:94px;flex:none}
+#sg-studio .paging span{width:100%;text-align:center;margin:0;font-size:13px}
+#sg-studio .film{border-radius:12px;gap:4px}
+#sg-studio .plate figcaption{min-height:112px}
+}
+@media(prefers-reduced-motion:reduce){#sg-studio .peek img{transition:none}}

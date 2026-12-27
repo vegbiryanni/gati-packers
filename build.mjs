@@ -33,7 +33,7 @@ function page(path,title,heading,intro,content='',city='',kind='home'){
     description:city?'Planning a move in '+city+'? '+intro+' Check route availability and explore home, office and vehicle transport.':title+'. '+intro,
     robots:site.preview?'<meta name="robots" content="noindex,nofollow">':'',
     logo:'<a class="logo" aria-label="Gati home" href="'+base+'index.html"><svg viewBox="-8 0 39 25" aria-hidden="true"><use href="#sg-logo"/></svg>Gati</a>',
-    mode:read('mode.html'),scene:read('scene.svg'),skyline:read('skyline.svg'),moves:read('moves.html'),
+    mode:read('mode.html'),scene:read('scene.svg').replaceAll('{{base}}',base),skyline:read('skyline.svg'),moves:read('moves.html').replace('{{photos}}',read('photos.html')).replaceAll('{{base}}',base),
     next:content?'guide':'services',
     nextLabel:path==='locations'?'Browse guides':content?'Read more':'Our services',
     actions:actions(false),dialogActions:actions(true),

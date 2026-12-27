@@ -21,18 +21,18 @@
 <radialGradient id="sg-haze"><stop stop-color="#ffeaab"/><stop offset=".4" stop-color="#ffb458" stop-opacity=".45"/><stop offset="1" stop-color="#f7735a" stop-opacity="0"/></radialGradient>
 <linearGradient id="sg-dark"><stop stop-color="#0d1b30"/><stop offset="1" stop-color="#162641" stop-opacity="0"/></linearGradient>
 <linearGradient id="sg-road" x2="0" y2="1"><stop stop-color="#323344"/><stop offset=".25" stop-color="#6e5150"/><stop offset="1" stop-color="#101520"/></linearGradient>
-<linearGradient id="sg-metal" x1="0" y1="0" x2=".9" y2=".5"><stop stop-color="#a2a7b4"/><stop offset=".6" stop-color="#e5daca"/><stop offset="1" stop-color="#fff3d9"/></linearGradient>
+<linearGradient id="sg-metal" x1="0" y1="0" x2=".9" y2=".5"><stop stop-color="#093161"/><stop offset=".6" stop-color="#104990"/><stop offset="1" stop-color="#205794"/></linearGradient>
 <linearGradient id="sg-cab" x2=".75" y2="1"><stop stop-color="#fe9658"/><stop offset=".55" stop-color="#f86428"/><stop offset="1" stop-color="#b03619"/></linearGradient>
 <linearGradient id="sg-glass" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#15233a"/><stop offset=".69" stop-color="#233d56"/><stop offset="1" stop-color="#a27d76"/></linearGradient>
 <linearGradient id="sg-line"><stop stop-color="#ed9a62" stop-opacity="0"/><stop offset=".6" stop-color="#ffbe7a"/><stop offset="1" stop-color="#fb7d38" stop-opacity="0"/></linearGradient>
-<pattern id="sg-ribs" width="6" height="20" patternUnits="userSpaceOnUse"><path d="M1 0v20" stroke="#473739" stroke-opacity=".12" stroke-width="1"/><path d="M2 0v20" stroke="white" stroke-opacity=".35"/></pattern>
+<pattern id="sg-ribs" width="6" height="20" patternUnits="userSpaceOnUse"><path d="M1 0v20" stroke="#473739" stroke-opacity=".12" stroke-width="1"/><path d="M2 0v20" stroke="white" stroke-opacity=".18"/></pattern>
 <filter id="sg-grain"><feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" stitchTiles="stitch"/></filter>
 <g id="sg-wheel">
 <circle r="29" fill="#11131b"/><circle r="26" fill="#252635" stroke="#060e1b" stroke-width="3"/>
 <circle r="17" fill="#97959a" stroke="#141b27" stroke-width="3"/><circle r="13" fill="#4b4850"/><circle r="10.5" fill="none" stroke="#bbb3ab" stroke-width="4" stroke-dasharray="3 5.24"/><circle r="6" fill="#242934" stroke="#edc596" stroke-width="1.2"/>
 <path d="M-17 0a17 17 0 0 1 34 0" stroke="#ffe6b0" stroke-width="1.3" fill="none"/>
 </g>
-<g id="sg-logo" fill="currentColor"><path d="M30 2H9C-4 2-13 23 3 23H21L27 11H11l-3 5h9l-1 2H5C-1 18 3 7 10 7h17Z"/></g>
+<g id="sg-logo"><svg x="-8" y="2" width="39" height="20" viewBox="293 390 650 328"><image width="1254" height="1254" href="../assets/photos/brand.webp"/></svg></g>
 <g id="sg-land">
 <path fill="url(#sg-sky)" d="M0 0h1000v650H0z"/>
 <ellipse cx="820" cy="345" rx="360" ry="254" fill="url(#sg-haze)"/>
@@ -67,7 +67,7 @@
 <path d="M540 400l267 7v9l-267-8z" fill="#eb612e"/>
 <path d="M540 294l267-10M545 294v114m257-123v130" fill="none" stroke="#736c72" stroke-width="2"/>
 <path d="M544 412l264 8" stroke="#e1d6cc" stroke-width="4" stroke-dasharray="28 15"/>
-<g transform="translate(602 331) skewY(-.7)"><use href="#sg-logo" x="7" y="-1" style="color:#ec592a"/><text x="40" y="22" font-family="Arial,sans-serif" font-weight="bold" font-size="34" letter-spacing="-2" fill="#11233e">Gati</text><text x="42" y="37" font-size="6.8" letter-spacing=".92" font-weight="bold" font-family="Arial,sans-serif" fill="#26374b">PACKERS &amp; MOVERS</text></g>
+<g transform="translate(587 301) skewY(-.7)"><rect width="176" height="93" rx="1" fill="#fff"/><svg x="4" y="3" width="168" height="87" viewBox="96 385 1070 559"><image width="1254" height="1254" href="../assets/photos/brand.webp"/></svg><rect width="176" height="93" fill="url(#sg-ribs)" opacity=".58"/></g>
 <path d="M813 420v-91q3-23 9-27h21q28 0 43 24l-15 10z" fill="#e05a26"/>
 <path d="M816 327l71-2q13 0 17 15l21 49v47l-14 8q-4-34-34-34-29-1-33 35l-29-3z" fill="url(#sg-cab)"/>
 <path d="M888 326l19 3q9 4 12 15l19 46-13 3-25-56z" fill="#ff9a56"/>
@@ -88,6 +88,7 @@
 <nav class="toplinks" aria-label="Main navigation">
 <button data-jump="services">Services</button>
 <button data-jump="process">Process</button>
+<button data-jump="photos">Photos</button>
 <button data-jump="faq">FAQs</button>
 <button data-popup="chat" aria-haspopup="dialog">Contact ↗</button>
 </nav>
@@ -102,6 +103,7 @@
 </div>
 </div>
 <button class="down" data-jump="guide"><b>↓</b> Read more</button>
+<button class="peek" data-jump="photos"><span aria-hidden="true"><img src="../assets/photos/warehouse.jpg" alt=""><img src="../assets/photos/crew.jpg" alt=""></span>Meet the crew <b>↘</b></button>
 </section>
 <main>
 <section class="guide bodypart" id="sg-guide"><div><div class="kicker">About us</div><h2>Gati Packers and Movers India Pvt Ltd</h2></div><div><p>A move begins with the things you care about. Walk us through what needs packing, what travels with you and what you want unpacked first.</p><p>The service lift at one end and the width of the stairs at the other can change how we pack a wardrobe. Tell us about both addresses when you get in touch.</p></div></section>
@@ -263,6 +265,17 @@
 <p id="sg-caption" aria-live="polite"></p>
 </div>
 </section>
+<section id="sg-photos" class="album" aria-label="Moving day photos" aria-roledescription="carousel" tabindex="-1">
+  <div class="album-head"><div><div class="kicker">Photo gallery</div><h2>Moving day, up close.</h2></div>
+  <div class="paging"><span aria-hidden="true"><strong>01</strong> / 05</span><button aria-label="Previous photo" data-turn="-1">←</button><button aria-label="Next photo" data-turn="1">→</button></div></div>
+  <div class="plates" aria-live="polite" aria-atomic="true">
+    <figure class="plate crew" aria-label="1 of 5"><div class="film"><img src="../assets/photos/crew.jpg" loading="lazy" alt="Eleven crew members standing behind rolls of bubble wrap and a carton."></div><figcaption><h3>Meet the crew</h3><p>The team with packing supplies before loading.</p></figcaption></figure>
+    <figure class="plate pair" aria-label="2 of 5" hidden><div class="film"><img src="../assets/photos/furniture.jpg" loading="lazy" alt="Wrapped furniture standing upright against the wall."><img src="../assets/photos/boxes.jpg" loading="lazy" alt="Smaller wrapped pieces grouped by the window."></div><figcaption><h3>Inside the home</h3><p>Furniture and smaller pieces wrapped separately, ready to load.</p></figcaption></figure>
+    <figure class="plate store" aria-label="3 of 5" hidden><div class="film"><img src="../assets/photos/warehouse.jpg" loading="lazy" alt="A wrapped quilt and labelled boxes on a pallet in the warehouse."></div><figcaption><h3>At the warehouse</h3><p>Cartons, bedding and wooden furniture grouped on a pallet.</p></figcaption></figure>
+    <figure class="plate day" aria-label="4 of 5" hidden><div class="film"><img src="../assets/photos/day.webp" loading="lazy" alt="Mockup of the blue and orange Gati logo on a truck parked outside a house."></div><figcaption><h3>Truck branding preview</h3><p>The proposed Gati lettering and colours in daylight. Digitally edited.</p></figcaption></figure>
+    <figure class="plate night" aria-label="5 of 5" hidden><div class="film"><img src="../assets/photos/night.webp" loading="lazy" alt="Night view of the proposed branding on a blue truck with an orange cab."></div><figcaption><h3>Truck branding preview</h3><p>A second look at the proposed design under lights. Digitally edited.</p></figcaption></figure>
+  </div>
+</section>
 <section class="bodypart faq" id="sg-faq">
 <h2>Before you book.</h2>
 <div class="answers">
@@ -339,7 +352,8 @@
 <div><h3>Services</h3><a href="../services/home/index.html">Home relocation</a>
 <a href="../services/office/index.html">Office relocation</a>
 <a href="../services/vehicle/index.html">Vehicle transport</a></div>
-<div><h3>Planning</h3><button data-jump="process">How we move</button><button data-jump="care">Item care</button><button data-jump="faq">FAQs</button></div>
+<div><h3>Planning</h3><button data-jump="process">How we move</button><button data-jump="care">Item care</button><button data-jump="photos">Photos</button>
+<button data-jump="faq">FAQs</button></div>
 <div><h3>Gati</h3><a href="../about/index.html">About us</a><a href="../contact/index.html">Contact us</a></div>
 <nav class="footer-cities" aria-label="Locations">
 <h3><a href="../locations/index.html">Locations ↗</a></h3>
@@ -370,6 +384,7 @@
 <div class="links">
 <a href="../index.html">Home</a><button data-jump="services">Services</button><button data-jump="process">Process</button>
 <button data-jump="care">Item care</button>
+<button data-jump="photos">Photos</button>
 <button data-jump="faq">FAQs</button><button data-popup="chat">Contact <span>↗</span></button>
 </div>
 </div>

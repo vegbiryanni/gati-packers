@@ -211,9 +211,37 @@ function close(){
   syncDock();
   if(opener)opener.focus({preventScroll:true});
 }
+const album=q(".album"), plates=[...album.querySelectorAll("figure")];
+let photo=0, finger;
+function showPhoto(index){
+  photo=(index+plates.length)%plates.length;
+  plates.forEach((el,i)=>el.hidden=i!==photo);
+  album.querySelector(".paging strong").textContent=String(photo+1).padStart(2,"0");
+  if(!reduce.matches)plates[photo].animate([{opacity:.55},{opacity:1}],{duration:200});
+}
+album.addEventListener("click",event=>{
+  const arrow=event.target.closest("[data-turn]");
+  if(arrow)showPhoto(photo+Number(arrow.dataset.turn));
+});
+album.addEventListener("keydown",event=>{
+  if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+    event.preventDefault();
+    showPhoto(photo+(event.key==="ArrowLeft"?-1:1));
+  }
+});
+album.addEventListener("touchstart",event=>{
+  finger=event.touches.length===1&&event.target.closest(".film")?event.touches[0]:null;
+},{passive:true});
+album.addEventListener("touchend",event=>{
+  if(!finger)return;
+  const end=event.changedTouches[0],dx=end.clientX-finger.clientX;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(end.clientY-finger.clientY))showPhoto(photo+(dx<0?1:-1));
+  finger=null;
+},{passive:true});
 function jump(target){
   if(!veil.hidden)close();
   const to=q("#sg-"+target);
+  if(target==="photos") {to.focus({preventScroll:true})}
   const top=target==="home"?0:Math.max(0,to.offsetTop-8);
   window.scrollTo({top,behavior:reduce.matches?"instant":"smooth"});
 }
@@ -241,6 +269,7 @@ root.addEventListener("click",event=>{
   if(b.dataset.popup)open(b.dataset.popup,b);
   if(b.dataset.jump){
     if(b.classList.contains("see")){intent=true;updateLinks()}
+    if(b.classList.contains("peek"))showPhoto(0);
     jump(b.dataset.jump);
   }
 });

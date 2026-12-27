@@ -20,6 +20,7 @@
 <nav class="toplinks" aria-label="Main navigation">
 <button data-jump="services">Services</button>
 <button data-jump="process">Process</button>
+<button data-jump="photos">Photos</button>
 <button data-jump="faq">FAQs</button>
 <button data-popup="chat" aria-haspopup="dialog">Contact ↗</button>
 </nav>
@@ -31,6 +32,7 @@
 {{actions}}
 </div>
 <button class="down" data-jump="{{next}}"><b>↓</b> {{nextLabel}}</button>
+<button class="peek" data-jump="photos"><span aria-hidden="true"><img src="{{base}}assets/photos/warehouse.jpg" alt=""><img src="{{base}}assets/photos/crew.jpg" alt=""></span>Meet the crew <b>↘</b></button>
 </section>
 <main>
 {{guide}}
@@ -48,7 +50,8 @@
 <div class="footer-links">
 <div class="signature">{{logo}}<p>Packers and Movers</p></div>
 <div><h3>Services</h3>{{serviceLinks}}</div>
-<div><h3>Planning</h3><button data-jump="process">How we move</button><button data-jump="care">Item care</button><button data-jump="faq">FAQs</button></div>
+<div><h3>Planning</h3><button data-jump="process">How we move</button><button data-jump="care">Item care</button><button data-jump="photos">Photos</button>
+<button data-jump="faq">FAQs</button></div>
 <div><h3>Gati</h3><a href="{{base}}about/index.html">About us</a><a href="{{base}}contact/index.html">Contact us</a></div>
 <nav class="footer-cities" aria-label="Locations">
 <h3><a href="{{base}}locations/index.html">Locations ↗</a></h3>
@@ -68,6 +71,7 @@
 <div class="links">
 <a href="{{base}}index.html">Home</a><button data-jump="services">Services</button><button data-jump="process">Process</button>
 <button data-jump="care">Item care</button>
+<button data-jump="photos">Photos</button>
 <button data-jump="faq">FAQs</button><button data-popup="chat">Contact <span>↗</span></button>
 </div>
 </div>
