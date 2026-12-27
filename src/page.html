@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} | {{name}}</title>
+<meta name="description" content="{{description}}">
+{{robots}}
+<link rel="icon" href="{{base}}assets/g.svg">
+<link rel="stylesheet" href="{{base}}assets/site.css">
+<script defer src="{{base}}assets/site.js"></script>
+</head>
+<body>
+<div id="sg-studio" data-kind="{{kind}}" data-city="{{city}}" data-whatsapp="{{whatsapp}}" data-phone="{{phone}}">
+<div class="window">
+<section class="cover" id="sg-home">
+{{scene}}
+<header>
+{{logo}}
+<nav class="toplinks" aria-label="Main navigation">
+<button data-jump="services">Services</button>
+<button data-jump="process">Process</button>
+<details class="locations"><summary>Locations</summary><div>{{cities}}<a href="{{base}}locations/index.html">All locations →</a></div></details>
+<button data-jump="faq">FAQs</button>
+<button data-popup="chat" aria-haspopup="dialog">Contact ↗</button>
+</nav>
+{{mode}}
+</header>
+<div class="intro">
+<h1>{{heading}}</h1>
+<p>{{intro}}</p>
+{{actions}}
+</div>
+<button class="down" data-jump="{{next}}"><b>↓</b> {{nextLabel}}</button>
+</section>
+<main>
+{{guide}}
+{{moves}}
+<section class="bodypart directory" id="sg-cities">
+<h2>Where are you moving?</h2>
+<p>Choose a location for planning tips. Check your pickup and delivery PIN codes with us to confirm availability.</p>
+<div class="cities">{{cities}}</div>
+</section>
+<section class="end" id="sg-contact">
+<svg viewBox="100 170 900 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#sg-land"/></svg>
+<h2>Where to next?</h2>{{actions}}
+</section>
+</main>
+<footer>
+<div class="signature">{{logo}}<p>Packers and Movers</p></div>
+<div><h3>Moving services</h3>{{serviceLinks}}</div>
+<div><h3>Planning</h3><button data-jump="process">How we move</button><button data-jump="care">Item care</button><button data-jump="route">Gurgaon → Hyderabad</button></div>
+<div><h3>Gati</h3><a href="{{base}}about/index.html">About us</a><a href="{{base}}locations/index.html">Locations</a><a href="{{base}}contact/index.html">Contact us</a></div>
+<div class="footline"><span>{{name}}</span><button data-jump="home">Back to top ↑</button></div>
+</footer>
+</div>
+<nav class="dock" aria-label="Quick navigation" inert>
+<button data-popup="menu" aria-label="Open menu" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5"/></svg></button>
+<button data-popup="chat" aria-haspopup="dialog">Contact <span>→</span></button>
+</nav>
+<div class="veil" hidden>
+<div class="box list" role="dialog" aria-label="Menu" aria-modal="true" hidden>
+<button class="close" aria-label="Close menu" data-close>{{x}}</button>
+<div class="links">
+<a href="{{base}}index.html">Home</a><button data-jump="services">Services</button><button data-jump="process">Process</button>
+<button data-jump="care">Item care</button><button data-jump="route">Route</button><button data-jump="cities">Locations</button>
+<button data-jump="faq">FAQs</button><button data-popup="chat">Contact <span>↗</span></button>
+</div>
+</div>
+<div class="box chatbox" role="dialog" aria-label="Contact Gati" aria-modal="true" hidden>
+<svg viewBox="490 200 500 280" preserveAspectRatio="xMidYMid slice" class="chatart" aria-hidden="true"><use href="#sg-land"/><use href="#sg-truck"/></svg>
+<button class="close" data-close aria-label="Close contact window">{{x}}</button>
+<div class="chatbody">
+<h2>Let’s plan your move.</h2>
+<p class="destination">{{name}}</p>
+{{dialogActions}}
+<p class="hint" role="status">{{notice}}</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

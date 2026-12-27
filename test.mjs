@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {existsSync, readFileSync, readdirSync} from 'node:fs';
+import {dirname, join} from 'node:path';
+
+const config = JSON.parse(readFileSync('src/site.json'));
+const locations = JSON.parse(readFileSync('src/locations.json'));
+const pages = readdirSync('docs', {recursive:true}).filter(file=>file.endsWith('index.html'));
+assert.equal(pages.length,locations.length+7);
+const titles = new Set();
+for (const path of pages) {
+  const file=join('docs',path);
+  const html=readFileSync(file,'utf8');
+  assert.doesNotMatch(html,/Safegati|<form\b|get (a )?quote|{{|undefined|window\.openai/i,path);
+  assert.equal((html.match(/<h1>/g)||[]).length,1,path);
+  const title=html.match(/<title>(.+)<\/title>/)[1];
+  assert(!titles.has(title),title);
+  titles.add(title);
+  assert.equal(html.includes('noindex'),config.preview,path);
+  for(const [channel,scheme] of [['whatsapp','https://wa.me/'],['phone','tel:+']]){
+    assert.equal((html.match(new RegExp('data-channel="'+channel+'"','g'))||[]).length,3,path);
+    assert.equal(html.includes(scheme),Boolean(config[channel]),path);
+  }
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length,path);
+  for (const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (url.startsWith('#')) assert(ids.includes(url.slice(1)),path+' '+url);
+    else if (!/^(https:|tel:)/.test(url)) assert(existsSync(join(dirname(file),url)),path+' '+url);
+  }
+  for (const [,target] of html.matchAll(/data-jump="([^"]+)"/g)) assert(ids.includes('sg-'+target),target);
+}
+console.log('Checked '+pages.length+' pages, navigation targets, contact modes and preview settings.');
