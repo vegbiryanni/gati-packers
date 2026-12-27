@@ -26,11 +26,16 @@ for (const path of pages) {
   for (const nav of html.matchAll(/<(?:nav class="toplinks"|div class="links")[^>]*>([\s\S]*?)<\/(?:nav|div)>/g)) {
     assert.doesNotMatch(nav[1],/locations|route/i,path);
   }
+  assert.match(html,/site\.css\?v=[a-f0-9]{12}"/);
+  assert.match(html,/site\.js\?v=[a-f0-9]{12}"/);
+  assert.doesNotMatch(html.split('<main>')[0], /<img\b/);
+  assert.equal((html.match(/data-stage="/g)||[]).length,4);
+  assert.match(html, /<option value="bike">Bike/);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,path);
   for (const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (url.startsWith('#')) assert(ids.includes(url.slice(1)),path+' '+url);
-    else if (!/^(https:|tel:)/.test(url)) assert(existsSync(join(dirname(file),url)),path+' '+url);
+    else if (!/^(https:|tel:)/.test(url)) assert(existsSync(join(dirname(file),url.split('?')[0])),path+' '+url);
   }
   for (const [,target] of html.matchAll(/data-jump="([^"]+)"/g)) assert(ids.includes('sg-'+target),target);
 }

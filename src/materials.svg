@@ -1,0 +1,69 @@
+<!-- Shared packing materials in the 440 by 362 care scene. -->
+<radialGradient id="sg-air" cx=".36" cy=".25" r=".78">
+  <stop stop-color="#fff" stop-opacity=".43"/>
+  <stop offset=".55" stop-color="#effaff" stop-opacity=".07"/>
+  <stop offset=".84" stop-color="#35485d" stop-opacity=".30"/>
+  <stop offset="1" stop-color="#fff" stop-opacity=".65"/>
+</radialGradient>
+<g id="sg-bubble">
+  <circle r="5.35" fill="url(#sg-air)" stroke="#fff" stroke-opacity=".57" stroke-width=".55"/>
+  <path d="M-3.9-.9Q-3.1-4-.5-3.9M2.5 3.3l.7-.7" fill="none" stroke="#fff" stroke-opacity=".9" stroke-linecap="round" stroke-width="1.25"/>
+</g>
+<linearGradient id="sg-clear">
+  <stop stop-color="#cde5fc" stop-opacity=".84"/>
+  <stop offset=".065" stop-color="#fff" stop-opacity=".45"/>
+  <stop offset=".16" stop-color="#55677d" stop-opacity=".32"/>
+  <stop offset=".42" stop-color="#cbe9ff" stop-opacity=".1"/>
+  <stop offset=".71" stop-color="#fff" stop-opacity=".31"/>
+  <stop offset=".94" stop-color="#5c6a7f" stop-opacity=".3"/>
+  <stop offset="1" stop-color="#e2f7ff" stop-opacity=".98"/>
+</linearGradient>
+<linearGradient id="sg-glint" x1="0" y1="0" x2=".95" y2=".16">
+  <stop stop-color="#d5eaff" stop-opacity=".2"/>
+  <stop offset=".17" stop-color="#fff" stop-opacity=".02"/>
+  <stop offset=".24" stop-color="white" stop-opacity=".65"/>
+  <stop offset=".29" stop-color="white" stop-opacity=".12"/>
+  <stop offset=".59" stop-color="#d8efff" stop-opacity=".15"/>
+  <stop offset=".74" stop-color="white" stop-opacity=".68"/>
+  <stop offset=".8" stop-color="#fff" stop-opacity=".05"/>
+  <stop offset="1" stop-color="#9cb4c7" stop-opacity=".4"/>
+</linearGradient>
+<pattern id="sg-strands" patternUnits="userSpaceOnUse" width="440" height="29" patternTransform="rotate(-8)">
+  <path fill="#d7eeff" opacity=".17" d="M0 0Q220 18 440 0V17Q220 36 0 17Z"/>
+  <path d="M0 1Q220 19 440 1M0 3Q220 21 440 3M0 7Q220 20 440 9M0 16Q220 31 440 15M0 18Q220 36 440 18M0 23Q220 41 440 23" stroke="#fff" stroke-width=".6" opacity=".66" fill="none"/>
+</pattern>
+<pattern id="sg-cross" patternUnits="userSpaceOnUse" width="440" height="46" patternTransform="rotate(15)">
+  <path d="M0 0h440v14H0Z" fill="#cceaff" opacity=".12"/>
+  <path d="M0 1h440M0 3h440M0 10h440M0 21h440M0 24h440M0 44h440" stroke="white" stroke-width=".58" opacity=".54"/>
+</pattern>
+<g id="sg-clear-wrap">
+  <rect width="440" height="362" fill="url(#sg-glint)"/>
+  <rect width="440" height="362" fill="url(#sg-strands)"/>
+  <rect width="440" height="362" fill="url(#sg-cross)"/>
+</g>
+<path id="sg-sleeve" d="M174 49Q220 34 266 49L268 72C258 92 249 107 274 128Q328 161 322 213Q320 251 278 279L275 297Q220 310 165 297L162 279Q119 251 118 213Q113 160 166 128C190 107 182 90 172 72Z"/>
+<clipPath id="sg-vase-clip"><use href="#sg-sleeve"/></clipPath>
+<g id="sg-vase-pad">
+  <use href="#sg-sleeve" fill="#c2dae1" opacity=".22"/>
+  <use href="#sg-sleeve" fill="url(#sg-clear)" stroke="#edfaff" stroke-width="1.5"/>
+  <ellipse cx="220" cy="50" rx="46" ry="8" fill="#e0f7ff" fill-opacity=".38" stroke="white" stroke-opacity=".72"/>
+  <ellipse cx="220" cy="50" rx="35" ry="4.2" fill="#607685" opacity=".28"/>
+</g>
+<g id="sg-vase-seams" clip-path="url(#sg-vase-clip)">
+  <path d="M179 105Q218 118 263 105M128 247Q220 279 312 247" stroke="#fff0bb" stroke-opacity=".71" stroke-width="12" fill="none"/>
+  <path d="M179 99Q218 112 263 99M128 241Q220 274 312 241" stroke="white" stroke-opacity=".75" fill="none"/>
+  <path d="M188 51Q205 101 184 126C127 196 154 239 184 280L187 297" stroke="#fff" stroke-opacity=".24" stroke-width="7" fill="none"/>
+</g>
+<path id="sg-stretched" d="M171 48Q220 33 269 48L273 110Q316 149 323 184L324 221Q321 260 276 299Q220 312 164 299Q121 263 116 221L117 184Q124 149 167 110Z"/>
+<clipPath id="sg-pot-film"><use href="#sg-stretched"/></clipPath>
+<g id="sg-vase-film">
+  <use href="#sg-stretched" fill="url(#sg-clear)" stroke="#f0fcff" stroke-width="1.5"/>
+  <use href="#sg-clear-wrap" clip-path="url(#sg-pot-film)"/>
+  <path d="M119 192Q220 220 319 173M132 257Q206 254 323 211M170 91Q210 112 271 85" fill="none" stroke="white" stroke-width="1.7" opacity=".85"/>
+</g>
+<clipPath id="sg-monitor-clip"><rect x="38" y="43" width="364" height="229" rx="16"/></clipPath>
+<g id="sg-monitor-film">
+  <rect x="38" y="43" width="364" height="229" rx="16" fill="url(#sg-clear)" stroke="#eefbff" stroke-width="2"/>
+  <use href="#sg-clear-wrap" clip-path="url(#sg-monitor-clip)"/>
+  <path d="M42 59L397 112M43 236L399 154M41 132L395 70M43 248L398 237" stroke="white" opacity=".65" stroke-width="1" fill="none"/>
+</g>

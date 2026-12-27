@@ -6,9 +6,9 @@
 <title>{{title}} | {{name}}</title>
 <meta name="description" content="{{description}}">
 {{robots}}
-<link rel="icon" href="{{base}}assets/g.svg">
-<link rel="stylesheet" href="{{base}}assets/site.css">
-<script defer src="{{base}}assets/site.js"></script>
+<link rel="icon" href="{{base}}assets/g.svg?v={{iconVersion}}">
+<link rel="stylesheet" href="{{base}}assets/site.css?v={{cssVersion}}">
+<script defer src="{{base}}assets/site.js?v={{jsVersion}}"></script>
 </head>
 <body>
 <div id="sg-studio" data-kind="{{kind}}" data-city="{{city}}" data-whatsapp="{{whatsapp}}" data-phone="{{phone}}">
@@ -32,7 +32,6 @@
 {{actions}}
 </div>
 <button class="down" data-jump="{{next}}"><b>↓</b> {{nextLabel}}</button>
-<button class="peek" data-jump="photos"><span aria-hidden="true"><img src="{{base}}assets/photos/warehouse.jpg" alt=""><img src="{{base}}assets/photos/crew.jpg" alt=""></span>Meet the crew <b>↘</b></button>
 </section>
 <main>
 {{guide}}

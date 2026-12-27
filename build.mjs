@@ -1,4 +1,8 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const version = file => createHash('sha256').update(readFileSync('docs/assets/'+file)).digest('hex').slice(0,12);
+const versions = {cssVersion:version('site.css'),jsVersion:version('site.js'),iconVersion:version('g.svg')};
+const truckMark = readFileSync('docs/assets/g.svg','utf8').replace('<svg ', '<svg x="-8" y="2.75" width="39" height="19.5" ');
 const read = file => readFileSync('src/'+file,'utf8').trim();
 const site = JSON.parse(read('site.json'));
 const locations = JSON.parse(read('locations.json'));
@@ -29,11 +33,14 @@ function page(path,title,heading,intro,content='',city='',kind='home'){
   const serviceLinks=services.map(([key,label])=>link('services/'+key,label)).join('\n');
 
   const fields={
-    ...site,base,title,heading,intro,kind,city,cities,serviceLinks,guide:content,
+    ...site,...versions,base,title,heading,intro,kind,city,cities,serviceLinks,guide:content,
     description:city?'Planning a move in '+city+'? '+intro+' Check route availability and explore home, office and vehicle transport.':title+'. '+intro,
     robots:site.preview?'<meta name="robots" content="noindex,nofollow">':'',
     logo:'<a class="logo" aria-label="Gati home" href="'+base+'index.html"><svg viewBox="-8 0 39 25" aria-hidden="true"><use href="#sg-logo"/></svg>Gati</a>',
-    mode:read('mode.html'),scene:read('scene.svg').replaceAll('{{base}}',base),skyline:read('skyline.svg'),moves:read('moves.html').replace('{{photos}}',read('photos.html')).replaceAll('{{base}}',base),
+    mode:read('mode.html'),scene:read('scene.svg').replace('{{truckMark}}',truckMark).replaceAll('{{base}}',base),skyline:read('skyline.svg'),moves:read('moves.html')
+      .replace('{{materials}}',read('materials.svg'))
+      .replace('{{scooter}}',read('scooter.svg'))
+      .replace('{{photos}}',read('photos.html')).replaceAll('{{base}}',base),
     next:content?'guide':'services',
     nextLabel:path==='locations'?'Browse guides':content?'Read more':'Our services',
     actions:actions(false),dialogActions:actions(true),

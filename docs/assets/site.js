@@ -15,7 +15,8 @@ const moves={
     object:"A ceramic vase.",
     stages:[
       ["Check","Look closely at the rim and base for chips. A photo gives you a clear record of the vase before it travels."],
-      ["Wrap","Soft paper goes around the glaze first. A cushioned outer layer protects the rim and the widest part of the vase."],
+      ["Wrap","Soft paper protects the glaze. We wind bubble wrap around the neck, body and base, with extra cushioning at the rim."],
+      ["Stretch film","Clear stretch film holds the bubble wrap in place and helps keep dust and splashes off the vase."],
       ["Box","Padding separates the vase from all six sides of the carton. The room label tells the crew where to unpack it."]
     ],
     faqs:[
@@ -38,6 +39,7 @@ const moves={
     stages:[
       ["Match","Before your IT team disconnects the display, record the desk number. The same ID travels with the monitor and its accessories."],
       ["Shield","A soft screen cover and four corner protectors keep the display surface away from hard edges. The desk label stays visible."],
+      ["Stretch film","Clear stretch film keeps the corner protectors in place and helps shield the monitor from dust and splashes."],
       ["Box","The monitor sits upright between padded supports. Its cables travel in a separate labelled pouch so plugs stay clear of the screen."]
     ],
     faqs:[
@@ -78,6 +80,45 @@ const frames=[...root.querySelectorAll("[data-stage]")];
 const care=q("#sg-care"),reduce=matchMedia("(prefers-reduced-motion: reduce)");
 let opener=null,stage=0,kind="home",intent=false,active=-1,animFrame=0;
 const parcel=q(".parcel"),spin=q(".spin");
+const vehicle=q("#sg-vehicle");
+const motorbike={
+  object:"A bike in transit.",
+  stages:[
+    ["Cargo sheet","We cover the body, seat and handlebars with a padded cargo sheet. The folds cushion exposed edges and painted panels."],
+    ["Stretch film","Overlapping turns of clear stretch film hold the sheet snugly around the bike and help keep out dust and splashes."],
+    ["Inspect","At delivery, we remove the wrapping and check the mirrors, panels and wheels with you against the pickup photos."]
+  ]
+};
+vehicle.addEventListener("change",()=>setFrame(0));
+
+// Project rows onto the front of a surface of revolution. Compress each
+// bubble near the silhouette and curve each row with the viewing angle.
+function drawBubbles(){
+  const layer=q(".bubbles");
+  if(layer.childElementCount)return;
+  const profile=[[47,39],[55,48],[71,48],[87,39],[103,37],[115,41],[129,55],
+    [142,76],[157,91],[176,99],[193,102],[207,103],[222,101],[241,94],
+    [261,81],[279,60],[291,56],[299,53]];
+  const round=x=>Math.round(x*10)/10;
+  let segment=1;
+  for(let row=0;row<24;row++){
+    const y=51+row*10.45;
+    while(profile[segment][0]<y)segment++;
+    const [y0,r0]=profile[segment-1], [y1,r1]=profile[segment];
+    const radius=r0+(r1-r0)*(y-y0)/(y1-y0);
+    const arc=Math.round(Math.PI*radius/12);
+    for(let i=0;i<arc;i++){
+      const angle=Math.PI*((i+(row%2 ? .75 : .25))/arc-.5);
+      const depth=Math.cos(angle);
+      const x=round(220+radius*Math.sin(angle));
+      const top=round(y+radius*.092*depth);
+      const cell=document.createElementNS("http://www.w3.org/2000/svg","use");
+      cell.setAttribute("href","#sg-bubble");
+      cell.setAttribute("transform","translate("+x+" "+top+") scale("+round(.24+.76*depth)+" 1)");
+      layer.append(cell);
+    }
+  }
+}
 let showingLabel=false;
 function faceLabel(show){
   showingLabel=show;
@@ -94,13 +135,21 @@ function remember(){
   try { localStorage.setItem("gati-theme",root.dataset.mode) } catch {}
 }
 function setFrame(n){
-  stage=Number.isInteger(n)&&n>=0&&n<frames.length?n:0;
-  const story=moves[kind].stages;
+  const isVehicle=kind==="vehicle";
+  vehicle.hidden=!isVehicle;
+  const bike=isVehicle&&vehicle.value==="bike";
+  const item=bike?motorbike:moves[kind];
+  const story=item.stages;
+  stage=Number.isInteger(n)&&n>=0&&n<story.length?n:0;
+  care.dataset.item=bike?"bike":isVehicle?"car":kind;
   care.dataset.frame=String(stage);
-  spin.hidden=kind==="vehicle"||stage!==2;
+  q("#sg-object").textContent=item.object;
+  spin.hidden=isVehicle||stage!==3;
+  if(kind==="home"&&stage===1)drawBubbles();
   faceLabel(false);
   frames.forEach((b,i)=>{
-    b.textContent=story[i][0];
+    b.hidden=!story[i];
+    b.textContent=story[i]?.[0]??"";
     b.setAttribute("aria-pressed",String(i===stage));
   });
   q("#sg-caption").textContent=story[stage][1];
@@ -128,7 +177,6 @@ function selectMove(next,explicit=true,frame=0){
   if(changed&&!reduce.matches){
     q(".itinerary").animate([{opacity:.45,transform:"translateY(5px)"},{opacity:1,transform:"none"}],{duration:260,easing:"ease-out"});
   }
-  q("#sg-object").textContent=m.object;
   setFrame(frame);
   root.querySelectorAll(".faq .variable").forEach((f,i)=>{
     if(changed)f.open=false;
@@ -217,7 +265,7 @@ function showPhoto(index){
   photo=(index+plates.length)%plates.length;
   plates.forEach((el,i)=>el.hidden=i!==photo);
   album.querySelector(".paging strong").textContent=String(photo+1).padStart(2,"0");
-  if(!reduce.matches)plates[photo].animate([{opacity:.55},{opacity:1}],{duration:200});
+  if(!reduce.matches)plates[photo].querySelector(".film").animate([{opacity:.55},{opacity:1}],{duration:200});
 }
 album.addEventListener("click",event=>{
   const arrow=event.target.closest("[data-turn]");
@@ -269,7 +317,6 @@ root.addEventListener("click",event=>{
   if(b.dataset.popup)open(b.dataset.popup,b);
   if(b.dataset.jump){
     if(b.classList.contains("see")){intent=true;updateLinks()}
-    if(b.classList.contains("peek"))showPhoto(0);
     jump(b.dataset.jump);
   }
 });
