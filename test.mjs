@@ -23,18 +23,18 @@ for (const path of pages) {
   assert.doesNotMatch(html,/Featured route|Preferred route|sg-route|Gurgaon (?:to|→) Hyderabad/i,path);
   if(config.whatsapp){
     const drafts=[...html.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)];
-    assert.equal(drafts.length,3);
+    assert.equal(drafts.length,html.includes('class="pickup"')?4:3);
     for(const [,href] of drafts){
       const target=new URL(href);
       assert.equal(target.pathname,'/'+config.whatsapp);
-      assert.match(target.searchParams.get('text'),/\n\nFrom: ____\nTo: ____$/);
+      assert.match(target.searchParams.get('text'),/\n\nFrom: (?:____|[A-Za-z ]+)\nTo: ____$/);
     }
   }
   if(config.phone)assert.equal(html.split('href="tel:+'+config.phone+'"').length,4);
   const slides=[...html.matchAll(/<figure class="plate [^"]+" aria-label="(\d+) of (\d+)"/g)];
   assert(slides.length>=11);
   slides.forEach(([,i,n],k)=>{assert.equal(+i,k+1);assert.equal(+n,slides.length)});
-  assert.equal((html.match(/assets\/makes\/\w+\.svg/g)||[]).length,8);
+  assert.equal((html.match(/assets\/makes\/\w+\.svg/g)||[]).length,16);
   const footer=html.match(/<footer>([\s\S]+?)<\/footer>/)[1];
   assert.equal((footer.match(/locations\/[a-z]+\/index.html/g)||[]).length,locations.length,path);
   for (const nav of html.matchAll(/<(?:nav class="toplinks"|div class="links")[^>]*>([\s\S]*?)<\/(?:nav|div)>/g)) {
@@ -49,7 +49,7 @@ for (const path of pages) {
   assert.match(html, /data-engine="scene3d.js\?v=[a-f0-9]{12}"/);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,path);
-  for (const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+  for (const [,url] of html.matchAll(/(?:href|src|data-full|data-wide)="([^"]+)"/g)) {
     if (url.startsWith('#')) assert(ids.includes(url.slice(1)),path+' '+url);
     else if (!/^(https:|tel:)/.test(url)) assert(existsSync(join(dirname(file),url.split('?')[0])),path+' '+url);
   }
@@ -60,7 +60,7 @@ console.log('Checked '+pages.length+' pages, navigation targets, contact modes a
 assert(existsSync("docs/assets/models/vase-bubbles.webp"));
 const scenes = JSON.parse(readFileSync('engine/stages.json'));
 for(const [item,sequence] of Object.entries(scenes)){
-  for(const step of sequence.split(' ')){
+  for(const step of ['turn',...sequence.split(' ')]){
     const image = readFileSync('docs/assets/models/'+item+'-'+step+'.webp');
     assert.equal(image.toString('ascii',8,12),'WEBP',item+' '+step);
   }

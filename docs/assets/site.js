@@ -230,39 +230,146 @@ spin.addEventListener("click",()=>faceLabel(!showingLabel));
 function remember(){
   try { localStorage.setItem("gati-theme",root.dataset.mode) } catch {}
 }
-// Static renders paint immediately. Load one shared 3D renderer on interaction.
-let engine,viewId=0,currentView=null,frameHandle;
+// A worker prepares WebGL and compiles materials while the page stays interactive.
+// Offline copies and older browsers use the same renderer on the main thread.
+let engine,viewId=0,frameHandle,pendingFrame,rendering=false;
 const hero=q(".model-hero"), assetBase=root.dataset.assets;
-function loadEngine(){
- if(!engine)engine=new Promise((resolve,reject)=>{
+const saver=navigator.connection?.saveData||/2g/.test(navigator.connection?.effectiveType||"");
+const idle=fn=>window.requestIdleCallback?requestIdleCallback(fn,{timeout:650}):setTimeout(fn,65);
+const near=(el,fn,margin=1000)=>{
+ const obs=new IntersectionObserver(rows=>{
+  if(rows.some(row=>row.isIntersecting)){obs.disconnect();fn()}
+ },{rootMargin:margin+"px 0px"});
+ obs.observe(el);
+};
+function mainRenderer(){
+ return new Promise((resolve,reject)=>{
   const script=document.createElement("script");
   script.src=assetBase+root.dataset.engine;
-  script.onload=()=>resolve(window.gatiDraw);script.onerror=reject;
-  document.head.append(script);
+  script.onload=()=>{
+   let current,render;
+   resolve(data=>{
+    if(current!==data.key){
+     render=window.gatiDraw(data.key,data.width,data.height);current=data.key;
+    }
+    return render(data.t,data.turn);
+   });
+  };
+  script.onerror=reject;document.head.append(script);
  });
- return engine;
 }
-async function playModel(target,key,animate,turn=0){
- const id=++viewId;
- cancelAnimationFrame(frameHandle);
+function loadEngine(){
+ if(engine)return engine;
+ if(location.protocol!=="file:"&&window.Worker&&window.OffscreenCanvas&&window.createImageBitmap){
+  try{
+   const worker=new Worker(assetBase+root.dataset.engine);
+   let logo=Array.from(root.querySelectorAll("#sg-logo path"),p=>p.getAttribute("d"));
+   let broken=false,fail;
+   worker.onerror=()=>{broken=true;fail?.(Error("Renderer unavailable"))};
+   return engine=Promise.resolve(async data=>{
+    try{
+     if(broken)throw Error("Worker stopped");
+     return await new Promise((resolve,reject)=>{
+      fail=reject;
+      worker.onmessage=e=>e.data.error?reject(Error(e.data.error)):resolve(e.data.bitmap);
+      worker.postMessage({...data,logo});logo=null;
+     });
+    }catch{
+     worker.terminate();
+     engine=mainRenderer();
+     return (await engine)(data);
+    }
+   });
+  }catch{}
+ }
+ return engine=mainRenderer();
+}
+// Keep only the newest pointer position while a frame is rendering.
+async function requestFrame(job){
+ if(rendering){pendingFrame=job;return}
+ rendering=true;
+ const {target,key,id,turn,animate,start,warm}=job;
+ const canvas=target.querySelector("canvas");
  try{
-  const draw=await loadEngine();
+  const render=await loadEngine();
   if(id!==viewId)return;
+  const progress=animate?(start?Math.min(1,(performance.now()-start)/680):0):1;
+  const source=await render({key,width:canvas.width,height:canvas.height,t:progress*progress*(3-2*progress),turn});
+  if(!warm&&id===viewId&&target.dataset.key===key){
+   const ctx=canvas.getContext("2d");
+   ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(source,0,0);
+   target.classList.remove("primed");target.classList.add("painted");
+   if(progress<1){
+    job.start||=performance.now();
+    frameHandle=requestAnimationFrame(()=>{if(id===viewId)requestFrame(job)});
+   }
+  }
+  source.close?.();
+ }catch{
+  if(!warm){root.dataset.flat="1";target.classList.remove("painted");q(".rotate-model").hidden=stage!==0}
+ }finally{
+  rendering=false;
+  if(pendingFrame){
+   const latest=pendingFrame;pendingFrame=null;
+   if(latest.id===viewId)requestFrame(latest);
+  }
+ }
+}
+function playModel(target,key,animate,turn=0){
+ cancelAnimationFrame(frameHandle);
+ requestFrame({target,key,id:++viewId,turn,animate});
+}
+function warmModel(target){
+ if(saver||reduce.matches||root.dataset.flat)return;
+ const id=viewId;
+ idle(()=>{
+  if(id===viewId&&!rendering&&!target.hidden&&!target.classList.contains('painted')){
+   requestFrame({target,key:target.dataset.key,id,turn:0,warm:true});
+  }
+ });
+}
+const prepared=new Map();
+function prepareImage(url){
+ if(saver||prepared.has(url))return;
+ const img=new Image();img.decoding="async";img.fetchPriority="low";img.src=url;
+ prepared.set(url,img);
+ if(prepared.size>12)prepared.delete(prepared.keys().next().value);
+ img.decode().catch(()=>prepared.delete(url));
+}
+const stageURL=(key,step)=>assetBase+"models/"+key+"-"+step+".webp?v="+root.dataset.engine.split("?v=")[1];
+function ahead(key,names,index){
+ for(const step of names.slice(index+1,index+3))prepareImage(stageURL(key,step));
+}
+function prepareItem(key){
+ const states=library[kind][key]?.[2];
+ if(states)ahead(key,Object.keys(states),-1);
+ if(key==="vase")loadBubbles();
+}
+function loadBubbles(){
+ const mask=q("image.bubbles");
+ if(!mask.hasAttribute("href"))mask.setAttribute("href",assetBase+"models/vase-bubbles"+(innerWidth<650?"-small":"")+".webp");
+}
+// Display a pre-rendered reverse angle while the GPU starts up. The real
+// renderer takes over as soon as the same view is ready.
+function turnPreview(target,angle){
+ if(!angle){
+  target.classList.remove("painted","primed");
+  return;
+ }
+ const [model,step,sequence]=target.dataset.key.split(":");
+ if(sequence.split(",")[0]!==step)return;
+ const url=stageURL(model,"turn"),ticket=viewId;
+ const image=prepared.get(url)||new Image();
+ const display=()=>{
+  if(ticket!==viewId||target.classList.contains("painted")||!image.naturalWidth)return;
   const canvas=target.querySelector("canvas"),ctx=canvas.getContext("2d");
-  if(!currentView||currentView.key!==key){
-   currentView={key,render:draw(key,canvas.width,canvas.height)};
-  }
-  const start=performance.now();
-  function paint(time){
-   if(id!==viewId)return;
-   const progress=animate?Math.min(1,(time-start)/680):1;
-   const source=currentView.render(progress*progress*(3-2*progress),turn);
-   ctx.clearRect(0,0,canvas.width,canvas.height);
-   ctx.drawImage(source,0,0);target.classList.add("painted");
-   if(progress<1)frameHandle=requestAnimationFrame(paint);
-  }
-  paint(start);
- }catch{root.dataset.flat="1";target.classList.remove("painted");q(".rotate-model").hidden=true}
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  target.classList.add("primed");
+ };
+ if(!image.src)image.src=url;
+ if(image.complete)display();
+ else image.decode().then(display).catch(()=>{});
 }
 function tilt(target){
  let pending=0;
@@ -273,20 +380,34 @@ function tilt(target){
   cancelAnimationFrame(pending);
   pending=requestAnimationFrame(()=>playModel(target,target.dataset.key,false,turn));
  });
- target.addEventListener("pointerleave",()=>{
+ target.addEventListener("pointerleave",e=>{
+  if(e.pointerType==="touch")return;
   cancelAnimationFrame(pending);
   if(target.classList.contains("painted"))playModel(target,target.dataset.key,false);
  });
 }
 tilt(hero);
 hero.addEventListener("pointerup",e=>{
- if(e.pointerType==="touch"&&!reduce.matches)playModel(hero,hero.dataset.key,false,hero.classList.toggle("turned")?-.36:0);
+ if(e.pointerType==="touch"&&!reduce.matches){
+  const angle=hero.classList.toggle("turned")?-.36:0;
+  playModel(hero,hero.dataset.key,false,angle);turnPreview(hero,angle);
+ }
 });
-if(!reduce.matches){
- const watch=new IntersectionObserver(entries=>{
-  if(entries.some(e=>e.isIntersecting)){loadEngine().catch(()=>{});watch.disconnect()}
- },{rootMargin:"220px"});
- watch.observe(viewport);
+const afterHero=()=>{
+ if(window.scrollY<innerHeight)warmModel(hero);
+ if(navigator.maxTouchPoints&&!reduce.matches)prepareImage(stageURL("hero","turn"));
+};
+hero.querySelector("img").decode().catch(()=>{}).then(afterHero);
+near(viewport,()=>{if(!viewport.hidden)warmModel(viewport)},650);
+for(const event of ["pointerover","focusin"])options.addEventListener(event,e=>{
+ const item=e.target.closest("[data-item-key]");
+ if(item)prepareItem(item.dataset.itemKey);
+});
+for(const el of root.querySelectorAll("[data-service],[data-type]")){
+ el.addEventListener("pointerenter",()=>{
+  const group=el.dataset.service||el.dataset.type,k=selected[group];
+  if(library[group][k][2])ahead(k,Object.keys(library[group][k][2]),-1);
+ });
 }
 let lastModel="",reveal,previousLayer;
 function clearReveal(){
@@ -329,6 +450,7 @@ function setFrame(n){
  const story=description?names.map(s=>[labels[s],description[s]]):moves[kind].stages;
  stage=Number.isInteger(n)&&n>=0&&n<story.length?n:0;
  const step=names[stage],isModel=Boolean(description);
+ if(key==="vase")loadBubbles();
  care.dataset.item=key;
  care.dataset.frame=String(stage);
  care.classList.toggle("has-model",isModel);
@@ -351,16 +473,19 @@ function setFrame(n){
   viewport.dataset.key=code;
   viewport.classList.remove("turned");
   q(".rotate-model").textContent="Turn view ↻";
-  q(".rotate-model").hidden=!!root.dataset.flat;
-  viewport.classList.remove("painted");
+  q(".rotate-model").hidden=!!root.dataset.flat&&stage!==0;
+  viewport.classList.remove("painted","primed");
   const still=viewport.querySelector("img"), prior=still.cloneNode();
   still.alt=title+" · "+labels[step];
-  still.src=assetBase+"models/"+key+"-"+step+".webp?v="+root.dataset.engine.split("?v=")[1];
+  still.src=stageURL(key,step);
+  if(stage===0)prepareImage(stageURL(key,"turn"));
+  idle(()=>{if(viewport.dataset.key===code)ahead(key,names,stage)});
   if(!reduce.matches&&lastModel!==code&&lastModel&&care.getBoundingClientRect().bottom>0&&care.getBoundingClientRect().top<innerHeight){
    if(["sheet","bubble","film"].includes(step)&&prior.src&&lastModel.startsWith(key+":"+names[stage-1]+":"))revealCover(still,prior,step,viewId);
    else if(["load","ramp","parts"].includes(step))playModel(viewport,code,true);
    else viewport.animate([{opacity:.35},{opacity:1}],{duration:320});
   }
+  if(care.getBoundingClientRect().top<innerHeight&&care.getBoundingClientRect().bottom>0&&!['load','ramp','parts'].includes(step))warmModel(viewport);
   lastModel=code;
  }
 }
@@ -370,6 +495,7 @@ q(".rotate-model").onclick=()=>{
  const angle=viewport.classList.toggle("turned")?-.51:0;
  q(".rotate-model").textContent=angle?"Front view ↺":"Turn view ↻";
  playModel(viewport,viewport.dataset.key,false,angle);
+ turnPreview(viewport,angle);
 };
 function selectMove(next,explicit=true,frame=0){
   if(!Object.hasOwn(moves,next))next="home";
@@ -402,6 +528,7 @@ function selectMove(next,explicit=true,frame=0){
   });
   if(changed)q("#sg-status").textContent="Showing "+m.label+" moving steps, care guide and FAQs.";
   updateLinks();
+  if(galleryReady)setGallery();
   queueTruck();
 }
 function setMode(dark){
@@ -409,6 +536,7 @@ function setMode(dark){
   mode.setAttribute("aria-pressed",String(dark));
 }
 
+let galleryReady=false;
 try { setMode(localStorage.getItem("gati-theme")==="dark") } catch { setMode(false) }
 selectMove(root.dataset.kind,root.dataset.kind!=="home");
 mode.addEventListener("click",()=>{
@@ -494,51 +622,167 @@ function close(after){
  }
  exitTimer=setTimeout(finish,245);
 }
-const album=q(".album"), plates=[...album.querySelectorAll("figure")];
-let photo=0, finger;
-function showPhoto(index){
-  photo=(index+plates.length)%plates.length;
-  plates.forEach((el,i)=>el.hidden=i!==photo);
-  album.querySelector(".paging strong").textContent=String(photo+1).padStart(2,"0");
-  if(!reduce.matches)plates[photo].querySelector(".film").animate([{opacity:.55},{opacity:1}],{duration:200});
+// Prepare the current spread and its neighbours. Reserve originals for the viewer.
+const album=q(".album"), collection=[...album.querySelectorAll(".plate")];
+const spreads={home:[1,2,3,4,5,7,10],office:[6,1,3,2,7,10],vehicle:[0,9,8,10]};
+let plates=[],photo=0,activeGroup,visibleAlbum=false;
+const wrap=(n,len)=>(n%len+len)%len;
+function warmPhoto(index){
+ const plate=plates[wrap(index,plates.length)];
+ for(const img of plate.querySelectorAll("img")){
+  if(!img.dataset.small)img.dataset.small=img.getAttribute("src");
+  const source=!saver&&window.innerWidth>640?img.dataset.wide:img.dataset.small;
+  if(img.getAttribute("src")!==source)img.src=source;
+  img.fetchPriority=index===photo?"auto":"low";
+  img.loading="eager";img.decode().catch(()=>{});
+ }
 }
+function adjacent(){
+ if(saver)return;
+ warmPhoto(photo+1);
+ if(visibleAlbum)warmPhoto(photo-1);
+}
+function showPhoto(index,animate=true){
+ photo=wrap(index,plates.length);
+ const plate=plates[photo];
+ warmPhoto(photo);
+ collection.forEach(el=>el.hidden=el!==plate);
+ album.querySelector(".paging span").innerHTML="<strong>"+String(photo+1).padStart(2,"0")+"</strong> / "+String(plates.length).padStart(2,"0");
+ if(!reduce.matches&&animate)plate.querySelector(".film").animate([{opacity:.7},{opacity:1}],{duration:170});
+ idle(adjacent);
+}
+function swipe(area,move){
+ let start;
+ area.addEventListener("touchstart",e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+ area.addEventListener("touchend",e=>{
+  if(!start)return;
+  const end=e.changedTouches[0],dx=end.clientX-start.clientX;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(end.clientY-start.clientY))move(dx<0?1:-1);
+  start=null;
+ },{passive:true});
+}
+function arrows(area,move){
+ area.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1)}
+ });
+}
+const viewer=q(".viewer"),large=q(".enlarged img");
+let imageIndex=0,images=[],revision=0,origin;
+function displayFull(index){
+ const ticket=++revision;
+ imageIndex=wrap(index,images.length);
+ const img=images[imageIndex],full=new Image();
+ large.alt=img.alt;large.src=img.currentSrc||img.src;
+ viewer.querySelector("span").textContent=(imageIndex+1)+" / "+images.length+"  ·  "+img.closest("figure").querySelector("h3").textContent;
+ full.src=img.dataset.full;
+ full.decode().then(()=>{if(revision===ticket)large.src=full.src}).catch(()=>{});
+ const next=images[wrap(imageIndex+1,images.length)];
+ prepareImage(next.getAttribute("src"));
+}
+viewer.addEventListener("close",()=>{
+ revision++;large.removeAttribute("src");origin?.focus({preventScroll:true});
+});
+viewer.addEventListener("click",e=>{
+ const dir=e.target.closest("[data-browse]");
+ if(dir)displayFull(imageIndex+Number(dir.dataset.browse));
+ else if(e.target===viewer||e.target.matches("[data-dismiss],.enlarged"))viewer.close();
+});
+swipe(q(".enlarged"),dir=>displayFull(imageIndex+dir));
+arrows(viewer,dir=>displayFull(imageIndex+dir));
 album.addEventListener("click",event=>{
-  const arrow=event.target.closest("[data-turn]");
-  if(arrow)showPhoto(photo+Number(arrow.dataset.turn));
+ const arrow=event.target.closest("[data-turn]"),button=event.target.closest(".zoom");
+ if(arrow)showPhoto(photo+Number(arrow.dataset.turn));
+ if(button){
+  origin=button;
+  images=plates.flatMap(el=>[...el.querySelectorAll("img")]);
+  displayFull(images.indexOf(button.querySelector("img")));viewer.showModal();
+ }
 });
-album.addEventListener("keydown",event=>{
-  if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
-    event.preventDefault();
-    showPhoto(photo+(event.key==="ArrowLeft"?-1:1));
-  }
-});
-album.addEventListener("touchstart",event=>{
-  finger=event.touches.length===1&&event.target.closest(".film")?event.touches[0]:null;
-},{passive:true});
-album.addEventListener("touchend",event=>{
-  if(!finger)return;
-  const end=event.changedTouches[0],dx=end.clientX-finger.clientX;
-  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(end.clientY-finger.clientY))showPhoto(photo+(dx<0?1:-1));
-  finger=null;
-},{passive:true});
-const makes=q("#makes-track");
-function slideMakes(dir){
-  const last=makes.scrollWidth-makes.clientWidth;
-  const step=makes.firstElementChild.getBoundingClientRect().width;
-  const left=dir>0 && makes.scrollLeft>=last-2 ? 0 :
-    dir<0 && makes.scrollLeft<2 ? last : makes.scrollLeft+dir*step;
-  makes.scrollTo({left,behavior:reduce.matches?"instant":"smooth"});
+arrows(album,dir=>showPhoto(photo+dir));
+swipe(album,dir=>showPhoto(photo+dir));
+near(album,()=>{visibleAlbum=true;adjacent()},1400);
+window.matchMedia("(min-width:641px)").addEventListener("change",()=>{warmPhoto(photo);adjacent()});
+
+// Three copies allow native touch scrolling across the seam in either direction.
+const strip=q(".makes"),rail=q(".rail"),belt=q("#makes-track"),pause=q(".autoplay");
+let paused=reduce.matches,over=false,touching=false,onscreen=false,until=0,tick=0,offset=0,lastTick=0;
+function loopWidth(){return belt.getBoundingClientRect().width/3}
+function toggleMotion(){
+ pause.setAttribute("aria-label",paused?"Play slideshow":"Pause slideshow");
+ pause.querySelector("path").setAttribute("d",paused?"M6 4 19 12 6 20Z":"M8 5v14M16 5v14");
+ cancelAnimationFrame(tick);lastTick=0;
+ if(!paused&&onscreen&&!strip.hidden&&!document.hidden&&!touching&&!over&&!rail.matches(":focus-visible"))tick=requestAnimationFrame(drift);
 }
-q(".makes").addEventListener("click",e=>{
-  const button=e.target.closest("[data-slide]");
-  if(button)slideMakes(Number(button.dataset.slide));
+function drift(now){
+ const width=loopWidth();
+ if(width&&lastTick&&now>until){
+  offset+=Math.min(60,now-lastTick)*.028;
+  if(offset>=width*2)offset-=width;
+  rail.scrollLeft=offset;
+ }
+ lastTick=now;tick=requestAnimationFrame(drift);
+}
+function manual(){
+ until=performance.now()+2700;
+ offset=rail.scrollLeft;
+}
+function slide(dir){
+ const cycle=loopWidth();
+ if(!cycle)return;
+ manual();
+ const step=cycle/8;
+ const left=cycle+wrap(Math.round(offset/step)+dir,8)*step;
+ const target=left-offset>cycle/2?left-cycle:left-offset< -cycle/2?left+cycle:left;
+ rail.scrollTo({left:target,behavior:reduce.matches?"instant":"smooth"});
+}
+rail.addEventListener("scroll",()=>{
+ const cycle=loopWidth();
+ if(!cycle)return;
+ if(Math.abs(rail.scrollLeft-offset)>1)manual();
+ if(rail.scrollLeft<=1||rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-1){
+  rail.scrollLeft=cycle+wrap(rail.scrollLeft,cycle);offset=rail.scrollLeft;
+ }
+},{passive:true});
+rail.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){over=true;toggleMotion()}});
+rail.addEventListener("pointerleave",()=>{over=false;toggleMotion()});
+rail.addEventListener("touchstart",()=>{touching=true;toggleMotion()},{passive:true});
+for(const type of ["touchend","touchcancel"])rail.addEventListener(type,()=>{touching=false;manual();toggleMotion()},{passive:true});
+for(const type of ["focus","blur"])rail.addEventListener(type,()=>requestAnimationFrame(toggleMotion));
+strip.addEventListener("click",event=>{
+ const arrow=event.target.closest("[data-slide]");
+ if(arrow)slide(Number(arrow.dataset.slide));
+ if(event.target.closest(".autoplay")){paused=!paused;toggleMotion()}
 });
-makes.addEventListener("keydown",e=>{
-  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
-    e.preventDefault();
-    slideMakes(e.key==="ArrowLeft"?-1:1);
+arrows(rail,slide);
+new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;toggleMotion()}).observe(strip);
+new ResizeObserver(()=>{if(!strip.hidden){offset=loopWidth();rail.scrollLeft=offset}}).observe(rail);
+reduce.addEventListener("change",()=>{paused=reduce.matches;toggleMotion()});
+document.addEventListener("visibilitychange",toggleMotion);
+function setGallery(){
+ if(activeGroup===kind)return;
+ activeGroup=kind;
+ root.querySelectorAll("[data-choose]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.choose===kind));
+ plates=spreads[kind].map(i=>collection[i]);
+ plates.forEach((el,i)=>el.setAttribute("aria-label",(i+1)+" of "+plates.length));
+ album.querySelector(".kicker").textContent=moves[kind].label+" gallery";
+ showPhoto(0,false);
+ strip.hidden=kind==="home";belt.replaceChildren();
+ if(!strip.hidden){
+  const office=kind==="office";
+  strip.querySelector(".kicker").textContent=office?"Office relocation":"Vehicle transport";
+  q("#makes-title").innerHTML=office?"Office equipment <em>we move.</em>":"Cars <em>we move.</em>";
+  q(".makes-copy").textContent=office?"We pack screens, computers and printers by workstation so each team can find its equipment.":"From a hatchback to an SUV, we check the ground clearance and wheel position before loading.";
+  const template=q("#logos-"+kind);
+  for(let i=0;i<3;i++){
+   const copy=template.content.cloneNode(true);
+   if(i!==1)copy.querySelectorAll("li").forEach(li=>li.setAttribute("aria-hidden","true"));
+   belt.append(copy);
   }
-});
+  offset=loopWidth();rail.scrollLeft=offset;until=0;
+ }
+ toggleMotion();
+}
+galleryReady=true;setGallery();
 function jump(target){
   if(!veil.hidden)return close(()=>jump(target));
   const to=q("#sg-"+target);

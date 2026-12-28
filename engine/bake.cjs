@@ -1,7 +1,8 @@
 const {chromium}=require('playwright'),fs=require('node:fs');
+const turns=process.argv.includes('--turns');
 const plans=require('./stages.json');
 (async()=>{const b=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']});try{
- const p=await b.newPage();p.on('pageerror',e=>console.log(e.message));p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,280))});
+ const p=await b.newPage({reducedMotion:'reduce'});p.on('pageerror',e=>console.log(e.message));p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,280))});
  const dest='../docs/assets/models/';fs.mkdirSync(dest,{recursive:true});
  await p.goto(require('node:url').pathToFileURL(process.cwd()+'/../docs/index.html').href);await p.addScriptTag({path:'../docs/assets/scene3d.js'});
  if(process.argv.length===2 || process.argv.includes('vase')){
@@ -41,8 +42,18 @@ const plans=require('./stages.json');
  fs.writeFileSync(dest+'vase-bubbles.webp',Buffer.from(bubbles.split(',')[1],'base64'));
  }
  for(let [name,line] of Object.entries(plans)){
- if(process.argv.length>2&&!process.argv.includes(name))continue;
+ if(!turns&&process.argv.length>2&&!process.argv.includes(name))continue;
  const items=line.split(' ');
+ if(turns||process.argv.length===2||process.argv.includes(name)){
+  // An instant first tap even on devices still starting the WebGL context.
+  const still=await p.evaluate(([name,list])=>{
+    const hero=name==='hero',key=name+':'+list[0]+':'+list.join(',');
+    const fn=window.gatiDraw(key,hero?736:528,hero?421:435);
+    return fn(1,hero?-.36:-.51).toDataURL('image/webp',.86);
+  },[name,items]);
+  fs.writeFileSync(dest+name+'-turn.webp',Buffer.from(still.split(',')[1],'base64'));
+  if(turns)continue;
+ }
  for(const id of items){
  const src=await p.evaluate(([name,id,list])=>{const hero=name==='hero';const key=name+':'+id+':'+list.join(',');const fn=window.gatiDraw(key,hero?1472:792,hero?842:652);return fn().toDataURL('image/webp',.93)},[name,id,items]);
  if(!src.includes('image/webp'))throw Error(src.slice(0,30));

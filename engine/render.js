@@ -1,5 +1,5 @@
 function init(){
- renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});
+ renderer=new T.WebGLRenderer({canvas:typeof document==='undefined'?new OffscreenCanvas(1,1):undefined,alpha:true,antialias:true,preserveDrawingBuffer:true});
  renderer.localClippingEnabled=true;
  scene=new T.Scene();
  camera=new T.OrthographicCamera(-5,5,4,-4,.01,100);
@@ -59,4 +59,20 @@ function draw(key,width,height){
  return renderer.domElement
  }
 }
-window.gatiDraw=draw;
+// Use the same scene builder in the website worker and the offline renderer.
+if(typeof document!=="undefined")window.gatiDraw=draw;
+else {
+ let key,frame;
+ self.onmessage=({data})=>{
+  try{
+   if(data.logo)logo=data.logo;
+   if(key!==data.key){
+    frame=draw(data.key,data.width,data.height);
+    key=data.key;
+   }
+   const surface=frame(data.t,data.turn);
+   const bitmap=surface.transferToImageBitmap();
+   self.postMessage({bitmap},[bitmap]);
+  }catch(error){self.postMessage({error:String(error)})}
+ };
+}

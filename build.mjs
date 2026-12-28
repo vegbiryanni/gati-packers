@@ -27,8 +27,9 @@ function actions(dialog,kind){
     .replace('{{whatsappAttrs}}',site.whatsapp?'href="https://wa.me/'+site.whatsapp+'?text='+draft+'" target="_blank" rel="noopener noreferrer"':missing)
     .replace('{{phoneAttrs}}',site.phone?'href="tel:+'+site.phone+'"':missing);
 }
-function guide(label,heading,first,second){
-  return '<section class="guide bodypart" id="sg-guide"><div><div class="kicker">'+label+'</div><h2>'+heading+'</h2></div><div><p>'+first+'</p><p>'+second+'</p></div></section>';
+function guide(label,heading,first,second,city=""){
+  const pickup=city&&site.whatsapp?'<a class="pickup" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+site.whatsapp+'?text='+encodeURIComponent("Hi Gati, I’m planning a move. "+request.replace("From: ____","From: "+city))+'">Use '+city+' as pickup on WhatsApp ↗</a>':"";
+  return '<section class="guide bodypart" id="sg-guide"><div><div class="kicker">'+label+'</div><h2>'+heading+'</h2></div><div><p>'+first+'</p><p>'+second+'</p>'+pickup+'</div></section>';
 }
 function page(path,title,heading,intro,content='',city='',kind='home'){
   const base=path?'../'.repeat(path.split('/').length):'./';
@@ -64,7 +65,7 @@ const directory = locations.map(([name,state,topic])=>
 page('locations','Locations','Plan a move<br>by location.','Find practical tips for pickup and delivery in your city.',
   '<section class="bodypart directory" id="sg-guide"><h2>Local moving guides</h2><p>Check both PIN codes with the team to confirm availability.</p><div>'+directory+'</div></section>');
 for(const [name,state,topic,a,b] of locations){
-  page('locations/'+name.toLowerCase(),'Packers and movers in '+name,'Moving in<br>'+name+'?','Check pickup access, plan your dates and ask about availability.',guide(name+' · '+state,topic,a,b),name);
+  page('locations/'+name.toLowerCase(),'Packers and movers in '+name,'Moving in<br>'+name+'?','Check pickup access, plan your dates and ask about availability.',guide(name+' · '+state,topic,a,b,name),name);
 }
 for(const [key,title,lead,topic,a,b] of services){
   page('services/'+key,title,lead+',<br>'+({home:'room by room.',office:'desk by desk.',vehicle:'from A to B.'})[key],topic+'. See how to get ready for moving day.',guide(title,topic,a,b),'',key);

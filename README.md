@@ -33,7 +33,7 @@ Keep `preview` true until approval. This adds a noindex directive to each page. 
 
 The item picker, preparation notes, step descriptions and moving checklists live in `docs/assets/site.js`. When adding a model, match its item and stage keys to `engine/stages.json`. The vase and monitor use the original SVG artwork.
 
-The page displays WebP renders first. An optional Three.js renderer adds motion and multiple viewing angles. The hero, carrier and car are in `engine/models.js`. Packing geometry lives in `engine/goods.js` and lighting, camera and motion in `engine/render.js`. The bundler joins these in order. Commit the generated assets, including the Three.js licence.
+The page displays WebP renders first. The optional Three.js renderer runs in a worker when supported. A direct renderer also supports local offline previews. The first angle of each model is baked in advance for quick taps. Run `node bake.cjs --turns` inside engine to update only those views. The hero, carrier and car are in `engine/models.js`. Packing geometry lives in `engine/goods.js` and lighting, camera and motion in `engine/render.js`. The bundler joins these in order. Commit the generated assets, including the Three.js licence.
 
 For model changes, use a machine with Google Chrome installed. From the repository root run
 
@@ -48,4 +48,6 @@ The last command exercises the site in Chrome at seven widths. For content-only 
 
 ## Gallery and vehicle makes
 
-The gallery uses selected photos from the supplied moving-day collection. Keep readable registration plates, old branding and personal address labels out of new uploads. The vehicle list describes makes and models, without implying manufacturer endorsements. Monochrome SVG marks come from [Simple Icons 13.21.0](https://github.com/simple-icons/simple-icons/tree/13.21.0/icons). All trademarks belong to their respective owners.
+The gallery uses selected photos from the supplied moving-day collection. Keep readable registration plates, old branding and personal address labels out of new uploads. Home, office and vehicle galleries have separate photo selections. The office and car lists describe equipment and vehicle makes, without implying endorsements. Monochrome SVG marks come from [Simple Icons 13.21.0](https://github.com/simple-icons/simple-icons/tree/13.21.0/icons). All trademarks belong to their respective owners.
+
+Photo previews use a -small.webp and a -wide.webp variant. Keep the matching JPEG for the full-screen viewer. For small screens the hero and bubble mask use their -small.webp variants.

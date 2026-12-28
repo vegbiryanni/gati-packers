@@ -1,7 +1,7 @@
 <svg class="skyline" aria-hidden="true" viewBox="0 0 1200 212" preserveAspectRatio="xMidYMax slice">
 <defs>
   <linearGradient id="dusk" x2="0" y2="1">
-    <stop stop-color="#122032"/><stop offset=".39" stop-color="#384365"/>
+    <stop stop-color="#0c2925"/><stop offset=".39" stop-color="#315550"/>
     <stop offset=".69" stop-color="#b1686c"/><stop offset=".92" stop-color="#fc9f5e"/>
     <stop offset="1" stop-color="#ffd495"/>
   </linearGradient>
@@ -39,7 +39,7 @@
 </g>
 <path d="M14 144h23m49-15h17m114-2h12m7 0h12m163 16h25m133 1h14m14 0h8m220-9h12m220-14h32m29-16h24" stroke="#ffc683" stroke-width="7"/>
 <use href="#lamp" x="164"/><use href="#lamp" x="499"/><use href="#lamp" x="791"/><use href="#lamp" x="1126"/>
-<path d="M0 162h1200v50H0z" fill="#0e1929"/>
+<path d="M0 162h1200v50H0z" fill="#0a231f"/>
 <path d="M0 164h1200" stroke="#79717a" stroke-width="2"/>
 <path d="M0 189h1200" stroke="#a9a4a0" stroke-dasharray="42 30" stroke-width="2"/>
 <path d="M0 201h1200" stroke="#d88956" stroke-width="1.5"/>

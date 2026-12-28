@@ -19,14 +19,15 @@ function profile(p,pts,d,z,m,b=.015){
  const geo=new T.ExtrudeGeometry(s,{depth:d,bevelSegments:4,bevelSize:b,bevelThickness:b,bevelEnabled:b>0});
  return mesh(p,geo,m,0,0,z-d/2)
 }
-function canvas(w,h,draw){const a=document.createElement('canvas');a.width=w;a.height=h;draw(a.getContext('2d'),w,h);let tex=new T.CanvasTexture(a);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex}
+let logo;
+function canvas(w,h,draw){const a=typeof document==='undefined'?new OffscreenCanvas(w,h):document.createElement('canvas');a.width=w;a.height=h;draw(a.getContext('2d'),w,h);let tex=new T.CanvasTexture(a);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;return tex}
 function sign(p,x,y,z,w,h,words,fg,bg,angle=0){
  const map=canvas(1000,Math.round(1000*h/w),(c,W,H)=>{
  c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';
  if(words==='Gati'){
  c.save();c.translate(35,H/2-86);c.scale(.54,.54);
- const paths=document.querySelectorAll('#sg-logo path');
- paths.forEach((path,i)=>{c.fillStyle=i===3?'#ff623f':'#043e7c';c.fill(new Path2D(path.getAttribute('d')),'evenodd')});c.restore();
+ const paths=logo||Array.from(document.querySelectorAll('#sg-logo path'),p=>p.getAttribute('d'));
+ paths.forEach((path,i)=>{c.fillStyle=i===3?'#ff623f':'#043e7c';c.fill(new Path2D(path),'evenodd')});c.restore();
  c.fillStyle=fg;c.font='bold 218px Arial';c.fillText('Gati',655,H/2-35);c.font='bold 45px Arial';c.fillText('PACKERS AND MOVERS',660,H/2+87);
  }else{c.font='bold '+Math.min(H*.65,W*1.55/words.length)+'px Arial';c.fillText(words,W/2,H*.52,W*.94)}
  });
