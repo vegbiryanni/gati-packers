@@ -1,14 +1,5 @@
 <!-- Shared packing materials in the 440 by 362 care scene. -->
-<radialGradient id="sg-air" cx=".36" cy=".25" r=".78">
-  <stop stop-color="#fff" stop-opacity=".43"/>
-  <stop offset=".55" stop-color="#effaff" stop-opacity=".07"/>
-  <stop offset=".84" stop-color="#35485d" stop-opacity=".30"/>
-  <stop offset="1" stop-color="#fff" stop-opacity=".65"/>
-</radialGradient>
-<g id="sg-bubble">
-  <circle r="5.35" fill="url(#sg-air)" stroke="#fff" stroke-opacity=".57" stroke-width=".55"/>
-  <path d="M-3.9-.9Q-3.1-4-.5-3.9M2.5 3.3l.7-.7" fill="none" stroke="#fff" stroke-opacity=".9" stroke-linecap="round" stroke-width="1.25"/>
-</g>
+
 <linearGradient id="sg-clear">
   <stop stop-color="#cde5fc" stop-opacity=".84"/>
   <stop offset=".065" stop-color="#fff" stop-opacity=".45"/>
@@ -29,8 +20,8 @@
   <stop offset="1" stop-color="#9cb4c7" stop-opacity=".4"/>
 </linearGradient>
 <pattern id="sg-strands" patternUnits="userSpaceOnUse" width="440" height="29" patternTransform="rotate(-8)">
-  <path fill="#d7eeff" opacity=".17" d="M0 0Q220 18 440 0V17Q220 36 0 17Z"/>
-  <path d="M0 1Q220 19 440 1M0 3Q220 21 440 3M0 7Q220 20 440 9M0 16Q220 31 440 15M0 18Q220 36 440 18M0 23Q220 41 440 23" stroke="#fff" stroke-width=".6" opacity=".66" fill="none"/>
+  <path fill="#d7eeff" opacity=".29" d="M0 0Q220 18 440 0V17Q220 36 0 17Z"/>
+  <path d="M0 1Q220 19 440 1M0 3Q220 21 440 3M0 7Q220 20 440 9M0 16Q220 31 440 15M0 18Q220 36 440 18M0 23Q220 41 440 23" stroke="#fff" stroke-width=".88" opacity=".84" fill="none"/>
 </pattern>
 <pattern id="sg-cross" patternUnits="userSpaceOnUse" width="440" height="46" patternTransform="rotate(15)">
   <path d="M0 0h440v14H0Z" fill="#cceaff" opacity=".12"/>

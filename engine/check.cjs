@@ -7,7 +7,11 @@ const L=s=>page.locator(s), wait=n=>page.waitForTimeout(n);
 await page.goto(require('node:url').pathToFileURL(__dirname+'/../docs/index.html').href);await page.evaluate(()=>document.fonts.ready);
 await page.mouse.move(950,315);await L('.model-hero.painted').waitFor();console.log('webgl hero ok');
 await page.click('.toplinks [data-jump=care]');await wait(840);
-await page.click('#item-button');await wait(420);await page.click('[data-item-key=fridge]');await page.click('[data-stage="1"]');await L('.model-view.painted').waitFor();await wait(1140);
+await page.click('#item-button');await wait(420);await page.click('[data-item-key=fridge]');await page.click('[data-stage="1"]');await wait(500);
+await page.click('.rotate-model');await L('.model-view.painted').waitFor();
+await page.click('[data-stage="2"]');await wait(470);
+await page.click('[data-stage="3"]');await wait(500);
+assert.match(await L('.model-view img').getAttribute('src'),/fridge-film/);
 
 await page.click('[data-type=vehicle]');await wait(1200);await page.click('#item-button');await wait(440);await page.click('[data-item-key=bike]');await page.click('[data-stage="2"]');await wait(1180);
 await page.click('.dock [data-popup=menu]');await wait(500);await page.click('.list .close');await wait(320);assert(await L('.veil').isHidden());
@@ -22,6 +26,7 @@ for(let w of [1366,920,740,651,540,390,320]){
  if(q('.intro').getBoundingClientRect().top<q('.toplinks').getBoundingClientRect().bottom)issues.push('header hits title');
  for(const t of all('[data-type]')){
  t.click();
+ if(q("[data-record]:not([hidden])").dataset.record!==t.dataset.type)issues.push("record");
  if(q('[data-service][aria-pressed=true]').dataset.service!==t.dataset.type)issues.push('sync');
  if(all('[data-item-key]').length!==({home:5,office:5,vehicle:2})[t.dataset.type])issues.push('options');
  for(const key of all('[data-item-key]').map(k=>k.dataset.itemKey)){
@@ -30,6 +35,10 @@ for(let w of [1366,920,740,651,540,390,320]){
  for(const step of all('[data-stage]').filter(b=>!b.hidden)){
  step.click();
  if(q('.care').dataset.item!==key||!q('#sg-caption').textContent)issues.push(key);
+ if(['monitor','vase'].includes(key)&&step.dataset.stage==='2'){
+  const overlay=q(key==='monitor'?'.item-office .film-wrap':'.item-home .film-wrap');
+  if(!getComputedStyle(overlay).clipPath.startsWith('inset(0px'))issues.push(key+' missing film');
+ }
  if(full&&!q('.model-view').hidden){try{await q('.model-view img').decode()}catch{issues.push('asset '+q('.model-view img').src)}}
  }
  if(['vase','monitor'].includes(key)&&q('.spin').hidden)issues.push('box');

@@ -43,6 +43,7 @@ for (const path of pages) {
 }
 console.log('Checked '+pages.length+' pages, navigation targets, contact modes and preview settings.');
 
+assert(existsSync("docs/assets/models/vase-bubbles.webp"));
 const scenes = JSON.parse(readFileSync('engine/stages.json'));
 for(const [item,sequence] of Object.entries(scenes)){
   for(const step of sequence.split(' ')){

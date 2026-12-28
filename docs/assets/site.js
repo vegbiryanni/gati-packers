@@ -192,6 +192,7 @@ function fillPicker(){
   b.onclick=()=>{selected[kind]=key;togglePicker(false);trigger.focus({preventScroll:true});fillPicker();setFrame(0)};
   options.append(b);
  }
+ root.querySelectorAll("[data-record]").forEach(el=>el.hidden=el.dataset.record!==kind);
  const notes=q(".plan-points");
  notes.replaceChildren();
  for(const [title,copy] of guideCopy[kind]){
@@ -200,6 +201,7 @@ function fillPicker(){
  }
  q("#plan-title").textContent="Before your "+({home:"home move",office:"office move",vehicle:"vehicle pickup"})[kind]+".";
 }
+q(".print-plan").onclick=()=>window.print();
 trigger.onclick=()=>togglePicker(options.inert);
 q(".picker").addEventListener("keydown",e=>{
  if(e.key==="Escape"&&!options.inert){togglePicker(false);trigger.focus();e.preventDefault()}
@@ -215,32 +217,6 @@ for(const type of ["focusin","pointerdown"])document.addEventListener(type,e=>{
 });
 // Project rows onto the front of a surface of revolution. Compress each
 // bubble near the silhouette and curve each row with the viewing angle.
-function drawBubbles(){
-  const layer=q(".bubbles");
-  if(layer.childElementCount)return;
-  const profile=[[47,39],[55,48],[71,48],[87,39],[103,37],[115,41],[129,55],
-    [142,76],[157,91],[176,99],[193,102],[207,103],[222,101],[241,94],
-    [261,81],[279,60],[291,56],[299,53]];
-  const round=x=>Math.round(x*10)/10;
-  let segment=1;
-  for(let row=0;row<24;row++){
-    const y=51+row*10.45;
-    while(profile[segment][0]<y)segment++;
-    const [y0,r0]=profile[segment-1], [y1,r1]=profile[segment];
-    const radius=r0+(r1-r0)*(y-y0)/(y1-y0);
-    const arc=Math.round(Math.PI*radius/12);
-    for(let i=0;i<arc;i++){
-      const angle=Math.PI*((i+(row%2 ? .75 : .25))/arc-.5);
-      const depth=Math.cos(angle);
-      const x=round(220+radius*Math.sin(angle));
-      const top=round(y+radius*.092*depth);
-      const cell=document.createElementNS("http://www.w3.org/2000/svg","use");
-      cell.setAttribute("href","#sg-bubble");
-      cell.setAttribute("transform","translate("+x+" "+top+") scale("+round(.24+.76*depth)+" 1)");
-      layer.append(cell);
-    }
-  }
-}
 let showingLabel=false;
 function faceLabel(show){
   showingLabel=show;
@@ -281,7 +257,7 @@ async function playModel(target,key,animate,turn=0){
   const start=performance.now();
   function paint(time){
    if(id!==viewId)return;
-   const progress=animate?Math.min(1,(time-start)/930):1;
+   const progress=animate?Math.min(1,(time-start)/680):1;
    const source=currentView.render(progress*progress*(3-2*progress),turn);
    ctx.clearRect(0,0,canvas.width,canvas.height);
    ctx.drawImage(source,0,0);target.classList.add("painted");
@@ -314,8 +290,42 @@ if(!reduce.matches){
  },{rootMargin:"220px"});
  watch.observe(viewport);
 }
-let lastModel="";
+let lastModel="",reveal,previousLayer;
+function clearReveal(){
+ reveal?.cancel();
+ viewport.querySelector("img").style.removeProperty("visibility");
+ previousLayer?.remove();
+ previousLayer=null;
+}
+function revealCover(still,prior,step,id){
+ // The same baked views also work without WebGL. Decode both before the wipe.
+ const bottom=prior;
+ bottom.alt="";bottom.setAttribute("aria-hidden","true");
+ previousLayer=bottom;
+ still.after(bottom);
+ still.style.visibility="hidden";
+ const reset=()=>{if(previousLayer===bottom)still.style.removeProperty("visibility")};
+ Promise.all([still.decode(),bottom.decode()]).then(()=>{
+  reset();
+  if(id!==viewId||reduce.matches){bottom.remove();return}
+  const scooter=care.dataset.item==="bike";
+  const timing={duration:scooter?590:step==="film"?440:365,easing:"cubic-bezier(.3,.08,.29,1)",fill:"both"};
+  // Reveal the tyres, body and handlebars in order. Crop both layers along
+  // the same edge so a previous silhouette never shows through the new one.
+  const edge=step==="bubble"?[[0,0],[100,100]]:scooter?
+    [[100,100],[72,74],[54,42],[37,40],[0,0]]:[[100,100],[0,0]];
+  const cuts=out=>edge.map(([a,b])=>{
+   const line=step==="bubble"?a+"% 0%,"+b+"% 100%":"0% "+a+"%,100% "+b+"%";
+   const side=step==="bubble"?(out?"100% 100%,100% 0%":"0% 100%,0% 0%"):(out?"100% 0%,0% 0%":"100% 100%,0% 100%");
+   return {clipPath:"polygon("+line+","+side+")"};
+  });
+  const old=bottom.animate(cuts(true),timing);
+  reveal=still.animate(cuts(false),timing);
+  reveal.onfinish=()=>{bottom.remove();old.cancel();if(previousLayer===bottom)clearReveal()};
+ }).catch(()=>{reset();bottom.remove()});
+}
 function setFrame(n){
+ clearReveal();
  const key=selected[kind], [title,note,description]=library[kind][key];
  const names=description?Object.keys(description):[];
  const story=description?names.map(s=>[labels[s],description[s]]):moves[kind].stages;
@@ -330,7 +340,7 @@ function setFrame(n){
  q(".stage-count").textContent="Step "+(stage+1)+" of "+story.length;
  q(".step-next").textContent=stage===story.length-1?"Start again ↺":"Next step →";
  spin.hidden=isModel||stage!==3;
- if(key==="vase"&&stage>0)drawBubbles();
+
  faceLabel(false);
  frames.forEach((b,i)=>{
   b.hidden=!story[i];b.textContent=story[i]?.[0]??"";
@@ -345,11 +355,12 @@ function setFrame(n){
   q(".rotate-model").textContent="Turn view ↻";
   q(".rotate-model").hidden=!!root.dataset.flat;
   viewport.classList.remove("painted");
-  const still=viewport.querySelector("img");
+  const still=viewport.querySelector("img"), prior=still.cloneNode();
   still.alt=title+" · "+labels[step];
-  still.src=assetBase+"models/"+key+"-"+step+".webp";
+  still.src=assetBase+"models/"+key+"-"+step+".webp?v="+root.dataset.engine.split("?v=")[1];
   if(!reduce.matches&&lastModel!==code&&lastModel&&care.getBoundingClientRect().bottom>0&&care.getBoundingClientRect().top<innerHeight){
-   if(["sheet","bubble","film","load","ramp","parts"].includes(step))playModel(viewport,code,true);
+   if(["sheet","bubble","film"].includes(step)&&prior.src&&lastModel.startsWith(key+":"+names[stage-1]+":"))revealCover(still,prior,step,viewId);
+   else if(["load","ramp","parts"].includes(step))playModel(viewport,code,true);
    else viewport.animate([{opacity:.35},{opacity:1}],{duration:320});
   }
   lastModel=code;
@@ -357,6 +368,7 @@ function setFrame(n){
 }
 q(".step-next").onclick=()=>setFrame(stage+1);
 q(".rotate-model").onclick=()=>{
+ clearReveal();
  const angle=viewport.classList.toggle("turned")?-.51:0;
  q(".rotate-model").textContent=angle?"Front view ↺":"Turn view ↻";
  playModel(viewport,viewport.dataset.key,false,angle);
