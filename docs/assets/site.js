@@ -552,6 +552,7 @@ let galleryReady=false;
 try { setMode(localStorage.getItem("gati-theme")==="dark") } catch { setMode(false) }
 selectMove(root.dataset.kind,root.dataset.kind!=="home");
 mode.addEventListener("click",()=>{
+  root.dataset.skyMotion="";
   const dark=root.dataset.mode!=="dark";
   setMode(dark);
   remember();
@@ -562,8 +563,7 @@ function queueTruck(){
 function moveTruck(){
   animFrame=0;
   syncDock();
-  const middle=window.scrollY+window.innerHeight*.52;
-  const y=middle-process.offsetTop;
+  const y=window.innerHeight*.52-process.getBoundingClientRect().top;
   const street=skyline.getBoundingClientRect();
   const travel=Math.max(1,Math.min(window.innerHeight,document.documentElement.scrollHeight-window.scrollY-street.top));
   const progress=reduce.matches ? .5 : Math.min(1,Math.max(0,(window.innerHeight-street.top)/travel));
@@ -572,13 +572,19 @@ function moveTruck(){
   van.setAttribute("transform","translate("+x+" 0)");
   const h=track.offsetHeight;
   if(!h)return;
-  const pos=Math.min(.89,Math.max(.11,y/h));
+  // Match the road centreline x = 50 + 23 sin(7.9t - 1.7) and scale its tangent to the track.
+  const margin=Math.min(.24,(mini.clientHeight*.6+6)/h);
+  const pos=reduce.matches ? .5 : Math.min(1-margin,Math.max(margin,y/h));
+  const angle=pos*7.9-1.7;
+  const lean=-Math.atan(.23*7.9*Math.cos(angle)*track.clientWidth/h);
   const index=reduce.matches?-1:Math.max(0,steps.filter(row=>y>=row.offsetTop).length-1);
   if(index!==active){
     steps.forEach((row,i)=>row.classList.toggle("current",i===index));
     active=index;
   }
-  mini.style.top=(reduce.matches?50:100*pos)+"%";
+  mini.style.top=100*pos+"%";
+  mini.style.setProperty("--curve",(50+23*Math.sin(angle))+"%");
+  mini.style.setProperty("--lean",lean+"rad");
 }
 const observe=new ResizeObserver(queueTruck);
 [track,page,services,q(".cover"),skyline].forEach(el=>observe.observe(el));
