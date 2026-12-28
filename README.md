@@ -1,4 +1,4 @@
-# Gati Packers and Movers India Pvt Ltd
+# GATI Packers and Movers India Pvt Ltd
 
 [Website preview](https://vegbiryanni.github.io/gati-packers/)
 
@@ -24,6 +24,10 @@ This regenerates the pages, checks the browser JavaScript and validates internal
 This is a public preview. Location guides are for planning and do not claim branch offices. Check service details and local availability with the owner before launch.
 
 Update the public contact numbers in `src/site.json` as digits including the country code. The WhatsApp and phone numbers can differ. Empty values show the preview notice and cannot contact a stranger. With numbers configured, WhatsApp opens an editable message and the call link opens the dialler.
+
+The footer contact card uses the configured phone number and the build writes `docs/assets/GATI.vcf`. If the WhatsApp number changes, replace the old QR artwork with an SVG named `docs/assets/chat-NUMBER.svg` and verify the decoded destination before publishing. The template omits the QR code if there is no file for that number.
+
+The three service settings and the illustrated footer panorama in `docs/assets/settings/` are generated artwork. The gallery uses the supplied moving-day photographs.
 
 The browser emits a local `gati:contact` event for a configured contact click. No analytics provider is connected. There are no forms or lead records.
 

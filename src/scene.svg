@@ -51,7 +51,7 @@
 <path d="M540 400l267 7v9l-267-8z" fill="#eb612e"/>
 <path d="M540 294l267-10M545 294v114m257-123v130" fill="none" stroke="#736c72" stroke-width="2"/>
 <path d="M544 412l264 8" stroke="#e1d6cc" stroke-width="4" stroke-dasharray="28 15"/>
-<g transform="translate(587 301) skewY(-.7)"><rect width="176" height="93" rx="1" fill="#fff"/><svg x="4" y="4" width="168" height="54" viewBox="-8 0 39 25"><use href="#sg-logo"/></svg><text x="88" y="72" fill="#03427e" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="13">GATI PACKERS &amp; MOVERS</text><rect width="176" height="93" fill="url(#sg-ribs)" opacity=".58"/></g>
+<g transform="translate(587 301) skewY(-.7)"><rect width="176" height="93" rx="1" fill="#fff"/><svg x="4" y="4" width="168" height="54" viewBox="-8 0 39 25"><use href="#sg-logo"/></svg><text x="88" y="66" fill="#03427e" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="11">GATI PACKERS AND MOVERS<tspan x="88" dy="15">INDIA PVT LTD</tspan></text><rect width="176" height="93" fill="url(#sg-ribs)" opacity=".58"/></g>
 <path d="M813 420v-91q3-23 9-27h21q28 0 43 24l-15 10z" fill="#e05a26"/>
 <path d="M816 327l71-2q13 0 17 15l21 49v47l-14 8q-4-34-34-34-29-1-33 35l-29-3z" fill="url(#sg-cab)"/>
 <path d="M888 326l19 3q9 4 12 15l19 46-13 3-25-56z" fill="#ff9a56"/>

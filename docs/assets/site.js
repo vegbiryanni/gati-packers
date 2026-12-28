@@ -24,7 +24,7 @@ const moves={
       ["What should I share about my home?","Start with the number of rooms, floor levels and lift access. Mention furniture that may need to come apart before it fits through the door."],
       ["What should I keep with me?","Keep keys, documents, valuables, medicines and anything you need on the first night in a separate bag that travels with you."]
     ],
-    message:"Hi Gati, I’m planning a home move"
+    message:"Hi GATI, I’m planning a home move"
   },
   office:{
     label:"office",
@@ -46,7 +46,7 @@ const moves={
       ["How do we plan around working hours?","Share building access times, loading bay rules and the order in which teams need their equipment. These set the schedule for each batch."],
       ["Who reconnects our computers?","Plan for your IT team to disconnect, reconnect and test devices. Grouping cables and displays by workstation helps them match each set."]
     ],
-    message:"Hi Gati, I’m organising an office relocation"
+    message:"Hi GATI, I’m organising an office relocation"
   },
   vehicle:{
     label:"vehicle",
@@ -67,10 +67,22 @@ const moves={
       ["What details do you need for a car or bike?","Tell us the make, model, pickup area and destination. Mention low ground clearance or any issues that affect loading."],
       ["How should I prepare for pickup?","Remove personal belongings and loose accessories. Have the keys ready and confirm the required documents with the team before pickup."]
     ],
-    message:"Hi Gati, I’d like to transport a vehicle"
+    message:"Hi GATI, I’d like to transport a vehicle"
   }
 };
 const services=q(".services"),menu=q(".list"),track=q(".track"),mini=q(".mini"),process=q("#sg-process");
+// Warm the other choices only once the picker is near the viewport.
+if("IntersectionObserver" in window && !navigator.connection?.saveData){
+ const warmScenes=new IntersectionObserver(entries=>{
+   if(!entries[0].isIntersecting)return;
+   warmScenes.disconnect();
+   services.querySelectorAll(".vignette img").forEach(img=>{
+     if(!img.offsetWidth)img.fetchPriority="low";
+     img.loading="eager";
+   });
+ },{rootMargin:"180px"});
+ warmScenes.observe(services);
+}
 const skyline=q("svg.skyline"),van=q(".street-truck");
 const steps=[...process.querySelectorAll(".step")];
 const choices=[...services.querySelectorAll("[data-service]")];
@@ -556,7 +568,7 @@ function moveTruck(){
   const travel=Math.max(1,Math.min(window.innerHeight,document.documentElement.scrollHeight-window.scrollY-street.top));
   const progress=reduce.matches ? .5 : Math.min(1,Math.max(0,(window.innerHeight-street.top)/travel));
   const visibleWidth=1200*skyline.parentElement.clientWidth/street.width;
-  const x=562+(progress-.5)*(visibleWidth-212);
+  const x=495+(progress-.5)*(visibleWidth-260);
   van.setAttribute("transform","translate("+x+" 0)");
   const h=track.offsetHeight;
   if(!h)return;
@@ -581,7 +593,7 @@ window.addEventListener("pageshow",queueTruck);
 
 function updateLinks(){
   if(!root.dataset.whatsapp)return;
-  const greeting=intent?moves[kind].message:"Hi Gati, I’m planning a move";
+  const greeting=intent?moves[kind].message:"Hi GATI, I’m planning a move";
   const text=greeting+". "+messageTail;
   for(const link of root.querySelectorAll('[data-channel="whatsapp"]')){
     link.href="https://wa.me/"+root.dataset.whatsapp+"?text="+encodeURIComponent(text);
@@ -685,7 +697,7 @@ viewer.addEventListener("close",()=>{
 viewer.addEventListener("click",e=>{
  const dir=e.target.closest("[data-browse]");
  if(dir)displayFull(imageIndex+Number(dir.dataset.browse));
- else if(e.target===viewer||e.target.matches("[data-dismiss],.enlarged"))viewer.close();
+ else if(e.target===viewer||e.target.closest("[data-dismiss]")||e.target.matches(".enlarged"))viewer.close();
 });
 swipe(q(".enlarged"),dir=>displayFull(imageIndex+dir));
 arrows(viewer,dir=>displayFull(imageIndex+dir));

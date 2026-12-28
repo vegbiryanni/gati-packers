@@ -24,11 +24,13 @@ function canvas(w,h,draw){const a=typeof document==='undefined'?new OffscreenCan
 function sign(p,x,y,z,w,h,words,fg,bg,angle=0){
  const map=canvas(1000,Math.round(1000*h/w),(c,W,H)=>{
  c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';
- if(words==='Gati'){
- c.save();c.translate(35,H/2-86);c.scale(.54,.54);
+ if(words==='wordmark'){
+ c.save();c.translate(30,H/2-75);c.scale(.47,.47);
  const paths=logo||Array.from(document.querySelectorAll('#sg-logo path'),p=>p.getAttribute('d'));
  paths.forEach((path,i)=>{c.fillStyle=i===3?'#ff623f':'#043e7c';c.fill(new Path2D(path),'evenodd')});c.restore();
- c.fillStyle=fg;c.font='bold 218px Arial';c.fillText('Gati',655,H/2-35);c.font='bold 45px Arial';c.fillText('PACKERS AND MOVERS',660,H/2+87);
+ c.fillStyle=fg;c.font='bold 170px Arial';c.fillText('GATI',660,H/2-70);
+ c.font='bold 48px Arial';c.fillText('PACKERS AND MOVERS',660,H/2+39,620);
+ c.font='bold 45px Arial';c.fillText('INDIA PVT LTD',660,H/2+98);
  }else{c.font='bold '+Math.min(H*.65,W*1.55/words.length)+'px Arial';c.fillText(words,W/2,H*.52,W*.94)}
  });
  const o=mesh(p,new T.PlaneGeometry(w,h),mat(0xffffff,{map}),x,y,z);o.rotation.y=angle;return o
@@ -61,7 +63,7 @@ function lorry(p,carrier=false,inside=false){
  for(let y of [1.13,3.59])box(g,-1.12,y,s*1.17,5.68,.083,.055,0x4372a1);
  for(let x of [-3.9,1.66])box(g,x,2.35,s*1.17,.085,2.53,.05,metal);
  box(g,-1.12,1.26,s*1.18,5.6,.068,.023,amber);
- sign(g,-1.12,2.43,s*1.18,3.97,1.29,'Gati','#05396b','#ffffff',s>0?0:pi)
+ sign(g,-1.12,2.43,s*1.18,3.97,1.29,'wordmark','#05396b','#ffffff',s>0?0:pi)
  }
  }else{
  box(g,-1.12,2.38,-1.12,5.6,2.57,.07,navy);
@@ -69,7 +71,7 @@ function lorry(p,carrier=false,inside=false){
  box(g,-1.12,3.65,0,5.7,.08,2.34,navy);
  box(g,1.65,2.38,0,.12,2.5,2.3,navy);
  box(g,-1.12,2.4,1.16,5.6,2.5,.025,mat(0x78cfff,{transparent:true,opacity:carrier?.17:.05,depthWrite:false}));
- sign(g,-1.1,3.25,-1.03,1.64,.52,'Gati','#05396b','#ffffff');
+ sign(g,-1.1,3.25,-1.03,1.64,.52,'wordmark','#05396b','#ffffff');
  for(let x of [-3.91,1.65])box(g,x,2.38,1.16,.08,2.54,.08,0x6fd1ff)
  }
  const cab=group(g);

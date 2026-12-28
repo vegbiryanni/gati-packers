@@ -291,36 +291,9 @@ body.paused{overflow:hidden}
 #sg-studio .directory a{padding:18px 0;line-height:1.6;border-top:1px solid var(--line)}
 #sg-studio .directory a span{display:block;color:var(--move-ink);font:400 clamp(22px,2.4cqw,31px) var(--display)}
 #sg-studio .directory a:hover span{text-decoration:underline;text-underline-offset:4px}
-#sg-studio footer,#sg-studio .end{color:#fffaf3;background:#0e1929;--line:#354256;--mut:#c8d2df;--detail:#ffa56d;border-radius:var(--round);overflow:hidden}
-#sg-studio .end{background:#122032}
-#sg-studio .invitation{padding:clamp(40px,5cqw,80px) 4.6% 1%;display:flex;align-items:center;justify-content:space-between;gap:24px}
-#sg-studio .invitation h2{font-size:clamp(38px,5.9cqw,86px);letter-spacing:-.045em}
-#sg-studio .invitation p{max-width:39ch;color:var(--mut);margin-top:16px;font-size:clamp(16px,1.5cqw,22px);line-height:1.44}
 
-#sg-studio .invitation .actions .call{background:transparent;color:#fffaf3;border-color:#8291a2}
-#sg-studio svg.skyline{display:block;width:max(100%,780px);height:auto;position:relative;left:50%;transform:translateX(-50%)}
-#sg-studio .footer-links{padding:clamp(27px,4cqw,64px) 4.6% calc(32px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1.45fr 1fr 1fr .58fr;gap:30px 18px}
-#sg-studio .footer-links h3{font-size:clamp(19px,1.7cqw,23px);margin-bottom:8px}
-#sg-studio .footer-links :is(button,a):not(.logo){display:flex;align-items:center;min-height:38px;color:var(--mut);font-size:clamp(15px,1.2cqw,18px)}
-#sg-studio .footer-links :is(button,a):hover{color:#ffae74}
-#sg-studio .signature p{color:var(--mut);margin-top:6px;font-size:16px}
-#sg-studio .footer-cities,#sg-studio .footline{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px}
-#sg-studio .footer-cities h3 a:not(.logo){font:inherit;color:inherit;width:max-content}
-#sg-studio .cities{display:grid;grid-template-columns:repeat(6,1fr);gap:0 2%}
-#sg-studio .footline{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--mut);font-size:14px}
-#sg-studio .footline button{white-space:nowrap}
-@container(max-width:850px){
-  #sg-studio .cities{grid-template-columns:repeat(4,1fr)}
-  #sg-studio .footer-links{grid-template-columns:1.2fr 1fr 1fr .7fr}
-}
+
 @container(max-width:650px){
-  #sg-studio .invitation{flex-direction:column;align-items:flex-start;padding-bottom:15px}
-  #sg-studio .footer-links{grid-template-columns:1fr 1fr;gap:18px 10px}
-  #sg-studio .footer-links :is(button,a):not(.logo){min-height:44px}
-  #sg-studio .footer-links h3{margin-bottom:2px}
-  #sg-studio .signature p{font-size:14px}
-  #sg-studio .cities{grid-template-columns:repeat(2,1fr)}
-  #sg-studio .footline{font-size:13px}
   #sg-studio .faq{display:block;padding-top:32px}
   #sg-studio .faq h2{margin-bottom:20px}
   #sg-studio .directory>div{grid-template-columns:1fr}
@@ -328,7 +301,7 @@ body.paused{overflow:hidden}
 
 /* The truck mark is inline so the cutouts show the page underneath. */
 #sg-studio .logo svg{width:clamp(65px,6.4cqw,94px);height:auto;flex:none}
-#sg-studio[data-mode=dark] header .logo,#sg-studio .signature .logo{--truck-blue:#83baff}
+#sg-studio[data-mode=dark] header .logo{--truck-blue:#83baff}
 #sg-studio .logo{gap:9px;font-size:clamp(29px,2.65cqw,40px)}
 #sg-studio .actions a[data-channel="whatsapp"]{background:#25d366;color:#082819}
 #sg-studio .actions a[data-channel="whatsapp"][href]:hover{background:#35e278}
@@ -534,7 +507,6 @@ html{scrollbar-gutter:stable}
 #sg-studio .film .zoom{position:relative;min-width:0;flex:1 1 0;height:100%;overflow:hidden;cursor:zoom-in;background:var(--hero)}
 #sg-studio .zoom:focus-visible{outline:3px solid #ffca42;outline-offset:-4px}
 #sg-studio .zoom img{transition:transform .4s}
-#sg-studio .zoom:after{content:"↗";position:absolute;left:10px;top:10px;width:32px;height:32px;background:#09261ec9;color:white;display:grid;place-items:center;font:20px Arial;border-radius:100%}
 #sg-studio .carrier .zoom:first-child{flex:0 0 36%}
 #sg-studio .carrier .zoom:first-child img{object-position:50% 25%}
 #sg-studio .van img{object-position:50% 49%}
@@ -557,7 +529,6 @@ body:has(.viewer[open]){overflow:hidden}
 #sg-studio #makes-track img{width:clamp(46px,4.65vw,74px);height:clamp(46px,4.65vw,74px);object-fit:contain}
 #sg-studio #makes-track :is([data-mark=kia],[data-mark=jaguar]) img{scale:1.38}
 #sg-studio[data-kind=office] #makes-track li:not([data-mark="hp"],[data-mark="dell"],[data-mark="lg"]) img{width:68%;max-width:136px;object-fit:cover}
-#sg-studio[data-kind=office] .rail{background:#fff;border-radius:18px;mask-image:none}
 #sg-studio[data-kind=vehicle][data-mode=dark] #makes-track img{filter:invert(1)}
 #sg-studio .makes .paging{width:auto;justify-content:center;gap:9px}
 #sg-studio .makes .paging button{border:1px solid var(--line);border-radius:50%}
@@ -579,35 +550,9 @@ body:has(.viewer[open]){overflow:hidden}
  #sg-studio .carrier .film{aspect-ratio:1.87}
 }
 /* The contact scene ends above an independent directory. */
-#sg-studio .end{margin-top:clamp(18px,3cqw,48px);color:#fffaf3}
-#sg-studio .invitation{padding-block:clamp(38px,4.6cqw,76px) 20px}
-#sg-studio .invitation h2 em{font-style:normal;color:#ffa56d}
-#sg-studio .invitation .kicker{margin-bottom:16px}
-#sg-studio .invitation .actions{min-width:min(100%,260px)}
-#sg-studio .invitation .call{font-variant-numeric:tabular-nums;letter-spacing:.015em}
-#sg-studio footer{position:relative;background:#052d59;--mut:#d0e1f5;--line:#ffffff38;margin-top:clamp(16px,2cqw,32px)}
-#sg-studio footer:before{content:"";display:block;height:7px;background:repeating-linear-gradient(-55deg,#ff8949 0 10px,#052d59 10px 16px,#fffcf2 16px 26px,#052d59 26px 32px)}
-#sg-studio footer .signature .logo{font-size:clamp(40px,5.4cqw,82px);gap:8px;--truck-blue:#fefff7}
-#sg-studio footer .signature .logo svg{width:clamp(74px,8.8cqw,135px)}
-#sg-studio .signature p{letter-spacing:.015em}
-#sg-studio .route-mark{display:block;width:72%;max-width:250px;margin-top:28px;color:#90bcde}
-#sg-studio footer .footer-links h3{color:#ffb881;font:600 clamp(15px,1.4cqw,22px)/1.5 "Inter Tight",sans-serif;letter-spacing:0}
-#sg-studio .footline button{gap:12px}
 #sg-studio .chatbody .destination{line-height:1.65}
-@container(max-width:950px){
- #sg-studio footer .signature .logo{font-size:36px}
- #sg-studio footer .signature .logo svg{width:68px}
-}
-@container(max-width:720px){
- #sg-studio .signature{grid-column:1/-1;position:relative;margin-bottom:8px}
- #sg-studio .route-mark{position:absolute;width:36%;right:0;top:0;margin:0;max-height:76px}
- #sg-studio .footer-links{grid-template-columns:1.08fr 1fr}
- #sg-studio .footer-links>div:nth-child(4){grid-area:3/1}
- #sg-studio .footer-links>div:nth-child(3){grid-area:2/2/4/3}
- #sg-studio .invitation{flex-direction:column;align-items:flex-start}
- #sg-studio .invitation .actions{width:100%}
- #sg-studio .footer-links :is(button,a):not(.logo){text-align:left}
-}
+
+
 
 /* The ivory and forest themes share the same gold navigation. */
 #sg-studio{
@@ -634,16 +579,114 @@ body:has(.viewer[open]){overflow:hidden}
 #sg-studio .scope{background:light-dark(#e6eee5,#112d27)}
 #sg-studio .ticket strong{background:#153b32}
 #sg-studio .kicker:before{background:#d49a18}
-#sg-studio .end{background:#0c2925;--mut:#d7e3d9}
-#sg-studio .invitation h2 em,#sg-studio footer .footer-links h3{color:var(--gold)}
-#sg-studio .invitation h2 em{font-family:Georgia,serif;font-style:italic}
-#sg-studio footer{background:#102e29;--mut:#e2ecdf;--line:#d3ead94f}
-#sg-studio footer:before{background:repeating-linear-gradient(-55deg,#ffca42 0 10px,#102e29 10px 16px,#fffcf2 16px 26px,#102e29 26px 32px)}
-#sg-studio .footer-links :is(button,a):hover{color:#ffd869}
-#sg-studio .route-mark{color:#aad0be}
 #sg-studio .pickup{display:inline-flex;font-weight:600;text-decoration:underline;text-underline-offset:4px;color:var(--detail);padding-block:14px}
 @container(max-width:680px){
  #sg-studio .service-band span{display:none}
  #sg-studio .service-band svg{display:block;margin:0 auto 2px;width:30px;height:30px;padding:5px}
  #sg-studio .service-band button{font-size:14px}
 }
+
+/* GATI identity and service photography */
+#sg-studio .logo{gap:.19em;font-size:clamp(27px,2.95cqw,46px);white-space:nowrap}
+#sg-studio .logo svg{width:1.95em}
+#sg-studio .logo b{font-weight:800;letter-spacing:-.045em}
+#sg-studio .logo span{font:600 clamp(11px,1.04cqw,16px)/1.15 "Inter Tight",Arial,sans-serif;letter-spacing:0;border-left:1px solid;padding-left:.65em;margin-left:.2em}
+@container(min-width:651px) and (max-width:970px){
+ #sg-studio header{padding-inline:2.4%;gap:5px}
+ #sg-studio .toplinks{gap:1.32cqw}
+ #sg-studio .toplinks button{font-size:clamp(13px,1.8cqw,16px)}
+ #sg-studio header .logo{font-size:clamp(21px,3cqw,27px)}
+}
+@container(max-width:370px){#sg-studio header .logo{font-size:22px}#sg-studio .logo span{font-size:10px}}
+#sg-studio .vignette{overflow:hidden;aspect-ratio:1;background:var(--hero);position:relative}
+#sg-studio .vignette .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@container(max-width:650px){#sg-studio .vignette{aspect-ratio:1.25;max-height:380px}}
+#sg-studio[data-kind=office][data-mode=dark] #makes-track img{filter:brightness(0) invert(1)}
+
+/* Give every circular control a square coordinate system. */
+#sg-studio .zoom>svg,#sg-studio .viewer svg,#sg-studio .footline svg,#sg-studio .stub svg{display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#sg-studio .zoom>svg{position:absolute;z-index:1;inset:12px auto auto 12px;background:#071c19ce;color:white;width:36px;height:36px;padding:8px;border-radius:50%;box-shadow:0 0 0 1px #fff6}
+#sg-studio .viewer{position:fixed;inset:0;width:100dvw;height:100dvh}
+#sg-studio .viewer[open],#sg-studio .enlarged{grid-template-columns:minmax(0,1fr)}
+#sg-studio .enlarged,#sg-studio .viewer-bar{width:100%;min-width:0}
+#sg-studio .viewer-bar{display:grid;grid-template-columns:46px minmax(0,300px) 46px;gap:8px}
+#sg-studio .viewer button,#sg-studio .paging button{display:inline-grid;place-items:center;line-height:0;padding:0}
+#sg-studio .viewer svg{width:24px;height:24px}
+#sg-studio .viewer button:hover{background:#fffdf4;color:#071c19}
+#sg-studio .paging button{border-radius:50%}
+
+/* The waterfront road and the contact ticket */
+#sg-studio footer{position:relative;isolation:isolate;overflow:hidden;color:#fff6df;--mut:#d3e4d9;--line:#91baaa47;border-radius:var(--round);background:#082923;margin-top:clamp(16px,2cqw,36px)}
+#sg-studio .end{background:radial-gradient(ellipse at 52% 90%,#07604c,transparent 75%),#042921}
+#sg-studio .invitation{padding:clamp(40px,5cqw,88px) 5.2% 0;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:26px}
+#sg-studio .invitation h2{font:650 clamp(48px,7.7cqw,132px)/1 "Inter Tight",Arial,sans-serif;letter-spacing:-.06em}
+#sg-studio .invitation h2 em{position:relative;display:inline-block;color:var(--gold);font:italic 1.1em/.96 Georgia,serif;letter-spacing:-.06em}
+#sg-studio .invitation h2 svg{position:absolute;width:101%;left:0;top:96%}
+#sg-studio .invitation p{font-size:clamp(16px,1.55cqw,25px);color:var(--mut);margin-top:clamp(16px,2cqw,36px);text-wrap:pretty}
+#sg-studio .invitation .actions{width:clamp(248px,23cqw,365px);flex:none;gap:10px}
+#sg-studio .end .actions a{min-height:clamp(48px,4.3cqw,66px);font-size:clamp(16px,1.37cqw,21px);text-decoration:none}
+#sg-studio .invitation .actions .call{background:var(--gold);color:#092c22;letter-spacing:.025em;border:0}
+#sg-studio .invitation .actions .call:hover{background:#ffe59c}
+#sg-studio .panorama{position:relative;overflow:hidden;margin-top:-1.4%;background:transparent}
+#sg-studio .panorama img{display:block;width:100%;height:auto;mask-image:linear-gradient(transparent,#000 27%)}
+#sg-studio svg.skyline{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100%,580px);height:auto}
+#sg-studio .panorama:after{position:absolute;content:"";inset:auto 0 0;height:4px;background:repeating-linear-gradient(90deg,#ffcd57 0 46px,transparent 46px 78px)}
+#sg-studio .dispatch{padding:clamp(34px,4cqw,66px) 5.2% calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(310px,1.8fr) 1fr 1fr .9fr;gap:clamp(24px,3.6cqw,68px);align-items:start;background:linear-gradient(125deg,#104035,transparent 56%)}
+#sg-studio .contact-pass{color:#0d322a;background:#fff5d9;position:relative;border-radius:14px;box-shadow:0 8px 18px #00110b47;overflow:hidden;align-self:center;max-width:490px;mask:radial-gradient(circle at 0 var(--seam),transparent 9px,black 10px),radial-gradient(circle at 100% var(--seam),transparent 9px,black 10px);mask-composite:intersect;--seam:clamp(70px,6.3cqw,94px)}
+#sg-studio .contact-pass .logo{display:flex;justify-content:center;height:var(--seam);font-size:clamp(30px,3cqw,48px);text-decoration:none;border-top:6px solid #ffbf36}
+#sg-studio .contact-pass .logo span{font-size:clamp(12px,1.06cqw,17px)}
+#sg-studio .stub{border-top:2px dashed #86795073;display:flex;align-items:center;justify-content:center;gap:4%;padding:12px 4%}
+#sg-studio .stub img{width:37%;max-width:142px;height:auto;display:block;image-rendering:pixelated}
+#sg-studio .stub strong{display:block;font-size:clamp(17px,1.46cqw,26px);letter-spacing:.005em}
+#sg-studio .stub span{display:block;font-size:clamp(13px,1.05cqw,18px);letter-spacing:0}
+#sg-studio .stub a{display:inline-flex;align-items:center;gap:7px;font-size:clamp(14px,1.05cqw,17px);font-weight:650;min-height:39px;letter-spacing:0}
+#sg-studio .stub svg{width:18px;height:18px}
+#sg-studio .dispatch h3{font:600 clamp(18px,1.56cqw,26px)/1.35 "Inter Tight",Arial,sans-serif;letter-spacing:-.02em;color:var(--gold);margin-bottom:12px}
+#sg-studio .departure :is(a,button),#sg-studio .cities a{display:flex;align-items:center;font-size:clamp(15px,1.23cqw,21px);min-height:clamp(42px,3.35cqw,55px);color:var(--mut);text-align:left;line-height:1.25}
+#sg-studio .departure :is(a,button):hover,#sg-studio .cities a:hover,#sg-studio .footline button:hover{color:#ffd86d;text-decoration:underline;text-underline-offset:4px}
+#sg-studio .routes,#sg-studio .footline{grid-column:1/-1;border-top:1px solid var(--line)}
+#sg-studio .routes{padding-top:clamp(22px,2.2cqw,44px)}
+#sg-studio .routes h3 span{font:1em Arial}
+#sg-studio .cities{display:grid;grid-template-columns:repeat(6,1fr);column-gap:2%}
+#sg-studio .cities a{gap:10px}
+#sg-studio .cities a:before{content:"";width:6px;height:6px;border:1.5px solid #ebb648;border-radius:50%;flex:none}
+#sg-studio .cities a:hover:before{background:var(--gold)}
+#sg-studio .footline{display:flex;justify-content:space-between;align-items:center;gap:1em;color:#c3dcca;padding-top:16px;font-size:clamp(14px,1.08cqw,18px)}
+#sg-studio .footline button{display:flex;align-items:center;gap:10px;white-space:nowrap;color:#fff5d9}
+#sg-studio .footline svg{width:36px;height:36px;border-radius:50%;background:#ffca42;padding:7px;color:#082923}
+@container(max-width:940px){
+ #sg-studio .dispatch{grid-template-columns:1fr 1fr 1fr;gap:26px 12px}
+ #sg-studio .contact-pass{grid-column:1/-1;justify-self:center;display:flex;align-items:center;width:100%;max-width:680px;mask:none}
+ #sg-studio .contact-pass .logo,#sg-studio .stub{width:50%}
+ #sg-studio .contact-pass .logo{border:0}
+ #sg-studio .stub{border:none;border-left:2px dashed #86795073;padding:6px 1%}
+ #sg-studio .cities{grid-template-columns:repeat(4,1fr)}
+}
+@container(max-width:730px){
+ #sg-studio .invitation{flex-direction:column;text-align:center;gap:22px}
+ #sg-studio .invitation h2{font-size:10.4cqw}
+ #sg-studio .invitation p{max-width:37ch;text-wrap:balance}
+ #sg-studio .invitation .actions{width:min(100%,320px)}
+ #sg-studio .panorama{margin-top:0}
+}
+@container(max-width:620px){
+ #sg-studio .dispatch{grid-template-columns:1fr 1fr;gap:25px 10px}
+ #sg-studio .contact-pass{display:block;max-width:400px;mask:radial-gradient(circle at 0 var(--seam),transparent 9px,black 10px),radial-gradient(circle at 100% var(--seam),transparent 9px,black 10px);mask-composite:intersect}
+ #sg-studio .contact-pass .logo,#sg-studio .stub{width:100%}
+ #sg-studio .contact-pass .logo{border-top:6px solid #ffbf36;font-size:clamp(23px,7.6cqw,32px)}
+ #sg-studio .stub{border:0;border-top:2px dashed #86795073;padding:8px 2%}
+ #sg-studio .departure:nth-of-type(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+ #sg-studio .departure h3{grid-column:1/-1;margin-bottom:5px}
+ #sg-studio .cities{grid-template-columns:repeat(2,1fr)}
+ #sg-studio .footline{font-size:13px}
+ #sg-studio .panorama img{height:42cqw;object-fit:cover;object-position:center}
+ #sg-studio svg.skyline{bottom:-5px}
+}
+@container(max-width:368px){
+ #sg-studio .contact-pass .logo span{font-size:10px}
+ #sg-studio .dispatch h3{font-size:16px}
+ #sg-studio .departure :is(a,button),#sg-studio .cities a{font-size:14px}
+ #sg-studio .stub strong{font-size:15px}
+ #sg-studio .stub span{font-size:12px}
+}
+#sg-studio .footline span{text-wrap:balance}

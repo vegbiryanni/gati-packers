@@ -223,7 +223,7 @@ function tag(p,name,x,y,z,w,part){
  const map=canvas(512,232,c=>{
   c.fillStyle='#fff9e9';c.fillRect(0,0,512,232);
   c.fillStyle='#112e4a';c.fillRect(0,0,512,78);
-  c.fillStyle='#fff';c.font='bold 58px Arial';c.fillText('Gati',22,59);
+  c.fillStyle='#fff';c.font='bold 58px Arial';c.fillText('GATI',22,59);
   c.font='bold 38px Arial';c.fillText(part||'01 / 01',355,53);
   c.fillStyle='#192c43';c.font='bold 76px Arial';c.fillText(rooms[name],19,170,339);
   c.fillStyle='#e74e1f';

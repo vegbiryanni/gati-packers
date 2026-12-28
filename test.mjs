@@ -37,6 +37,12 @@ for (const path of pages) {
   assert.equal((html.match(/assets\/makes\/\w+\.svg/g)||[]).length,16);
   const footer=html.match(/<footer>([\s\S]+?)<\/footer>/)[1];
   assert.equal((footer.match(/locations\/[a-z]+\/index.html/g)||[]).length,locations.length,path);
+  assert(footer.includes(config.name),path);
+  assert.equal((html.match(/class="art (home|office|vehicle)"/g)||[]).length,3,path);
+  for(const [,url] of html.matchAll(/(\.{1,2}\/(?:\.\.\/)*assets\/settings\/[a-z-]+\.webp) \d+w/g)){
+    assert(existsSync(join(dirname(file),url)),path+' '+url);
+  }
+  assert.equal((html.match(/class="zoom"[^>]*><svg/g)||[]).length,(html.match(/class="zoom"/g)||[]).length,path);
   for (const nav of html.matchAll(/<(?:nav class="toplinks"|div class="links")[^>]*>([\s\S]*?)<\/(?:nav|div)>/g)) {
     assert.doesNotMatch(nav[1],/locations|route/i,path);
   }

@@ -58,6 +58,10 @@ const plans=require('./stages.json');
  const src=await p.evaluate(([name,id,list])=>{const hero=name==='hero';const key=name+':'+id+':'+list.join(',');const fn=window.gatiDraw(key,hero?1472:792,hero?842:652);return fn().toDataURL('image/webp',.93)},[name,id,items]);
  if(!src.includes('image/webp'))throw Error(src.slice(0,30));
  fs.writeFileSync(dest+name+'-'+id+'.webp',Buffer.from(src.split(',')[1],'base64'))
+ if(name==='hero'){
+  const small=await p.evaluate(()=>window.gatiDraw('hero:cover:cover',776,444)().toDataURL('image/webp',.88));
+  fs.writeFileSync(dest+'hero-cover-small.webp',Buffer.from(small.split(',')[1],'base64'));
+ }
  }console.log(name)
  }
 }finally{await b.close()}})()
