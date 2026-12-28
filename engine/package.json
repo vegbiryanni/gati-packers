@@ -1,0 +1,13 @@
+{
+  "name": "gati-scene-tools",
+  "private": true,
+  "scripts": {
+    "build": "node bundle.cjs && node bake.cjs",
+    "test": "node check.cjs"
+  },
+  "devDependencies": {
+    "three": "0.170.0",
+    "esbuild": "0.25.12",
+    "playwright": "1.66.1"
+  }
+}

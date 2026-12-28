@@ -28,3 +28,20 @@ Enter the approved public numbers in `src/site.json` as digits including the cou
 The browser emits a local `gati:contact` event for a configured contact click. No analytics provider is connected. There are no forms or lead records.
 
 Keep `preview` true until approval. This adds a noindex directive to each page. Set it to false and run `npm test` to build the indexable version. The build requires both numbers for launch.
+
+## Packing guide and 3D models
+
+The item picker, preparation notes, step descriptions and moving checklists live in `docs/assets/site.js`. When adding a model, match its item and stage keys to `engine/stages.json`. The vase and monitor use the original SVG artwork.
+
+The page displays WebP renders first. An optional Three.js renderer adds motion and multiple viewing angles. The hero, carrier and car are in `engine/models.js`. Packing geometry lives in `engine/goods.js` and lighting, camera and motion in `engine/render.js`. The bundler joins these in order. Commit the generated assets, including the Three.js licence.
+
+For model changes, use a machine with Google Chrome installed. From the repository root run
+
+```sh
+npm --prefix engine install
+npm --prefix engine run build
+npm test
+npm --prefix engine test
+```
+
+The last command exercises the site in Chrome at seven widths. For content-only edits, the root test remains dependency-free. Verify the proposed handling steps and inclusions with the operations team before launch.

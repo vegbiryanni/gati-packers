@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const version = file => createHash('sha256').update(readFileSync('docs/assets/'+file)).digest('hex').slice(0,12);
-const versions = {cssVersion:version('site.css'),jsVersion:version('site.js'),iconVersion:version('g.svg')};
+const versions = {engineVersion:version('scene3d.js'),cssVersion:version('site.css'),jsVersion:version('site.js'),iconVersion:version('g.svg')};
 const truckMark = readFileSync('docs/assets/g.svg','utf8').replace('<svg ', '<svg x="-8" y="2.75" width="39" height="19.5" ');
 const read = file => readFileSync('src/'+file,'utf8').trim();
 const site = JSON.parse(read('site.json'));
@@ -39,7 +39,7 @@ function page(path,title,heading,intro,content='',city='',kind='home'){
     logo:'<a class="logo" aria-label="Gati home" href="'+base+'index.html"><svg viewBox="-8 0 39 25" aria-hidden="true"><use href="#sg-logo"/></svg>Gati</a>',
     mode:read('mode.html'),scene:read('scene.svg').replace('{{truckMark}}',truckMark).replaceAll('{{base}}',base),skyline:read('skyline.svg'),moves:read('moves.html')
       .replace('{{materials}}',read('materials.svg'))
-      .replace('{{scooter}}',read('scooter.svg'))
+      .replace('{{planning}}',read('planning.html'))
       .replace('{{photos}}',read('photos.html')).replaceAll('{{base}}',base),
     next:content?'guide':'services',
     nextLabel:path==='locations'?'Browse guides':content?'Read more':'Our services',
@@ -51,7 +51,7 @@ function page(path,title,heading,intro,content='',city='',kind='home'){
   mkdirSync('docs/'+path,{recursive:true});
   writeFileSync('docs/'+path+'/index.html',html+'\n');
 }
-page('','Home, office and vehicle moving','<span class="lead">Your home,</span><br><span class="detail">room by room.</span>','Packers and movers for homes, offices and vehicles.');
+page('','Home, office and vehicle moving','<span class="lead">Your home,</span><br><span class="detail">room by room.</span>','Home shifting, office relocation and vehicle transport, from packing at pickup to checks at delivery.');
 const directory = locations.map(([name,state,topic])=>
   '<a href="'+name.toLowerCase()+'/index.html"><span>'+name+', '+state+'</span>'+topic+' ↗</a>'
 ).join('\n');

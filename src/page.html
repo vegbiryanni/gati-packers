@@ -11,15 +11,15 @@
 <script defer src="{{base}}assets/site.js?v={{jsVersion}}"></script>
 </head>
 <body>
-<div id="sg-studio" data-kind="{{kind}}" data-city="{{city}}" data-whatsapp="{{whatsapp}}" data-phone="{{phone}}">
+<div id="sg-studio" data-assets="{{base}}assets/" data-engine="scene3d.js?v={{engineVersion}}" data-kind="{{kind}}" data-city="{{city}}" data-whatsapp="{{whatsapp}}" data-phone="{{phone}}">
 <div class="window">
 <section class="cover" id="sg-home">
-{{scene}}
+<div class="scene">{{scene}}<div class="model-hero" data-key="hero:cover:cover"><img src="{{base}}assets/models/hero-cover.webp" width="1472" height="842" alt="Gati moving truck"><canvas width="1104" height="632" aria-hidden="true"></canvas></div></div>
 <header>
 {{logo}}
 <nav class="toplinks" aria-label="Main navigation">
 <button data-jump="services">Services</button>
-<button data-jump="process">Process</button>
+<button data-jump="process">Process</button><button data-jump="care">Packing</button>
 <button data-jump="photos">Photos</button>
 <button data-jump="faq">FAQs</button>
 <button data-popup="chat" aria-haspopup="dialog">Contact ↗</button>
@@ -49,7 +49,7 @@
 <div class="footer-links">
 <div class="signature">{{logo}}<p>Packers and Movers</p></div>
 <div><h3>Services</h3>{{serviceLinks}}</div>
-<div><h3>Planning</h3><button data-jump="process">How we move</button><button data-jump="care">Item care</button><button data-jump="photos">Photos</button>
+<div><h3>Planning</h3><button data-jump="process">How we move</button><button data-jump="care">Item care</button><button data-jump="plan">Checklist</button><button data-jump="scope">Pricing</button><button data-jump="photos">Photos</button>
 <button data-jump="faq">FAQs</button></div>
 <div><h3>Gati</h3><a href="{{base}}about/index.html">About us</a><a href="{{base}}contact/index.html">Contact us</a></div>
 <nav class="footer-cities" aria-label="Locations">
@@ -68,8 +68,8 @@
 <div class="box list" role="dialog" aria-label="Menu" aria-modal="true" hidden>
 <button class="close" aria-label="Close menu" data-close>{{x}}</button>
 <div class="links">
-<a href="{{base}}index.html">Home</a><button data-jump="services">Services</button><button data-jump="process">Process</button>
-<button data-jump="care">Item care</button>
+<a href="{{base}}index.html">Home</a><button data-jump="services">Services</button><button data-jump="process">Process</button><button data-jump="care">Packing</button>
+<button data-jump="plan">Checklist</button><button data-jump="scope">Pricing</button>
 <button data-jump="photos">Photos</button>
 <button data-jump="faq">FAQs</button><button data-popup="chat">Contact <span>↗</span></button>
 </div>

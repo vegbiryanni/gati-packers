@@ -3,11 +3,11 @@
 <h2>What’s moving?</h2>
 <span class="sr" role="status" id="sg-status"></span>
 <button data-service="home" aria-pressed="true" aria-controls="sg-res sg-process sg-care"><small>01</small>Your home</button>
-<div id="sg-res"><p>From the cups in your kitchen to the books in your study, we pack by room so you can find things on your first night.</p><button class="see" data-jump="process">See the home move ↓</button></div>
+<div id="sg-res"><p>Moving within your city or heading interstate? Plan the large pieces first, from a double bed to the fridge. We label cartons by room and keep first-night essentials easy to find.</p><button class="see" data-jump="process">See the home move ↓</button></div>
 <button data-service="office" aria-pressed="false" aria-controls="sg-biz sg-process sg-care"><small>02</small>Your office</button>
-<div id="sg-biz" hidden><p>We group equipment and furniture by desk or department so each team can find its things at the other end.</p><button class="see" data-jump="process">See the office move ↓</button></div>
+<div id="sg-biz" hidden><p>From a few workstations to an entire floor, plan the move around your working hours. We group monitors, desktop units and furniture by team and match them to the new seating plan.</p><button class="see" data-jump="process">See the office move ↓</button></div>
 <button data-service="vehicle" aria-pressed="false" aria-controls="sg-car sg-process sg-care"><small>03</small>Your vehicle</button>
-<div id="sg-car" hidden><p>Tell us the make and model of your car or bike. We’ll plan the collection point, transport and handover with you.</p><button class="see" data-jump="process">See the vehicle move ↓</button></div>
+<div id="sg-car" hidden><p>A scooter needs protection around the mirrors and panels. A car needs enough ramp clearance and a meeting point a carrier can reach. See both journeys from pickup to inspection.</p><button class="see" data-jump="process">See the vehicle move ↓</button></div>
 </div>
 <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" class="vignette" aria-hidden="true">
 <defs>
@@ -78,6 +78,7 @@
 </section>
 <section class="care bodypart" id="sg-care" data-frame="0">
 <div class="carepic">
+<div class="model-view"><img alt=""><canvas width="792" height="652" aria-hidden="true"></canvas><button class="rotate-model" hidden>Turn view ↻</button></div>
 <svg viewBox="0 0 440 362" aria-hidden="true">
 <defs>
 <linearGradient id="sg-backdrop" x1="0" x2="1" y1=".9" y2=".1"><stop stop-color="#925036"/><stop offset=".52" stop-color="#de8858"/><stop offset="1" stop-color="#ffcf94"/></linearGradient>
@@ -119,21 +120,7 @@
 <g class="film-wrap"><use href="#sg-monitor-film"/></g>
 </g>
 </g>
-{{scooter}}
-<g class="item-vehicle">
-<path fill="#243442" d="M0 275h440v27H0z"/><path stroke="#ffdfb5" stroke-width="6" stroke-dasharray="24 15" d="M0 290h440"/>
-<g transform="translate(21 -66)">
-<path fill="#192636" d="M20 318l32-45 53-9 51-56 112-2 55 49 46 12 15 54H20Z"/>
-<path d="M32 280l72-13 87-4 110-6 65 13 12 39-338 3z" fill="url(#sg-cab)"/>
-<path d="M121 254l42-41h36v40Zm87-1v-40h55l46 38Z" fill="#9fc8d4"/>
-<path d="M119 254l43-43h103l49 42M202 262v42" stroke="#fca665" stroke-width="5" fill="none"/>
-<use href="#sg-wheel" transform="translate(101 312)"/><use href="#sg-wheel" transform="translate(308 312)"/>
-<path d="M336 271l28 3 9 10-28-2z" fill="#fff4ac"/><path d="M30 281l27-3-7 12-23 3z" fill="#b12b23"/>
-</g>
-<g class="inspection" stroke="#fff5dd" stroke-width="4" fill="none"><path d="M24 145v-26h29m330 0h29v26M24 268v27h29m330 0h29v-27"/><circle cx="119" cy="184" r="14"/><circle cx="372" cy="209" r="14"/></g>
-<g class="restraints"><path d="M74 275l35-55h26l33 55m115 0 33-55h25l34 55" fill="none" stroke="#ffbf56" stroke-width="9"/><path d="M68 282h12m82 0h12m103 0h12m79 0h12" stroke="#45434d" stroke-width="7"/></g>
-<g class="handover"><use href="#sg-inspect" x="119" y="184"/><use href="#sg-inspect" x="372" y="209"/><use href="#sg-inspect" x="241" y="122"/></g>
-</g>
+
 <path d="M0 0h440v362H0Z" filter="url(#sg-grain)" opacity=".13" style="mix-blend-mode:multiply"/>
 </svg>
 <div class="parcel-stage" aria-hidden="true">
@@ -149,21 +136,23 @@
 </div>
 <div class="carecopy">
 <div class="kicker">How we protect it</div>
-<div class="item-title"><h2 id="sg-object"></h2>
-<select id="sg-vehicle" aria-label="Vehicle type" hidden><option value="car">Car</option><option value="bike">Bike</option></select></div>
+<div class="types" role="group" aria-label="Packing guide"><button data-type="home">Home</button><button data-type="office">Office</button><button data-type="vehicle">Vehicle</button></div>
+<div class="picker"><h2><button id="item-button" aria-expanded="false" aria-controls="item-list"><span id="sg-object"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 7 7 7 7-7"/></svg></button></h2><div id="item-list" role="group" aria-label="Choose an item" inert></div></div>
 <div class="frames" role="group" aria-label="Handling stages">
-<button data-stage="0" aria-pressed="true"></button><button data-stage="1" aria-pressed="false"></button><button data-stage="2" aria-pressed="false"></button><button data-stage="3" aria-pressed="false" hidden></button>
+<button data-stage="0" aria-pressed="true"></button><button data-stage="1" aria-pressed="false"></button><button data-stage="2" aria-pressed="false"></button><button data-stage="3" aria-pressed="false" hidden></button><button data-stage="4" aria-pressed="false" hidden></button>
 </div>
-<p id="sg-caption" aria-live="polite"></p>
+<p id="sg-caption" aria-live="polite"></p><div class="advance"><span class="stage-count"></span><button class="step-next">Next step →</button></div><p id="sg-note"></p>
 </div>
 </section>
-{{photos}}
+{{planning}}
 <section class="bodypart faq" id="sg-faq">
 <h2>Before you book.</h2>
-<div class="answers">
+<div class="answers"><details><summary>What should I send on WhatsApp?</summary><p>Start with both PIN codes, your preferred date and a short list of the biggest items. Include floor numbers, lift availability and a photo of anything that may need special handling.</p></details>
 <details class="variable"><summary></summary><p></p></details>
 <details class="variable"><summary></summary><p></p></details>
-<details><summary>What affects the cost of a move?</summary><p>Distance is only part of it. The amount you’re moving, the packing materials and the walk from the lift to the truck can all affect the price. Ask what’s included before you agree on a date.</p></details>
+<details><summary>How do I compare moving estimates?</summary><p>Give each team the same inventory, addresses and dates. Compare the included work line by line, especially unpacking, reassembly and extra stops.</p></details>
 <details><summary>Can you collect from my address?</summary><p>Share the pickup and delivery PIN codes and your preferred date. If your street is narrow or the building has a separate service gate, mention that too so the team can check access.</p></details>
+<details><summary>What if the new place isn’t ready?</summary><p>Tell the team before dispatch. Ask which delivery dates are possible and confirm any waiting or storage arrangements and charges in writing.</p></details>
+<details><summary>What should I check at delivery?</summary><p>Count the cartons against your inventory and check fragile pieces against pickup photos. Record any missing item or change in condition on the handover sheet and keep a copy.</p></details>
 </div>
 </section>

@@ -28,9 +28,11 @@ for (const path of pages) {
   }
   assert.match(html,/site\.css\?v=[a-f0-9]{12}"/);
   assert.match(html,/site\.js\?v=[a-f0-9]{12}"/);
-  assert.doesNotMatch(html.split('<main>')[0], /<img\b/);
-  assert.equal((html.match(/data-stage="/g)||[]).length,4);
-  assert.match(html, /<option value="bike">Bike/);
+  assert.doesNotMatch(html.split('<main>')[0], /photos\/(?:crew|warehouse)/);
+  assert.equal((html.match(/data-stage="/g)||[]).length,5);
+  assert.match(html, /id="item-button"/);
+  assert.equal((html.match(/data-type="/g)||[]).length,3);
+  assert.match(html, /data-engine="scene3d.js\?v=[a-f0-9]{12}"/);
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,path);
   for (const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -40,3 +42,12 @@ for (const path of pages) {
   for (const [,target] of html.matchAll(/data-jump="([^"]+)"/g)) assert(ids.includes('sg-'+target),target);
 }
 console.log('Checked '+pages.length+' pages, navigation targets, contact modes and preview settings.');
+
+const scenes = JSON.parse(readFileSync('engine/stages.json'));
+for(const [item,sequence] of Object.entries(scenes)){
+  for(const step of sequence.split(' ')){
+    const image = readFileSync('docs/assets/models/'+item+'-'+step+'.webp');
+    assert.equal(image.toString('ascii',8,12),'WEBP',item+' '+step);
+  }
+}
+console.log('Checked fallback renders for '+Object.keys(scenes).length+' scenes.');
