@@ -17,10 +17,14 @@ for (const number of [site.phone,site.whatsapp]){
   if(typeof number!=='string'||(number&&!/^[1-9]\d{7,14}$/.test(number))) throw Error('Use country code and digits only');
 }
 if(!site.preview && !ready) throw Error('Set both contact numbers before launch');
-function actions(dialog){
+const displayPhone=site.phone.replace(/^91(\d{5})(\d{5})$/,'91 $1 $2');
+const request='Could you share an estimate and availability for this route?\n\nFrom: ____\nTo: ____';
+function actions(dialog,kind){
+  const move=({office:'an office move',vehicle:'vehicle transport'})[kind]||'a move';
+  const draft=encodeURIComponent('Hi Gati, I’m planning '+move+'. '+request);
   const missing=dialog?'aria-disabled="true"':'href="#sg-contact" aria-haspopup="dialog"';
   return read('actions.html')
-    .replace('{{whatsappAttrs}}',site.whatsapp?'href="https://wa.me/'+site.whatsapp+'" target="_blank" rel="noopener noreferrer"':missing)
+    .replace('{{whatsappAttrs}}',site.whatsapp?'href="https://wa.me/'+site.whatsapp+'?text='+draft+'" target="_blank" rel="noopener noreferrer"':missing)
     .replace('{{phoneAttrs}}',site.phone?'href="tel:+'+site.phone+'"':missing);
 }
 function guide(label,heading,first,second){
@@ -33,7 +37,7 @@ function page(path,title,heading,intro,content='',city='',kind='home'){
   const serviceLinks=services.map(([key,label])=>link('services/'+key,label)).join('\n');
 
   const fields={
-    ...site,...versions,base,title,heading,intro,kind,city,cities,serviceLinks,guide:content,
+    ...site,...versions,request:encodeURIComponent(request),base,title,heading,intro,kind,city,cities,serviceLinks,guide:content,
     description:city?'Planning a move in '+city+'? '+intro+' Check route availability and explore home, office and vehicle transport.':title+'. '+intro,
     robots:site.preview?'<meta name="robots" content="noindex,nofollow">':'',
     logo:'<a class="logo" aria-label="Gati home" href="'+base+'index.html"><svg viewBox="-8 0 39 25" aria-hidden="true"><use href="#sg-logo"/></svg>Gati</a>',
@@ -43,9 +47,11 @@ function page(path,title,heading,intro,content='',city='',kind='home'){
       .replace('{{photos}}',read('photos.html')).replaceAll('{{base}}',base),
     next:content?'guide':'services',
     nextLabel:path==='locations'?'Browse guides':content?'Read more':'Our services',
-    actions:actions(false),dialogActions:actions(true),
+    actions:actions(false,kind),dialogActions:actions(true,kind),
+    contactNumber:site.phone?'+'+displayPhone:'',
+    contactActions:actions(false,kind).replace('Connect via Call',site.phone?'+'+displayPhone:'Connect via Call'),
     x:'<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="1.6"/></svg>',
-    notice:ready?'Have your pickup area, destination and dates handy.':'Preview · '+(!site.whatsapp&&!site.phone?'WhatsApp and phone':!site.phone?'Phone':'WhatsApp')+' details pending.'
+    notice:ready?'On WhatsApp, fill in From and To, then tap send.':'Preview · '+(!site.whatsapp&&!site.phone?'WhatsApp and phone':!site.phone?'Phone':'WhatsApp')+' details pending.'
   };
   const html=template.replace(/{{(\w+)}}/g,(_,key)=>fields[key]);
   mkdirSync('docs/'+path,{recursive:true});
@@ -64,4 +70,4 @@ for(const [key,title,lead,topic,a,b] of services){
   page('services/'+key,title,lead+',<br>'+({home:'room by room.',office:'desk by desk.',vehicle:'from A to B.'})[key],topic+'. See how to get ready for moving day.',guide(title,topic,a,b),'',key);
 }
 page('about','About Gati','Meet Gati<br>Packers.','Home and office relocation, plus transport for cars and bikes.',guide('About us',site.name,'A move begins with the things you care about. Walk us through what needs packing, what travels with you and what you want unpacked first.','The service lift at one end and the width of the stairs at the other can change how we pack a wardrobe. Tell us about both addresses when you get in touch.'));
-page('contact','Contact Gati','Let’s plan<br>your move.','Choose WhatsApp or a call to discuss your move.',guide('Contact Gati','What to have handy','Start with your pickup area, destination and preferred date. For a home or office, mention the floor, lift access and any large items.','For a vehicle, share the make and model and where you can meet the carrier. Confirm availability before making plans.'));
+page('contact','Contact Gati','Let’s plan<br>your move.','Choose WhatsApp or a call to discuss your move.',guide('Contact Gati','Where are you moving?','Open WhatsApp and add the pickup and delivery areas to the draft. You can review the message before you send it.','Prefer to talk? Use the call button to discuss your move with the team.'));

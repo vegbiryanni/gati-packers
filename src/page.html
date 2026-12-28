@@ -11,7 +11,7 @@
 <script defer src="{{base}}assets/site.js?v={{jsVersion}}"></script>
 </head>
 <body>
-<div id="sg-studio" data-assets="{{base}}assets/" data-engine="scene3d.js?v={{engineVersion}}" data-kind="{{kind}}" data-city="{{city}}" data-whatsapp="{{whatsapp}}" data-phone="{{phone}}">
+<div id="sg-studio" data-assets="{{base}}assets/" data-engine="scene3d.js?v={{engineVersion}}" data-kind="{{kind}}" data-city="{{city}}" data-request="{{request}}" data-whatsapp="{{whatsapp}}" data-phone="{{phone}}">
 <div class="window">
 <section class="cover" id="sg-home">
 <div class="scene">{{scene}}<div class="model-hero" data-key="hero:cover:cover"><img src="{{base}}assets/models/hero-cover.webp" width="1472" height="842" alt="Gati moving truck"><canvas width="1104" height="632" aria-hidden="true"></canvas></div></div>
@@ -37,17 +37,17 @@
 {{guide}}
 {{moves}}
 </main>
-<footer>
 <section class="end" id="sg-contact">
 <div class="invitation">
-<div><h2>Talk to the team.</h2>
-<p>Tell us what you’re moving, both PIN codes and the date you have in mind.</p></div>
-{{actions}}
+<div><div class="kicker">Contact Gati</div><h2>Where to <em>next?</em></h2>
+<p>Tell us where you’re moving from and where you’re headed.</p></div>
+{{contactActions}}
 </div>
 {{skyline}}
 </section>
+<footer>
 <div class="footer-links">
-<div class="signature">{{logo}}<p>Packers and Movers</p></div>
+<div class="signature">{{logo}}<p>Packers and Movers</p><svg class="route-mark" viewBox="0 0 218 76" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5" d="M12 53C66 60 48 2 94 17S63 69 133 66Q165 66 194 35"/><circle cx="10" cy="53" r="7" fill="#ff9757"/><circle cx="10" cy="53" r="3" fill="#052d59"/><path fill="#ff9757" fill-rule="evenodd" d="M197 38c-4-5-14-15-14-23a14 14 0 1 1 28 0c0 8-10 18-14 23zm0-29a6 6 0 1 0 .01 0"/></svg></div>
 <div><h3>Services</h3>{{serviceLinks}}</div>
 <div><h3>Planning</h3><button data-jump="process">How we move</button><button data-jump="care">Item care</button><button data-jump="plan">Checklist</button><button data-jump="scope">Pricing</button><button data-jump="photos">Photos</button>
 <button data-jump="faq">FAQs</button></div>
@@ -79,7 +79,7 @@
 <button class="close" data-close aria-label="Close contact window">{{x}}</button>
 <div class="chatbody">
 <h2>Let’s plan your move.</h2>
-<p class="destination">{{name}}</p>
+<p class="destination">{{name}}<br>{{contactNumber}}</p>
 {{dialogActions}}
 <p class="hint" role="status">{{notice}}</p>
 </div>

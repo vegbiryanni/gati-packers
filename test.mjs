@@ -21,6 +21,20 @@ for (const path of pages) {
     assert.equal(html.includes(scheme),Boolean(config[channel]),path);
   }
   assert.doesNotMatch(html,/Featured route|Preferred route|sg-route|Gurgaon (?:to|→) Hyderabad/i,path);
+  if(config.whatsapp){
+    const drafts=[...html.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)];
+    assert.equal(drafts.length,3);
+    for(const [,href] of drafts){
+      const target=new URL(href);
+      assert.equal(target.pathname,'/'+config.whatsapp);
+      assert.match(target.searchParams.get('text'),/\n\nFrom: ____\nTo: ____$/);
+    }
+  }
+  if(config.phone)assert.equal(html.split('href="tel:+'+config.phone+'"').length,4);
+  const slides=[...html.matchAll(/<figure class="plate [^"]+" aria-label="(\d+) of (\d+)"/g)];
+  assert(slides.length>=11);
+  slides.forEach(([,i,n],k)=>{assert.equal(+i,k+1);assert.equal(+n,slides.length)});
+  assert.equal((html.match(/assets\/makes\/\w+\.svg/g)||[]).length,8);
   const footer=html.match(/<footer>([\s\S]+?)<\/footer>/)[1];
   assert.equal((footer.match(/locations\/[a-z]+\/index.html/g)||[]).length,locations.length,path);
   for (const nav of html.matchAll(/<(?:nav class="toplinks"|div class="links")[^>]*>([\s\S]*?)<\/(?:nav|div)>/g)) {

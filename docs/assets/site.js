@@ -2,6 +2,7 @@
 const root=document.getElementById("sg-studio");
 const q=selector=>root.querySelector(selector);
 const page=q(".window"),dock=q(".dock"),veil=q(".veil"),chat=q(".chatbox"),mode=q(".mode");
+const messageTail=decodeURIComponent(root.dataset.request);
 const moves={
   home:{
     label:"home",
@@ -23,8 +24,7 @@ const moves={
       ["What should I share about my home?","Start with the number of rooms, floor levels and lift access. Mention furniture that may need to come apart before it fits through the door."],
       ["What should I keep with me?","Keep keys, documents, valuables, medicines and anything you need on the first night in a separate bag that travels with you."]
     ],
-    message:"Hi Gati, I’m planning a home move",
-    ask:"Can we discuss packing and available dates?"
+    message:"Hi Gati, I’m planning a home move"
   },
   office:{
     label:"office",
@@ -46,8 +46,7 @@ const moves={
       ["How do we plan around working hours?","Share building access times, loading bay rules and the order in which teams need their equipment. These set the schedule for each batch."],
       ["Who reconnects our computers?","Plan for your IT team to disconnect, reconnect and test devices. Grouping cables and displays by workstation helps them match each set."]
     ],
-    message:"Hi Gati, I’m organising an office relocation",
-    ask:"Can we discuss workstation packing and scheduling the move in batches?"
+    message:"Hi Gati, I’m organising an office relocation"
   },
   vehicle:{
     label:"vehicle",
@@ -68,8 +67,7 @@ const moves={
       ["What details do you need for a car or bike?","Tell us the make, model, pickup area and destination. Mention low ground clearance or any issues that affect loading."],
       ["How should I prepare for pickup?","Remove personal belongings and loose accessories. Have the keys ready and confirm the required documents with the team before pickup."]
     ],
-    message:"Hi Gati, I’d like to transport a vehicle",
-    ask:"Can we discuss carrier availability, pickup and delivery?"
+    message:"Hi Gati, I’d like to transport a vehicle"
   }
 };
 const services=q(".services"),menu=q(".list"),track=q(".track"),mini=q(".mini"),process=q("#sg-process");
@@ -447,19 +445,18 @@ const observe=new ResizeObserver(queueTruck);
 reduce.addEventListener("change",queueTruck);
 
 function syncDock(){
-  dock.inert=!veil.hidden||q(".cover").getBoundingClientRect().bottom>9;
+  dock.inert=!veil.hidden||q(".cover").getBoundingClientRect().bottom>9||q(".end").getBoundingClientRect().top<window.innerHeight-90;
 }
 window.addEventListener("scroll",queueTruck,{passive:true});
 window.addEventListener("resize",queueTruck);
 window.addEventListener("pageshow",queueTruck);
 
 function updateLinks(){
-  const m=moves[kind];
-  const place=root.dataset.city?" in "+root.dataset.city:"";
-  const text=(intent?m.message:"Hi Gati, I’m planning a move")+place+". "+(intent?m.ask:"Can we discuss the route and dates?");
-  for(const link of root.querySelectorAll("[data-channel]")){
-    const channel=link.dataset.channel,number=root.dataset[channel];
-    if(number)link.href=channel==="phone"?"tel:+"+number:"https://wa.me/"+number+"?text="+encodeURIComponent(text);
+  if(!root.dataset.whatsapp)return;
+  const greeting=intent?moves[kind].message:"Hi Gati, I’m planning a move";
+  const text=greeting+". "+messageTail;
+  for(const link of root.querySelectorAll('[data-channel="whatsapp"]')){
+    link.href="https://wa.me/"+root.dataset.whatsapp+"?text="+encodeURIComponent(text);
   }
 }
 let exitTimer;
@@ -524,6 +521,24 @@ album.addEventListener("touchend",event=>{
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(end.clientY-finger.clientY))showPhoto(photo+(dx<0?1:-1));
   finger=null;
 },{passive:true});
+const makes=q("#makes-track");
+function slideMakes(dir){
+  const last=makes.scrollWidth-makes.clientWidth;
+  const step=makes.firstElementChild.getBoundingClientRect().width;
+  const left=dir>0 && makes.scrollLeft>=last-2 ? 0 :
+    dir<0 && makes.scrollLeft<2 ? last : makes.scrollLeft+dir*step;
+  makes.scrollTo({left,behavior:reduce.matches?"instant":"smooth"});
+}
+q(".makes").addEventListener("click",e=>{
+  const button=e.target.closest("[data-slide]");
+  if(button)slideMakes(Number(button.dataset.slide));
+});
+makes.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    e.preventDefault();
+    slideMakes(e.key==="ArrowLeft"?-1:1);
+  }
+});
 function jump(target){
   if(!veil.hidden)return close(()=>jump(target));
   const to=q("#sg-"+target);

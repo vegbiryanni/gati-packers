@@ -23,7 +23,7 @@ This regenerates the pages, checks the browser JavaScript and validates internal
 
 This is a public preview. Location guides are for planning and do not claim branch offices. Check service details and local availability with the owner before launch.
 
-Enter the approved public numbers in `src/site.json` as digits including the country code. The WhatsApp and phone numbers can differ. Empty values show the preview notice and cannot contact a stranger. With numbers configured, WhatsApp opens an editable message and the call link opens the dialler.
+Update the public contact numbers in `src/site.json` as digits including the country code. The WhatsApp and phone numbers can differ. Empty values show the preview notice and cannot contact a stranger. With numbers configured, WhatsApp opens an editable message and the call link opens the dialler.
 
 The browser emits a local `gati:contact` event for a configured contact click. No analytics provider is connected. There are no forms or lead records.
 
@@ -45,3 +45,7 @@ npm --prefix engine test
 ```
 
 The last command exercises the site in Chrome at seven widths. For content-only edits, the root test remains dependency-free. Verify the proposed handling steps and inclusions with the operations team before launch.
+
+## Gallery and vehicle makes
+
+The gallery uses selected photos from the supplied moving-day collection. Keep readable registration plates, old branding and personal address labels out of new uploads. The vehicle list describes makes and models, without implying manufacturer endorsements. Monochrome SVG marks come from [Simple Icons 13.21.0](https://github.com/simple-icons/simple-icons/tree/13.21.0/icons). All trademarks belong to their respective owners.

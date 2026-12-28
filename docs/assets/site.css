@@ -291,7 +291,7 @@ body.paused{overflow:hidden}
 #sg-studio .directory a{padding:18px 0;line-height:1.6;border-top:1px solid var(--line)}
 #sg-studio .directory a span{display:block;color:var(--move-ink);font:400 clamp(22px,2.4cqw,31px) var(--display)}
 #sg-studio .directory a:hover span{text-decoration:underline;text-underline-offset:4px}
-#sg-studio footer{color:#fffaf3;background:#0e1929;--line:#354256;--mut:#c8d2df;--detail:#ffa56d;border-radius:var(--round);overflow:hidden}
+#sg-studio footer,#sg-studio .end{color:#fffaf3;background:#0e1929;--line:#354256;--mut:#c8d2df;--detail:#ffa56d;border-radius:var(--round);overflow:hidden}
 #sg-studio .end{background:#122032}
 #sg-studio .invitation{padding:clamp(40px,5cqw,80px) 4.6% 1%;display:flex;align-items:center;justify-content:space-between;gap:24px}
 #sg-studio .invitation h2{font-size:clamp(38px,5.9cqw,86px);letter-spacing:-.045em}
@@ -299,7 +299,7 @@ body.paused{overflow:hidden}
 
 #sg-studio .invitation .actions .call{background:transparent;color:#fffaf3;border-color:#8291a2}
 #sg-studio svg.skyline{display:block;width:max(100%,780px);height:auto;position:relative;left:50%;transform:translateX(-50%)}
-#sg-studio .footer-links{padding:clamp(27px,4cqw,64px) 4.6% calc(105px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1.45fr 1fr 1fr .58fr;gap:30px 18px}
+#sg-studio .footer-links{padding:clamp(27px,4cqw,64px) 4.6% calc(32px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1.45fr 1fr 1fr .58fr;gap:30px 18px}
 #sg-studio .footer-links h3{font-size:clamp(19px,1.7cqw,23px);margin-bottom:8px}
 #sg-studio .footer-links :is(button,a):not(.logo){display:flex;align-items:center;min-height:38px;color:var(--mut);font-size:clamp(15px,1.2cqw,18px)}
 #sg-studio .footer-links :is(button,a):hover{color:#ffae74}
@@ -525,4 +525,63 @@ html{scrollbar-gutter:stable}
  #sg-studio .plan-points>div,#sg-studio .records{padding-top:8pt;margin-top:8pt}
  #sg-studio .ticket{margin-top:12pt;break-inside:avoid}
  #sg-studio .ticket strong,#sg-studio .ticket dl{padding:6pt 12pt;background:white}
+}
+
+/* Gallery and vehicle makes */
+#sg-studio .film{position:relative;aspect-ratio:1.77}
+#sg-studio .film:after{content:"";background:#fff url(g.svg) 50% 50%/78% auto no-repeat;position:absolute;bottom:10px;right:10px;width:clamp(50px,5cqw,71px);aspect-ratio:1.8;border-radius:7px;box-shadow:0 1px 7px #0002;pointer-events:none}
+#sg-studio .edge img:first-child{object-position:50% 61%}
+#sg-studio .carrier img:first-child{object-position:50% 25%;width:36%}
+#sg-studio .carrier img:last-child{width:64%}
+#sg-studio .van img{object-position:50% 49%}
+#sg-studio .makes{margin:0 4.6%;border-top:1px solid var(--line);padding:clamp(30px,4cqw,60px) 0}
+#sg-studio .makes-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+#sg-studio .makes h2{font-size:clamp(28px,3.55cqw,53px)}
+#sg-studio .makes .paging{align-self:flex-end;flex-wrap:nowrap}
+#sg-studio #makes-track{display:flex;list-style:none;overflow-x:auto;margin:clamp(20px,2.6cqw,40px) 0 0;padding:0 0 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--mut) var(--line);overscroll-behavior-x:contain}
+#sg-studio #makes-track li{flex:0 0 20%;display:flex;flex-direction:column;align-items:center;justify-content:center;scroll-snap-align:start;gap:10px;box-shadow:1px 0 var(--line);padding:4px 0 8px}
+#sg-studio #makes-track span{font-size:clamp(14px,1.21cqw,18px);font-weight:500}
+#sg-studio #makes-track img{width:clamp(46px,5.3cqw,76px);height:clamp(46px,5.3cqw,76px);opacity:.86}
+#sg-studio[data-mode=dark] #makes-track img{filter:invert(1)}
+#sg-studio #makes-track img:is([src$="kia.svg"],[src$="jaguar.svg"]){scale:1.34}
+#sg-studio #makes-track img:is([src$="bmw.svg"],[src$="volkswagen.svg"]){scale:.82}
+@container(max-width:950px){#sg-studio #makes-track li{flex-basis:25%}}
+@container(max-width:710px){#sg-studio #makes-track li{flex-basis:33.3333%}}
+@container(max-width:550px){
+ #sg-studio #makes-track li{flex-basis:50%}
+ #sg-studio .makes h2{font-size:clamp(23px,6cqw,30px)}
+ #sg-studio .makes .kicker{font-size:10px}
+ #sg-studio .film{aspect-ratio:1.52}
+ #sg-studio .film:after{right:7px;bottom:7px}
+ #sg-studio .carrier .film{aspect-ratio:1.87}
+}
+/* The contact scene ends above an independent directory. */
+#sg-studio .end{margin-top:clamp(18px,3cqw,48px);color:#fffaf3}
+#sg-studio .invitation{padding-block:clamp(38px,4.6cqw,76px) 20px}
+#sg-studio .invitation h2 em{font-style:normal;color:#ffa56d}
+#sg-studio .invitation .kicker{margin-bottom:16px}
+#sg-studio .invitation .actions{min-width:min(100%,260px)}
+#sg-studio .invitation .call{font-variant-numeric:tabular-nums;letter-spacing:.015em}
+#sg-studio footer{position:relative;background:#052d59;--mut:#d0e1f5;--line:#ffffff38;margin-top:clamp(16px,2cqw,32px)}
+#sg-studio footer:before{content:"";display:block;height:7px;background:repeating-linear-gradient(-55deg,#ff8949 0 10px,#052d59 10px 16px,#fffcf2 16px 26px,#052d59 26px 32px)}
+#sg-studio footer .signature .logo{font-size:clamp(40px,5.4cqw,82px);gap:8px;--truck-blue:#fefff7}
+#sg-studio footer .signature .logo svg{width:clamp(74px,8.8cqw,135px)}
+#sg-studio .signature p{letter-spacing:.015em}
+#sg-studio .route-mark{display:block;width:72%;max-width:250px;margin-top:28px;color:#90bcde}
+#sg-studio footer .footer-links h3{color:#ffb881;font:600 clamp(15px,1.4cqw,22px)/1.5 "Inter Tight",sans-serif;letter-spacing:0}
+#sg-studio .footline button{gap:12px}
+#sg-studio .chatbody .destination{line-height:1.65}
+@container(max-width:950px){
+ #sg-studio footer .signature .logo{font-size:36px}
+ #sg-studio footer .signature .logo svg{width:68px}
+}
+@container(max-width:720px){
+ #sg-studio .signature{grid-column:1/-1;position:relative;margin-bottom:8px}
+ #sg-studio .route-mark{position:absolute;width:36%;right:0;top:0;margin:0;max-height:76px}
+ #sg-studio .footer-links{grid-template-columns:1.08fr 1fr}
+ #sg-studio .footer-links>div:nth-child(4){grid-area:3/1}
+ #sg-studio .footer-links>div:nth-child(3){grid-area:2/2/4/3}
+ #sg-studio .invitation{flex-direction:column;align-items:flex-start}
+ #sg-studio .invitation .actions{width:100%}
+ #sg-studio .footer-links :is(button,a):not(.logo){text-align:left}
 }
