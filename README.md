@@ -37,6 +37,10 @@ The browser emits a local `gati:contact` event for a configured contact click. N
 
 Production uses `preview: false`. Set `preview` to true for a non-indexable preview with an empty sitemap. Always rebuild with `npm test`. Production requires both contact numbers.
 
+## Page freshness
+
+The service worker in `docs/sw.js` uses its default project scope. It revalidates page navigations against the server and falls back to the browser cache on network failure. Static assets keep their normal caching. Test on HTTPS or localhost, since local files cannot register a worker. The saved theme is read before the page renders, when returning through history and when another tab changes it.
+
 ## Packing guide and 3D models
 
 The item picker, preparation notes, step descriptions and moving checklists live in `docs/assets/move-data.js`. When adding a model, match its item and stage keys to `engine/stages.json`. The vase and monitor use the original SVG artwork.

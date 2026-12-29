@@ -89,8 +89,10 @@ function faceLabel(show){
 }
 spin.addEventListener("click",()=>faceLabel(!showingLabel));
 
-function remember(){
-  try { localStorage.setItem("gati-theme",root.dataset.mode) } catch {}
+// Recheck HTML on navigation without changing the canonical URLs or asset caching.
+if(location.protocol!=="file:" && window.isSecureContext && "serviceWorker" in navigator){
+  const worker=new URL(root.dataset.assets+"../sw.js",document.baseURI);
+  navigator.serviceWorker.register(worker).catch(error=>console.warn("Page revalidation unavailable",error));
 }
 // A worker prepares WebGL and compiles materials while the page stays interactive.
 // Offline copies and older browsers use the same renderer on the main thread.
@@ -398,14 +400,24 @@ function setMode(dark){
   mode.setAttribute("aria-pressed",String(dark));
 }
 
+function syncTheme(){
+  let saved;
+  try { saved=localStorage.getItem("gati-theme") } catch { saved=root.dataset.mode }
+  const dark=saved==="dark";
+  if(dark!==(root.dataset.mode==="dark"))delete root.dataset.skyMotion;
+  setMode(dark);
+}
 let galleryReady=false;
-try { setMode(localStorage.getItem("gati-theme")==="dark") } catch { setMode(false) }
+syncTheme();
+window.addEventListener("pageshow",syncTheme);
+window.addEventListener("storage",event=>{
+  if(event.key==="gati-theme"||event.key===null)syncTheme();
+});
 selectMove(root.dataset.kind,root.dataset.kind!=="home");
 mode.addEventListener("click",()=>{
   root.dataset.skyMotion="";
-  const dark=root.dataset.mode!=="dark";
-  setMode(dark);
-  remember();
+  setMode(root.dataset.mode!=="dark");
+  try { localStorage.setItem("gati-theme",root.dataset.mode) } catch {}
 });
 function queueTruck(){
   if(!animFrame)animFrame=requestAnimationFrame(moveTruck);
@@ -681,10 +693,10 @@ root.addEventListener("click",event=>{
     return;
   }
   if(b.dataset.service){
-    selectMove(b.dataset.service,true,b.dataset.service===kind?stage:0);remember();
+    selectMove(b.dataset.service,true,b.dataset.service===kind?stage:0);
   }
-  if(b.dataset.choose){selectMove(b.dataset.choose);remember();jump("services")}
-  if(b.hasAttribute("data-stage")){setFrame(Number(b.dataset.stage));remember()}
+  if(b.dataset.choose){selectMove(b.dataset.choose);jump("services")}
+  if(b.hasAttribute("data-stage")){setFrame(Number(b.dataset.stage))}
   if(b.dataset.popup)open(b.dataset.popup,b);
   if(b.dataset.jump){
     if(b.classList.contains("see")){intent=true;updateLinks()}

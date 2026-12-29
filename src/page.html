@@ -15,6 +15,10 @@
 </head>
 <body>
 <div id="sg-studio" data-assets="{{base}}assets/" data-engine="scene3d.js?v={{engineVersion}}" data-kind="{{kind}}" data-city="{{city}}" data-request="{{request}}" data-whatsapp="{{whatsapp}}" data-phone="{{phone}}">
+<script>
+// Apply the saved palette before the first visible content is parsed.
+try { document.currentScript.parentElement.dataset.mode=localStorage.getItem("gati-theme")==="dark"?"dark":"light" } catch {}
+</script>
 <div class="window">
 <section class="cover" id="sg-home">
 <div class="scene">{{scene}}<div class="model-hero" data-key="hero:cover:cover"><img src="{{base}}assets/models/hero-cover.webp?v={{engineVersion}}" srcset="{{base}}assets/models/hero-cover-small.webp?v={{engineVersion}} 776w, {{base}}assets/models/hero-cover.webp?v={{engineVersion}} 1472w" sizes="(max-width: 650px) 340px, 49vw" fetchpriority="high" width="1472" height="842" alt="GATI moving truck"><canvas width="1104" height="632" aria-hidden="true"></canvas></div></div>

@@ -48,5 +48,21 @@ for(let w of [1366,920,740,651,540,390,320]){
  },w===1366);
  assert.deepEqual(state,[],String(w));
 }
+// A restored guide must pick up a change made in another page.
+await page.goto(require('node:url').pathToFileURL(__dirname+'/../docs/locations/noida/index.html').href);
+for(const theme of ['dark','light']){
+ await page.evaluate(value=>{
+  localStorage.setItem('gati-theme',value);
+  window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+ },theme);
+ assert.equal(await L('#sg-studio').getAttribute('data-mode'),theme);
+ assert.equal(await L('.mode').getAttribute('aria-pressed'),String(theme==='dark'));
+ const panel=()=>L('.guide').evaluate(el=>getComputedStyle(el).backgroundColor);
+ const initial=await panel();
+ for(const kind of ['office','vehicle','home']){
+  await L('[data-service='+kind+']').evaluate(el=>el.click());
+  assert.equal(await panel(),initial);
+ }
+}
 if(errors.length)console.log(errors.slice(0,4));assert(!errors.length);
 }finally{await b.close()}})()
