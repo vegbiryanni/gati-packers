@@ -1,6 +1,6 @@
 # GATI Packers and Movers India Pvt Ltd
 
-[Website preview](https://vegbiryanni.github.io/gati-packers/)
+[Website](https://vegbiryanni.github.io/gati-packers/)
 
 One static website for home relocation, office moves and vehicle transport. The footer links to 12 location guides, a location index, three service pages, About and Contact.
 
@@ -14,14 +14,18 @@ npm test
 
 This regenerates the pages, checks the browser JavaScript and validates internal links, IDs, contact settings and page titles. Open `docs/index.html` locally or serve `docs` with a static server.
 
-- Edit shared markup and artwork in `src/`. The moving process, care instructions, truck animations and service-specific FAQs use `docs/assets/site.js`.
-- Edit `src/locations.json` for city guides. Each record holds the location, state, headline and two planning tips. When removing or renaming a location, also remove its old generated directory.
+- Edit shared markup and artwork in `src/`. The service copy, checklists, packing guide and FAQs in `docs/assets/move-data.js` are shared by the build and `docs/assets/site.js`.
+- Edit `src/locations.json` for city guides. Each record holds the location, state, headline two planning tips and a relevant service link. When removing or renaming a location, also remove its old generated directory.
 - Edit `docs/assets/site.css` for layout, illustration colours and dark mode. The bundled Asul and Inter Tight fonts include their OFL licences.
 - Run `npm test` and commit source and generated HTML together. GitHub Pages serves `/docs` from `main`. Use a feature branch for changes under review and merge to main to publish.
 
-## Before launch
+## Search and locations
 
-This is a public preview. Location guides are for planning and do not claim branch offices. Check service details and local availability with the owner before launch.
+The published base URL is set in `src/site.json`. Use an HTTPS URL ending in a slash. The build writes canonical links, social metadata, breadcrumbs, JSON-LD and a sitemap at `docs/sitemap.xml`. Update the URL and rebuild if moving to a different domain.
+
+Use `src/offices.json` for physical office details. Badshahpur and Gurgaon share one office ID. City guides alone do not create branches. Update descriptions in `src/search.mjs` when changing locations. Map links search for the supplied addresses.
+
+The sitemap can be submitted through a verified Google Search Console URL-prefix property for this site. GitHub Pages serves this project under a subdirectory. Only a host-root robots.txt can control crawling across the domain.
 
 Update the public contact numbers in `src/site.json` as digits including the country code. The WhatsApp and phone numbers can differ. Empty values show the preview notice and cannot contact a stranger. With numbers configured, WhatsApp opens an editable message and the call link opens the dialler.
 
@@ -31,11 +35,11 @@ The three service settings and the illustrated footer panorama in `docs/assets/s
 
 The browser emits a local `gati:contact` event for a configured contact click. No analytics provider is connected. There are no forms or lead records.
 
-Keep `preview` true until approval. This adds a noindex directive to each page. Set it to false and run `npm test` to build the indexable version. The build requires both numbers for launch.
+Production uses `preview: false`. Set `preview` to true for a non-indexable preview with an empty sitemap. Always rebuild with `npm test`. Production requires both contact numbers.
 
 ## Packing guide and 3D models
 
-The item picker, preparation notes, step descriptions and moving checklists live in `docs/assets/site.js`. When adding a model, match its item and stage keys to `engine/stages.json`. The vase and monitor use the original SVG artwork.
+The item picker, preparation notes, step descriptions and moving checklists live in `docs/assets/move-data.js`. When adding a model, match its item and stage keys to `engine/stages.json`. The vase and monitor use the original SVG artwork.
 
 The page displays WebP renders first. The optional Three.js renderer runs in a worker when supported. A direct renderer also supports local offline previews. The first angle of each model is baked in advance for quick taps. Run `node bake.cjs --turns` inside engine to update only those views. The hero, carrier and car are in `engine/models.js`. Packing geometry lives in `engine/goods.js` and lighting, camera and motion in `engine/render.js`. The bundler joins these in order. Commit the generated assets, including the Three.js licence.
 

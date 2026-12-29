@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{title}} | {{name}}</title>
+<title>{{title}}</title>
 <meta name="description" content="{{description}}">
 {{robots}}
+{{metadata}}
 <link rel="preload" as="image" href="{{base}}assets/models/hero-cover.webp?v={{engineVersion}}" imagesrcset="{{base}}assets/models/hero-cover-small.webp?v={{engineVersion}} 776w, {{base}}assets/models/hero-cover.webp?v={{engineVersion}} 1472w" imagesizes="(max-width: 650px) 340px, 49vw" fetchpriority="high">
 <link rel="icon" href="{{base}}assets/g.svg?v={{iconVersion}}">
 <link rel="stylesheet" href="{{base}}assets/site.css?v={{cssVersion}}">
+<script defer src="{{base}}assets/move-data.js?v={{contentVersion}}"></script>
 <script defer src="{{base}}assets/site.js?v={{jsVersion}}"></script>
 </head>
 <body>
@@ -40,7 +42,9 @@
 <button data-choose="vehicle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 2-5h12l2 5 2 2v6H2v-6l2-2h16M5 14h2m10 0h2M5 18v2m14-2v2"/></svg>Vehicle<span> transport</span></button>
 </nav>
 <main>
+{{breadcrumbs}}
 {{guide}}
+{{officeSection}}
 {{moves}}
 </main>
 <footer>
@@ -70,13 +74,14 @@
 <button data-jump="plan">Moving checklist</button>
 <button data-jump="faq">FAQs</button></nav>
 <nav class="departure" aria-label="GATI"><h3>GATI</h3>
-<a href="{{base}}about/index.html">About us</a>
+<a href="{{base}}about/">About us</a>
 <button data-jump="photos">Moving day photos</button>
-<a href="{{base}}locations/index.html">All locations</a>
-<a href="{{base}}contact/index.html">Contact us</a>
+<a href="{{base}}locations/">All locations</a>
+<a href="{{base}}sitemap.xml">Sitemap</a>
+<a href="{{base}}contact/">Contact us</a>
 </nav>
 <nav class="routes" aria-label="Locations">
-<h3><a href="{{base}}locations/index.html">City guides <span>↗</span></a></h3>
+<h3><a href="{{base}}locations/">City guides <span>↗</span></a></h3>
 <div class="cities">{{cities}}</div>
 </nav>
 <div class="footline"><span>© {{name}}</span><button data-jump="home">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
@@ -91,7 +96,7 @@
 <div class="box list" role="dialog" aria-label="Menu" aria-modal="true" hidden>
 <button class="close" aria-label="Close menu" data-close>{{x}}</button>
 <div class="links">
-<a href="{{base}}index.html">Home</a><button data-jump="services">Services</button><button data-jump="process">Process</button><button data-jump="care">Packing</button>
+<a href="{{base}}">Home</a><button data-jump="services">Services</button><button data-jump="process">Process</button><button data-jump="care">Packing</button>
 <button data-jump="plan">Checklist</button><button data-jump="scope">Pricing</button>
 <button data-jump="photos">Photos</button>
 <button data-jump="faq">FAQs</button><button data-popup="chat">Contact <span>↗</span></button>

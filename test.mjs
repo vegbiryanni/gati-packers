@@ -36,7 +36,7 @@ for (const path of pages) {
   slides.forEach(([,i,n],k)=>{assert.equal(+i,k+1);assert.equal(+n,slides.length)});
   assert.equal((html.match(/assets\/makes\/\w+\.svg/g)||[]).length,16);
   const footer=html.match(/<footer>([\s\S]+?)<\/footer>/)[1];
-  assert.equal((footer.match(/locations\/[a-z]+\/index.html/g)||[]).length,locations.length,path);
+  assert.equal((footer.match(/locations\/[a-z]+\//g)||[]).length,locations.length,path);
   assert(footer.includes(config.name),path);
   assert.equal((html.match(/class="art (home|office|vehicle)"/g)||[]).length,3,path);
   for(const [,url] of html.matchAll(/(\.{1,2}\/(?:\.\.\/)*assets\/settings\/[a-z-]+\.webp) \d+w/g)){
@@ -48,7 +48,7 @@ for (const path of pages) {
   }
   assert.match(html,/site\.css\?v=[a-f0-9]{12}"/);
   assert.match(html,/site\.js\?v=[a-f0-9]{12}"/);
-  assert.doesNotMatch(html.split('<main>')[0], /photos\/(?:crew|warehouse)/);
+  assert.doesNotMatch(html.split('<main>')[0].split('<body>')[1], /photos\/(?:crew|warehouse)/);
   assert.equal((html.match(/data-stage="/g)||[]).length,5);
   assert.match(html, /id="item-button"/);
   assert.equal((html.match(/data-type="/g)||[]).length,3);
@@ -72,3 +72,58 @@ for(const [item,sequence] of Object.entries(scenes)){
   }
 }
 console.log('Checked fallback renders for '+Object.keys(scenes).length+' scenes.');
+
+
+const base = new URL(config.url);
+const map=readFileSync('docs/sitemap.xml','utf8');
+const listed=[...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+const offices=JSON.parse(readFileSync('src/offices.json'));
+const descriptions=new Set(), canonicals=new Set(), addresses=new Set();
+const expected=new Set(pages.map(path=>new URL(path.replaceAll('\\','/').replace(/index\.html$/,''),base).href));
+assert.equal(listed.length,config.preview?0:pages.length);
+assert.deepEqual(new Set(listed),config.preview?new Set():expected);
+for(const path of pages){
+  const html=readFileSync(join('docs',path),'utf8');
+  const url=new URL(path.replaceAll('\\','/').replace(/index\.html$/,''),base).href;
+  assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)[1],url,path);
+  assert.equal(html.match(/property="og:url" content="([^"]+)"/)[1],url,path);
+  assert(!canonicals.has(url));canonicals.add(url);
+  if(!config.preview)assert.match(html,/name="robots" content="index,follow,/);
+  const description=html.match(/name="description" content="([^"]+)"/)[1];
+  assert(description.length>50&&!descriptions.has(description),description);
+  descriptions.add(description);
+  const image=html.match(/property="og:image" content="([^"]+)"/)[1];
+  assert(image.startsWith(base.href)&&existsSync(join('docs',image.slice(base.href.length))),image);
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+  assert.equal(graph.find(x=>x['@id']===url+'#page').url,url);
+  if(url!==base.href)assert.equal(graph.find(x=>x['@type']==='BreadcrumbList').itemListElement.at(-1).item,url);
+  const slug=url.slice(base.href.length);
+  const locationsOnPage=offices.filter(o=>['locations/','contact/','locations/'+o.slug+'/'].includes(slug)||
+    (slug==='locations/gurgaon/'&&o.slug==='badshahpur'));
+  const branches=graph.filter(x=>x['@type']==='MovingCompany');
+  assert.equal(branches.length,locationsOnPage.length,path);
+  assert.equal((html.match(/<address>/g)||[]).length,locationsOnPage.length,path);
+  for(const o of locationsOnPage){
+    const branch=branches.find(x=>x.url===base.href+'locations/'+o.slug+'/');
+    addresses.add(branch['@id']);
+    assert.equal(branch.telephone,'+'+config.phone);
+    for(const k of ['streetAddress','addressLocality','addressRegion','postalCode']){
+      assert.equal(branch.address[k],o[k]);assert(html.split('<body>')[1].includes(o[k]));
+    }
+    assert.match(o.postalCode,/^[1-9]\d{5}$/);
+    assert(html.includes(encodeURIComponent(o.streetAddress+', '+o.addressLocality+', '+o.addressRegion+' '+o.postalCode+', India')));
+  }
+  for(const [,href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)){
+    if(!href.endsWith('/')||href.startsWith('https:'))continue;
+    assert(expected.has(new URL(href,url).href),href);
+  }
+  assert.doesNotMatch(html,/<a [^>]*href="[^"]*index\.html"/);
+  assert.equal((html.match(/<div class="step"><span>\d+<\/span><h3>[^<]+<\/h3><p>[^<]+<\/p>/g)||[]).length,4,path);
+  assert.equal((html.match(/<details class="variable"><summary>[^<]+<\/summary><p>[^<]+<\/p>/g)||[]).length,2,path);
+  const kind=slug.match(/^services\/(\w+)\//)?.[1]||'home';
+  assert(html.includes('id="sg-which">your '+kind+'.'),path);
+  assert(html.includes('<article data-record="'+kind+'">'),path);
+  if(slug.startsWith('services/'))assert(graph.some(x=>x['@type']==='Service'&&x.url===url));
+}
+assert.equal(addresses.size,offices.length);
+console.log('Checked sitemap, canonical links, descriptions, structured data, initial service content and '+addresses.size+' distinct offices.');

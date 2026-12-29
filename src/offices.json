@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "badshahpur",
+    "label": "Badshahpur, Gurgaon",
+    "streetAddress": "Shop No. 1010, Block S, Uppal Southend, Sector 49",
+    "addressLocality": "Gurugram",
+    "addressRegion": "Haryana",
+    "postalCode": "122018"
+  },
+  {
+    "slug": "rewari",
+    "label": "Rewari",
+    "streetAddress": "Shop No. 001, Sector 1",
+    "addressLocality": "Rewari",
+    "addressRegion": "Haryana",
+    "postalCode": "123401"
+  },
+  {
+    "slug": "noida",
+    "label": "Noida",
+    "streetAddress": "Office No. 506, Gejha, Sector 93",
+    "addressLocality": "Noida",
+    "addressRegion": "Uttar Pradesh",
+    "postalCode": "201304"
+  }
+]
