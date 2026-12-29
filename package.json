@@ -1,5 +1,5 @@
 {
-  "name": "gati-packers",
+  "name": "safegati-packers",
   "private": true,
   "version": "0.5.0",
   "engines": { "node": ">=20" },

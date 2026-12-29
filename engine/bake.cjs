@@ -5,6 +5,7 @@ const plans=require('./stages.json');
  const p=await b.newPage({reducedMotion:'reduce'});p.on('pageerror',e=>console.log(e.message));p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,280))});
  const dest='../docs/assets/models/';fs.mkdirSync(dest,{recursive:true});
  await p.goto(require('node:url').pathToFileURL(process.cwd()+'/../docs/index.html').href);await p.addScriptTag({path:'../docs/assets/scene3d.js'});
+ await p.evaluate(()=>window.safeGatiReady);
  if(process.argv.length===2 || process.argv.includes('vase')){
  const bubbles=await p.evaluate(()=>{
   // One projected bubble texture keeps the SVG light during the wrap reveal.

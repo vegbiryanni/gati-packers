@@ -6,8 +6,8 @@ const messageTail=decodeURIComponent(root.dataset.request);
 const {moves,library,guideCopy,labels,selected}=gatiContent;
 // Local downloads use explicit filenames. Published pages link to the canonical directories.
 if(location.protocol==="file:"){
-  for(const link of root.querySelectorAll('a[href$="/"]')){
-    if(link.protocol==="file:")link.href+="index.html";
+  for(const link of root.querySelectorAll('a[href$="/"],a[href*="/#"]')){
+    if(link.protocol==="file:")link.pathname+="index.html";
   }
 }
 const services=q(".services"),menu=q(".list"),track=q(".track"),mini=q(".mini"),process=q("#sg-process");
@@ -106,13 +106,15 @@ const near=(el,fn,margin=1000)=>{
  },{rootMargin:margin+"px 0px"});
  obs.observe(el);
 };
+if(!saver)near(process,()=>mini.querySelector("image").setAttribute("href",assetBase+"safegati.png"),700);
 function mainRenderer(){
  return new Promise((resolve,reject)=>{
   const script=document.createElement("script");
   script.src=assetBase+root.dataset.engine;
   script.onload=()=>{
    let current,render;
-   resolve(data=>{
+   resolve(async data=>{
+    await window.safeGatiReady;
     if(current!==data.key){
      render=window.gatiDraw(data.key,data.width,data.height);current=data.key;
     }
@@ -127,7 +129,6 @@ function loadEngine(){
  if(location.protocol!=="file:"&&window.Worker&&window.OffscreenCanvas&&window.createImageBitmap){
   try{
    const worker=new Worker(assetBase+root.dataset.engine);
-   let logo=Array.from(root.querySelectorAll("#sg-logo path"),p=>p.getAttribute("d"));
    let broken=false,fail;
    worker.onerror=()=>{broken=true;fail?.(Error("Renderer unavailable"))};
    return engine=Promise.resolve(async data=>{
@@ -136,7 +137,7 @@ function loadEngine(){
      return await new Promise((resolve,reject)=>{
       fail=reject;
       worker.onmessage=e=>e.data.error?reject(Error(e.data.error)):resolve(e.data.bitmap);
-      worker.postMessage({...data,logo});logo=null;
+      worker.postMessage(data);
      });
     }catch{
      worker.terminate();
@@ -461,7 +462,7 @@ window.addEventListener("pageshow",queueTruck);
 
 function updateLinks(){
   if(!root.dataset.whatsapp)return;
-  const greeting=intent?moves[kind].message:"Hi GATI, I’m planning a move";
+  const greeting=intent?moves[kind].message:"Hi SafeGati, I’m planning a move";
   const text=greeting+". "+messageTail;
   for(const link of root.querySelectorAll('[data-channel="whatsapp"]')){
     link.href="https://wa.me/"+root.dataset.whatsapp+"?text="+encodeURIComponent(text);

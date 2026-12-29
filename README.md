@@ -1,8 +1,8 @@
-# GATI Packers and Movers India Pvt Ltd
+# SAFEGATI Packers & Movers (OPC) Pvt. Ltd.
 
 [Website](https://vegbiryanni.github.io/gati-packers/)
 
-One static website for home relocation, office moves and vehicle transport. The footer links to 12 location guides, a location index, three service pages, About and Contact.
+One static website for home relocation, office moves and vehicle transport. The footer links to 16 location guides, a location index, three service pages, About and Contact.
 
 ## Development
 
@@ -23,15 +23,15 @@ This regenerates the pages, checks the browser JavaScript and validates internal
 
 The published base URL is set in `src/site.json`. Use an HTTPS URL ending in a slash. The build writes canonical links, social metadata, breadcrumbs, JSON-LD and a sitemap at `docs/sitemap.xml`. Update the URL and rebuild if moving to a different domain.
 
-Use `src/offices.json` for physical office details. Badshahpur and Gurgaon share one office ID. City guides alone do not create branches. Update descriptions in `src/search.mjs` when changing locations. Map links search for the supplied addresses.
+Maintain physical locations, service areas, booking numbers and email addresses in src/offices.json. Each office ID has a primary city (first area) and may appear on additional regional guides. The first matching office supplies the primary call and WhatsApp destinations. Guides without an office use central contacts and show separately labelled regional enquiry options from src/site.json. Map links use full address searches. Check the [original branch directory](https://www.safegatipackers.org/our-branches.php), [contact page](https://www.safegatipackers.org/contact-us.php) and city pages for updates.
 
 The sitemap can be submitted through a verified Google Search Console URL-prefix property for this site. GitHub Pages serves this project under a subdirectory. Only a host-root robots.txt can control crawling across the domain.
 
-Update the public contact numbers in `src/site.json` as digits including the country code. The WhatsApp and phone numbers can differ. Empty values show the preview notice and cannot contact a stranger. With numbers configured, WhatsApp opens an editable message and the call link opens the dialler.
+Update the public contact numbers in `src/site.json` as digits including the country code. The WhatsApp and phone numbers can differ. With numbers configured, WhatsApp opens an editable message and the call link opens the dialler.
 
-The footer contact card uses the configured phone number and the build writes `docs/assets/GATI.vcf`. If the WhatsApp number changes, replace the old QR artwork with an SVG named `docs/assets/chat-NUMBER.svg` and verify the decoded destination before publishing. The template omits the QR code if there is no file for that number.
+The build generates SafeGati.vcf and city-specific SafeGati-City.vcf files from src/directory.mjs. If the WhatsApp number changes, replace the old QR artwork with an SVG named `docs/assets/chat-NUMBER.svg` and verify the decoded destination before publishing. The template omits the QR code if there is no file for that number.
 
-The three service settings and the illustrated footer panorama in `docs/assets/settings/` are generated artwork. The gallery uses the supplied moving-day photographs.
+The three service settings and the illustrated footer panorama in `docs/assets/settings/` are generated artwork. Gallery photos carry a CSS badge in both views. The footer uses the supplied emblem and wordmark. The compact logo and favicon come from the original SafeGati site. When replacing safegati-lockup.jpg, rebuild the renderer and bake the truck and parcel scenes again.
 
 The browser emits a local `gati:contact` event for a configured contact click. No analytics provider is connected. There are no forms or lead records.
 

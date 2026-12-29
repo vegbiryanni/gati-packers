@@ -21,7 +21,7 @@ const moves={
       ["What should I share about my home?","Start with the number of rooms, floor levels and lift access. Mention furniture that may need to come apart before it fits through the door."],
       ["What should I keep with me?","Keep keys, documents, valuables, medicines and anything you need on the first night in a separate bag that travels with you."]
     ],
-    message:"Hi GATI, I’m planning a home move"
+    message:"Hi SafeGati, I’m planning a home move"
   },
   office:{
     label:"office",
@@ -43,7 +43,7 @@ const moves={
       ["How do we plan around working hours?","Share building access times, loading bay rules and the order in which teams need their equipment. These set the schedule for each batch."],
       ["Who reconnects our computers?","Plan for your IT team to disconnect, reconnect and test devices. Grouping cables and displays by workstation helps them match each set."]
     ],
-    message:"Hi GATI, I’m organising an office relocation"
+    message:"Hi SafeGati, I’m organising an office relocation"
   },
   vehicle:{
     label:"vehicle",
@@ -64,7 +64,7 @@ const moves={
       ["What details do you need for a car or bike?","Tell us the make, model, pickup area and destination. Mention low ground clearance or any issues that affect loading."],
       ["How should I prepare for pickup?","Remove personal belongings and loose accessories. Have the keys ready and confirm the required documents with the team before pickup."]
     ],
-    message:"Hi GATI, I’d like to transport a vehicle"
+    message:"Hi SafeGati, I’d like to transport a vehicle"
   }
 };
 const library={

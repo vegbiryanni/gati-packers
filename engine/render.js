@@ -60,12 +60,12 @@ function draw(key,width,height){
  }
 }
 // Use the same scene builder in the website worker and the offline renderer.
-if(typeof document!=="undefined")window.gatiDraw=draw;
+if(typeof document!=="undefined"){window.gatiDraw=draw;window.safeGatiReady=brandReady;}
 else {
  let key,frame;
- self.onmessage=({data})=>{
+ self.onmessage=async ({data})=>{
   try{
-   if(data.logo)logo=data.logo;
+   await brandReady;
    if(key!==data.key){
     frame=draw(data.key,data.width,data.height);
     key=data.key;

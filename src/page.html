@@ -8,7 +8,7 @@
 {{robots}}
 {{metadata}}
 <link rel="preload" as="image" href="{{base}}assets/models/hero-cover.webp?v={{engineVersion}}" imagesrcset="{{base}}assets/models/hero-cover-small.webp?v={{engineVersion}} 776w, {{base}}assets/models/hero-cover.webp?v={{engineVersion}} 1472w" imagesizes="(max-width: 650px) 340px, 49vw" fetchpriority="high">
-<link rel="icon" href="{{base}}assets/g.svg?v={{iconVersion}}">
+<link rel="icon" href="{{base}}assets/safegati-icon.jpg?v={{iconVersion}}">
 <link rel="stylesheet" href="{{base}}assets/site.css?v={{cssVersion}}">
 <script defer src="{{base}}assets/move-data.js?v={{contentVersion}}"></script>
 <script defer src="{{base}}assets/site.js?v={{jsVersion}}"></script>
@@ -21,7 +21,7 @@ try { document.currentScript.parentElement.dataset.mode=localStorage.getItem("ga
 </script>
 <div class="window">
 <section class="cover" id="sg-home">
-<div class="scene">{{scene}}<div class="model-hero" data-key="hero:cover:cover"><img src="{{base}}assets/models/hero-cover.webp?v={{engineVersion}}" srcset="{{base}}assets/models/hero-cover-small.webp?v={{engineVersion}} 776w, {{base}}assets/models/hero-cover.webp?v={{engineVersion}} 1472w" sizes="(max-width: 650px) 340px, 49vw" fetchpriority="high" width="1472" height="842" alt="GATI moving truck"><canvas width="1104" height="632" aria-hidden="true"></canvas></div></div>
+<div class="scene">{{scene}}<div class="model-hero" data-key="hero:cover:cover"><img src="{{base}}assets/models/hero-cover.webp?v={{engineVersion}}" srcset="{{base}}assets/models/hero-cover-small.webp?v={{engineVersion}} 776w, {{base}}assets/models/hero-cover.webp?v={{engineVersion}} 1472w" sizes="(max-width: 650px) 340px, 49vw" fetchpriority="high" width="1472" height="842" alt="SafeGati moving truck"><canvas width="1104" height="632" aria-hidden="true"></canvas></div></div>
 <header>
 {{logo}}
 <nav class="toplinks" aria-label="Main navigation">
@@ -64,11 +64,11 @@ try { document.currentScript.parentElement.dataset.mode=localStorage.getItem("ga
 </section>
 <div class="dispatch">
 <div class="contact-pass">
-{{logo}}
+<a class="logo" href="{{base}}" aria-label="{{name}} home"><img loading="lazy" width="800" height="800" src="{{base}}assets/safegati.png" alt=""><img loading="lazy" width="621" height="219" src="{{base}}assets/safegati-name.png" alt="{{name}}"></a>
 <div class="stub">
 {{chatCode}}
 <div><strong>{{contactNumber}}</strong>{{chatLabel}}
-<a href="{{base}}assets/GATI.vcf" download="GATI.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save contact</a></div>
+<a href="{{base}}assets/{{card}}" download="{{card}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save contact</a></div>
 </div>
 </div>
 <nav class="departure" aria-label="Moving services"><h3>Moving services</h3>{{serviceLinks}}<button data-jump="scope">What affects pricing</button></nav>
@@ -77,10 +77,11 @@ try { document.currentScript.parentElement.dataset.mode=localStorage.getItem("ga
 <button data-jump="care">Packing by item</button>
 <button data-jump="plan">Moving checklist</button>
 <button data-jump="faq">FAQs</button></nav>
-<nav class="departure" aria-label="GATI"><h3>GATI</h3>
+<nav class="departure" aria-label="SafeGati"><h3>SafeGati</h3>
 <a href="{{base}}about/">About us</a>
 <button data-jump="photos">Moving day photos</button>
 <a href="{{base}}locations/">All locations</a>
+<a href="{{original}}track-status.php" target="_blank" rel="noopener">Track shipment ↗</a>
 <a href="{{base}}sitemap.xml">Sitemap</a>
 <a href="{{base}}contact/">Contact us</a>
 </nav>
@@ -88,7 +89,8 @@ try { document.currentScript.parentElement.dataset.mode=localStorage.getItem("ga
 <h3><a href="{{base}}locations/">City guides <span>↗</span></a></h3>
 <div class="cities">{{cities}}</div>
 </nav>
-<div class="footline"><span>© {{name}}</span><button data-jump="home">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
+{{contactBar}}
+<div class="footline"><span>© {{name}}</span><nav aria-label="Company information"><a href="{{original}}certifications.php">Certifications ↗</a><a href="{{original}}terms-conditions.php">Terms ↗</a><a href="{{original}}privacy-policy.php">Privacy ↗</a></nav><button data-jump="home">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div>
 </div>
 </footer>
 </div>
@@ -106,7 +108,7 @@ try { document.currentScript.parentElement.dataset.mode=localStorage.getItem("ga
 <button data-jump="faq">FAQs</button><button data-popup="chat">Contact <span>↗</span></button>
 </div>
 </div>
-<div class="box chatbox" role="dialog" aria-label="Contact GATI" aria-modal="true" hidden>
+<div class="box chatbox" role="dialog" aria-label="Contact SafeGati" aria-modal="true" hidden>
 <svg viewBox="490 200 500 280" preserveAspectRatio="xMidYMid slice" class="chatart" aria-hidden="true"><use href="#sg-land"/><use href="#sg-truck"/></svg>
 <button class="close" data-close aria-label="Close contact window">{{x}}</button>
 <div class="chatbody">

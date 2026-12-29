@@ -1,7 +1,27 @@
 {
-  "name": "GATI Packers and Movers India Pvt Ltd",
-  "whatsapp": "919354257311",
-  "phone": "919354257311",
+  "name": "SAFEGATI Packers & Movers (OPC) Pvt. Ltd.",
+  "whatsapp": "919160000478",
+  "phone": "919160000312",
+  "alternate": "919354257311",
+  "email": "sales@safegatipackers.org",
+  "hours": "6 am to 10 pm",
+  "original": "https://www.safegatipackers.org/",
   "preview": false,
-  "url": "https://vegbiryanni.github.io/gati-packers/"
+  "url": "https://vegbiryanni.github.io/gati-packers/",
+  "regional": {
+    "Goa": {
+      "label": "Ahmedabad booking desk",
+      "phones": [
+        "919160000831"
+      ],
+      "email": "safegatiahmedabad3@gmail.com"
+    },
+    "Jaipur": {
+      "label": "Additional enquiry line",
+      "phones": [
+        "914042014268"
+      ],
+      "email": "safegatihyd@gmail.com"
+    }
+  }
 }

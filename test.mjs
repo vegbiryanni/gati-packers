@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 
+import {contact,address,forCity} from './src/directory.mjs';
 const config = JSON.parse(readFileSync('src/site.json'));
 const locations = JSON.parse(readFileSync('src/locations.json'));
 const pages = readdirSync('docs', {recursive:true}).filter(file=>file.endsWith('index.html'));
@@ -10,7 +11,13 @@ const titles = new Set();
 for (const path of pages) {
   const file=join('docs',path);
   const html=readFileSync(file,'utf8');
-  assert.doesNotMatch(html,/Safegati|<form\b|get (a )?quote|{{|undefined|window\.openai/i,path);
+  const city=html.match(/data-city="([^"]*)"/)[1],local=contact(city);
+  assert(html.includes(config.name),path);
+  for(const file of ['safegati.png','safegati-name.png','safegati-lockup.jpg',local.card,'chat-'+local.whatsapp+'.svg'])assert(html.includes('assets/'+file),file);
+  const card=readFileSync(join('docs/assets',local.card),'utf8');
+  assert(card.includes('ORG:'+config.name)&&card.includes('VOICE:+'+local.phone)&&card.includes('VOICE:+'+local.whatsapp),local.card);
+  for(const n of config.regional[city]?.phones||[])assert(card.includes("VOICE:+"+n)&&html.includes("tel:+"+n),city);
+  assert.doesNotMatch(html,/\bGATI Packers|\bGATI\.vcf|photos\/brand\.webp|<form\b|get (a )?quote|{{|undefined|window\.openai/i,path);
   assert.equal((html.match(/<h1>/g)||[]).length,1,path);
   const title=html.match(/<title>(.+)<\/title>/)[1];
   assert(!titles.has(title),title);
@@ -18,19 +25,19 @@ for (const path of pages) {
   assert.equal(html.includes('noindex'),config.preview,path);
   for(const [channel,scheme] of [['whatsapp','https://wa.me/'],['phone','tel:+']]){
     assert.equal((html.match(new RegExp('data-channel="'+channel+'"','g'))||[]).length,3,path);
-    assert.equal(html.includes(scheme),Boolean(config[channel]),path);
+    assert.equal(html.includes(scheme),Boolean(local[channel]),path);
   }
   assert.doesNotMatch(html,/Featured route|Preferred route|sg-route|Gurgaon (?:to|→) Hyderabad/i,path);
-  if(config.whatsapp){
+  if(local.whatsapp){
     const drafts=[...html.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)];
     assert.equal(drafts.length,html.includes('class="pickup"')?4:3);
     for(const [,href] of drafts){
       const target=new URL(href);
-      assert.equal(target.pathname,'/'+config.whatsapp);
+      assert.equal(target.pathname,'/'+local.whatsapp);
       assert.match(target.searchParams.get('text'),/\n\nFrom: (?:____|[A-Za-z ]+)\nTo: ____$/);
     }
   }
-  if(config.phone)assert.equal(html.split('href="tel:+'+config.phone+'"').length,4);
+  if(local.phone)assert.equal(html.split('data-channel="phone" href="tel:+'+local.phone+'"').length,4,path);
   const slides=[...html.matchAll(/<figure class="plate [^"]+" aria-label="(\d+) of (\d+)"/g)];
   assert(slides.length>=11);
   slides.forEach(([,i,n],k)=>{assert.equal(+i,k+1);assert.equal(+n,slides.length)});
@@ -57,7 +64,7 @@ for (const path of pages) {
   assert.equal(new Set(ids).size,ids.length,path);
   for (const [,url] of html.matchAll(/(?:href|src|data-full|data-wide)="([^"]+)"/g)) {
     if (url.startsWith('#')) assert(ids.includes(url.slice(1)),path+' '+url);
-    else if (!/^(https:|tel:)/.test(url)) assert(existsSync(join(dirname(file),url.split('?')[0])),path+' '+url);
+    else if (!/^(https:|tel:|mailto:)/.test(url)) assert(existsSync(join(dirname(file),url.split(/[?#]/)[0])),path+' '+url);
   }
   for (const [,target] of html.matchAll(/data-jump="([^"]+)"/g)) assert(ids.includes('sg-'+target),target);
 }
@@ -98,20 +105,21 @@ for(const path of pages){
   assert.equal(graph.find(x=>x['@id']===url+'#page').url,url);
   if(url!==base.href)assert.equal(graph.find(x=>x['@type']==='BreadcrumbList').itemListElement.at(-1).item,url);
   const slug=url.slice(base.href.length);
-  const locationsOnPage=offices.filter(o=>['locations/','contact/','locations/'+o.slug+'/'].includes(slug)||
-    (slug==='locations/gurgaon/'&&o.slug==='badshahpur'));
-  const branches=graph.filter(x=>x['@type']==='MovingCompany');
+  const locationsOnPage=['contact/','locations/'].includes(slug)?offices:forCity(slug.split('/')[1]||'');
+  const branches=graph.filter(x=>['MovingCompany','LocalBusiness'].includes(x['@type']));
   assert.equal(branches.length,locationsOnPage.length,path);
   assert.equal((html.match(/<address>/g)||[]).length,locationsOnPage.length,path);
   for(const o of locationsOnPage){
-    const branch=branches.find(x=>x.url===base.href+'locations/'+o.slug+'/');
+    const branch=branches.find(x=>x['@id']===base.href+'locations/'+o.areas[0]+'/#office-'+o.id);
     addresses.add(branch['@id']);
-    assert.equal(branch.telephone,'+'+config.phone);
+    assert.deepEqual(branch.telephone,o.phones.map(n=>'+'+n));
+    for(const n of o.phones) assert(html.includes('href="tel:+'+n+'"'));
+    for(const m of o.emails) assert(html.includes('href="mailto:'+m+'"'));
     for(const k of ['streetAddress','addressLocality','addressRegion','postalCode']){
-      assert.equal(branch.address[k],o[k]);assert(html.split('<body>')[1].includes(o[k]));
+      assert.equal(branch.address[k]||"",o[k]);assert(html.split('<body>')[1].includes(o[k]));
     }
-    assert.match(o.postalCode,/^[1-9]\d{5}$/);
-    assert(html.includes(encodeURIComponent(o.streetAddress+', '+o.addressLocality+', '+o.addressRegion+' '+o.postalCode+', India')));
+    if(o.postalCode)assert.match(o.postalCode,/^[1-9]\d{5}$/);
+    assert(html.includes(encodeURIComponent(address(o)+', India')));
   }
   for(const [,href] of html.matchAll(/<a [^>]*href="([^"]+)"/g)){
     if(!href.endsWith('/')||href.startsWith('https:'))continue;

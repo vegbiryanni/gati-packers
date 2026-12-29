@@ -1,26 +1,293 @@
 [
   {
-    "slug": "badshahpur",
+    "id": "hyderabad",
+    "label": "Hyderabad head office",
+    "areas": [
+      "hyderabad"
+    ],
+    "streetAddress": "Survey No. 136, Anjaiah Nagar, Opp. Jayabheri Enclave Lane, Gachibowli",
+    "addressLocality": "Hyderabad",
+    "addressRegion": "Telangana",
+    "postalCode": "500081",
+    "phones": [
+      "919160000478",
+      "919160000578"
+    ],
+    "emails": [
+      "safegatihyd@gmail.com"
+    ],
+    "whatsapp": "919160000478"
+  },
+  {
+    "id": "warehouse",
+    "label": "Secunderabad warehouse",
+    "areas": [
+      "hyderabad"
+    ],
+    "streetAddress": "Plot No. 79/1, Near MBR Talent School, Kanajiguda, Trimulgherry",
+    "addressLocality": "Secunderabad",
+    "addressRegion": "Telangana",
+    "postalCode": "",
+    "phones": [
+      "919160000478"
+    ],
+    "emails": [
+      "gatisafehyd@gmail.com"
+    ],
+    "whatsapp": "919160000478"
+  },
+  {
+    "id": "gurgaon",
+    "label": "North India regional office",
+    "areas": [
+      "gurgaon",
+      "delhi"
+    ],
+    "streetAddress": "EZ-8, Chauma Road, Near RK Company, Chandan Vihar, New Palam Vihar Phase 3, Sector 110",
+    "addressLocality": "Gurugram",
+    "addressRegion": "Haryana",
+    "postalCode": "122017",
+    "phones": [
+      "919160000384",
+      "919160000347"
+    ],
+    "emails": [
+      "safegatihyd@gmail.com"
+    ],
+    "whatsapp": "919160000384"
+  },
+  {
+    "id": "badshahpur",
     "label": "Badshahpur, Gurgaon",
+    "areas": [
+      "badshahpur",
+      "gurgaon",
+      "delhi"
+    ],
     "streetAddress": "Shop No. 1010, Block S, Uppal Southend, Sector 49",
     "addressLocality": "Gurugram",
     "addressRegion": "Haryana",
-    "postalCode": "122018"
+    "postalCode": "122018",
+    "phones": [
+      "919160000384",
+      "919160000347"
+    ],
+    "emails": [],
+    "whatsapp": "919160000384"
   },
   {
-    "slug": "rewari",
-    "label": "Rewari",
-    "streetAddress": "Shop No. 001, Sector 1",
-    "addressLocality": "Rewari",
+    "id": "manesar",
+    "label": "IMT Manesar",
+    "areas": [
+      "gurgaon",
+      "delhi"
+    ],
+    "streetAddress": "Shop No. 47, Amrapali Corporate Hub, Sector 2, IMT Manesar",
+    "addressLocality": "Gurugram",
     "addressRegion": "Haryana",
-    "postalCode": "123401"
+    "postalCode": "122052",
+    "phones": [
+      "919160000384",
+      "919160000347"
+    ],
+    "emails": [],
+    "whatsapp": "919160000384"
   },
   {
-    "slug": "noida",
+    "id": "noida",
     "label": "Noida",
+    "areas": [
+      "noida",
+      "delhi"
+    ],
     "streetAddress": "Office No. 506, Gejha, Sector 93",
     "addressLocality": "Noida",
     "addressRegion": "Uttar Pradesh",
-    "postalCode": "201304"
+    "postalCode": "201304",
+    "phones": [
+      "919160000384",
+      "919160000347"
+    ],
+    "emails": [],
+    "whatsapp": "919160000384"
+  },
+  {
+    "id": "greater-noida",
+    "label": "Greater Noida",
+    "areas": [
+      "noida",
+      "delhi"
+    ],
+    "streetAddress": "H 57, Delta Sector",
+    "addressLocality": "Greater Noida",
+    "addressRegion": "Uttar Pradesh",
+    "postalCode": "201308",
+    "phones": [
+      "919160000384",
+      "919160000347"
+    ],
+    "emails": [],
+    "whatsapp": "919160000384"
+  },
+  {
+    "id": "rewari",
+    "label": "Rewari",
+    "areas": [
+      "rewari"
+    ],
+    "streetAddress": "Shop No. 001, Sector 1",
+    "addressLocality": "Rewari",
+    "addressRegion": "Haryana",
+    "postalCode": "123401",
+    "phones": [
+      "919354257311"
+    ],
+    "emails": [],
+    "whatsapp": "919160000478"
+  },
+  {
+    "id": "ahmedabad",
+    "label": "Ahmedabad",
+    "areas": [
+      "ahmedabad"
+    ],
+    "streetAddress": "A-1, Survey No. 163, Radhe Hom, Narol, Lambha Mandir to Shahwadi Road, Near Baliadev Madir, Behind NIDC, Lambha",
+    "addressLocality": "Ahmedabad",
+    "addressRegion": "Gujarat",
+    "postalCode": "382405",
+    "phones": [
+      "919160000831"
+    ],
+    "emails": [
+      "safegatiahmedabad3@gmail.com"
+    ],
+    "whatsapp": "919160000831"
+  },
+  {
+    "id": "bengaluru",
+    "label": "Bengaluru (Bangalore)",
+    "areas": [
+      "bengaluru"
+    ],
+    "streetAddress": "No. 20, 12th Cross, Maruthi Layout, Dasarahalli, H.A. Farm Post, Near Dasarahalli Bus Stop",
+    "addressLocality": "Bengaluru",
+    "addressRegion": "Karnataka",
+    "postalCode": "560024",
+    "phones": [
+      "919160000741"
+    ],
+    "emails": [
+      "safegatibng2@gmail.com",
+      "safegatibng1@gmail.com"
+    ],
+    "whatsapp": "919160000741"
+  },
+  {
+    "id": "chandigarh",
+    "label": "Chandigarh",
+    "areas": [
+      "chandigarh"
+    ],
+    "streetAddress": "Plot No. 248, Manimajra Town, Sector 13",
+    "addressLocality": "Chandigarh",
+    "addressRegion": "Chandigarh",
+    "postalCode": "160101",
+    "phones": [
+      "919877811974"
+    ],
+    "emails": [
+      "safegatichd@gmail.com"
+    ],
+    "whatsapp": "919877811974"
+  },
+  {
+    "id": "chennai",
+    "label": "Chennai",
+    "areas": [
+      "chennai"
+    ],
+    "streetAddress": "No. 48, 3rd Avenue, 23rd Main Road, Anna Nagar",
+    "addressLocality": "Chennai",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "600040",
+    "phones": [
+      "919160000742"
+    ],
+    "emails": [
+      "safegatihyd@gmail.com"
+    ],
+    "whatsapp": "919160000742"
+  },
+  {
+    "id": "kolkata",
+    "label": "Kolkata",
+    "areas": [
+      "kolkata"
+    ],
+    "streetAddress": "Ground Floor G1, Soumily Green, Village Natunpra, Gopalpur, PO Rajarhat, PS Airport",
+    "addressLocality": "Kolkata",
+    "addressRegion": "West Bengal",
+    "postalCode": "700136",
+    "phones": [
+      "919160000538"
+    ],
+    "emails": [
+      "kolkatasafegati@gmail.com"
+    ],
+    "whatsapp": "919160000538"
+  },
+  {
+    "id": "mumbai",
+    "label": "Mumbai",
+    "areas": [
+      "mumbai"
+    ],
+    "streetAddress": "VM Bhargav Road, Hasmukh Nagar, Santacruz West",
+    "addressLocality": "Mumbai",
+    "addressRegion": "Maharashtra",
+    "postalCode": "400054",
+    "phones": [
+      "919160000540"
+    ],
+    "emails": [
+      "safegatimumbai@gmail.com"
+    ],
+    "whatsapp": "919160000540"
+  },
+  {
+    "id": "pune",
+    "label": "Pune",
+    "areas": [
+      "pune"
+    ],
+    "streetAddress": "Shop No. 16, Survey No. 210, Building S, Near Topaz Park, Wakad",
+    "addressLocality": "Pune",
+    "addressRegion": "Maharashtra",
+    "postalCode": "411057",
+    "phones": [
+      "919160000539"
+    ],
+    "emails": [
+      "safegatipune4@gmail.com"
+    ],
+    "whatsapp": "919160000539"
+  },
+  {
+    "id": "raipur",
+    "label": "Raipur",
+    "areas": [
+      "raipur"
+    ],
+    "streetAddress": "MIG 1/108, Near Kabir Nagar Gate No. 2, Opposite Eicher Showroom, Kabir Nagar, Tatibandh",
+    "addressLocality": "Raipur",
+    "addressRegion": "Chhattisgarh",
+    "postalCode": "492099",
+    "phones": [
+      "919160000536"
+    ],
+    "emails": [
+      "safegatipackersraipur@gmail.com"
+    ],
+    "whatsapp": "919160000536"
   }
 ]
